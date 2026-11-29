@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router'
+import { Business } from '@/components/scenes/Business'
 import { Hook } from '@/components/scenes/Hook'
 import { Ladder } from '@/components/scenes/Ladder'
 import { Problem } from '@/components/scenes/Problem'
@@ -7,6 +8,7 @@ import { ProductTeaser } from '@/components/scenes/ProductTeaser'
 import { Reinvent } from '@/components/scenes/Reinvent'
 import { Scale } from '@/components/scenes/Scale'
 import { Trust } from '@/components/scenes/Trust'
+import { Wedge } from '@/components/scenes/Wedge'
 import { WhyNow } from '@/components/scenes/WhyNow'
 import { Scene } from '@/components/ui/Scene'
 import { scenes, type SceneId } from '@/data/scenes'
@@ -17,7 +19,7 @@ import { scrollToElement } from '@/lib/lenis'
 
 const DARK_SCENES = new Set<SceneId>(['ask'])
 const AFTER_LADDER_PLACEHOLDERS = scenes.filter((scene) =>
-  ['wedge', 'business', 'landscape', 'validation', 'ask'].includes(scene.id),
+  ['landscape', 'validation', 'ask'].includes(scene.id),
 )
 
 export default function Story() {
@@ -56,6 +58,8 @@ export default function Story() {
       <ProductTeaser />
       <Ladder />
       <Trust />
+      <Wedge />
+      <Business />
       {AFTER_LADDER_PLACEHOLDERS.map((scene) => (
         <Scene
           key={scene.id}
