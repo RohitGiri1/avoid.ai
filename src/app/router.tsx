@@ -1,5 +1,5 @@
 import { createElement, lazy, Suspense, type ComponentType } from 'react'
-import { createBrowserRouter } from 'react-router'
+import { createBrowserRouter, Navigate } from 'react-router'
 import { AppShell } from '@/components/layout/AppShell'
 
 function lazyRoute(loader: () => Promise<{ default: ComponentType }>) {
@@ -27,6 +27,10 @@ export const router = createBrowserRouter([
         element: lazyRoute(() => import('@/pages/Story')),
       },
       {
+        path: 'demo',
+        element: <Navigate to="/demo/underwriting" replace />,
+      },
+      {
         path: 'demo/underwriting',
         element: lazyRoute(() => import('@/pages/DemoUnderwriting')),
       },
@@ -34,6 +38,14 @@ export const router = createBrowserRouter([
         path: 'demo/compliance',
         element: lazyRoute(() => import('@/pages/DemoCompliance')),
       },
+      ...(import.meta.env.DEV
+        ? [
+            {
+              path: 'demo/_selftest',
+              element: lazyRoute(() => import('@/demo/__fixtures__/SelfTestPage')),
+            },
+          ]
+        : []),
       {
         path: 'team',
         element: lazyRoute(() => import('@/pages/Team')),

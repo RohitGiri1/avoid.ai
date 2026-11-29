@@ -1,17 +1,16 @@
-import { Link } from 'react-router'
+import { demoCopy } from '@/data/demo'
+import type { ScenarioDef } from '@/demo/types'
+import { DemoShell } from '@/demo/ui/DemoShell'
+
+const idleComplianceScenario: ScenarioDef<null, Record<string, never>> = {
+  id: 'compliance',
+  title: 'Compliance Demo',
+  banner: demoCopy.bannerBase,
+  accepts: () => null,
+  initialState: () => ({}),
+  steps: [],
+}
 
 export default function DemoCompliance() {
-  return (
-    <section className="mx-auto flex min-h-[70dvh] w-full max-w-6xl flex-col justify-center px-5 py-24 sm:px-8">
-      <h1 className="headline-lg">Compliance Demo</h1>
-      <div className="mt-8">
-        <Link
-          to="/"
-          className="inline-flex min-h-10 items-center text-sm font-medium text-ink underline underline-offset-4"
-        >
-          Back to story
-        </Link>
-      </div>
-    </section>
-  )
+  return <DemoShell scenarioId="compliance" scenarioDef={idleComplianceScenario} />
 }
