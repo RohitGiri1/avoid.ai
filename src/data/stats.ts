@@ -1,4 +1,5 @@
 export type StatKind = 'cited' | 'estimate' | 'illustrative'
+export type SourceType = 'primary' | 'secondary' | 'press' | 'vendor'
 
 export interface StatEntry {
   id: string
@@ -6,6 +7,7 @@ export interface StatEntry {
   unit: string
   label: string
   kind: StatKind
+  sourceType?: SourceType
   source?: string
   url?: string
   asOf?: string
@@ -24,6 +26,7 @@ export const stats: readonly StatEntry[] = [
     unit: 'INR trillion',
     label: 'NBFC credit outstanding at end-March 2026',
     kind: 'cited',
+    sourceType: 'secondary',
     source: 'S&P Global Market Intelligence citing RBI, 15 Sep 2026',
     url: 'https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/9/higher-margins-wider-reach-drive-growth-of-shadow-banks-in-india-105797835',
     asOf: 'End-March 2026',
@@ -34,6 +37,7 @@ export const stats: readonly StatEntry[] = [
     unit: 'INR trillion',
     label: 'NBFC credit outstanding five years earlier (end-March 2021)',
     kind: 'cited',
+    sourceType: 'secondary',
     source: 'S&P Global Market Intelligence citing RBI, 15 Sep 2026',
     url: 'https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/9/higher-margins-wider-reach-drive-growth-of-shadow-banks-in-india-105797835',
     asOf: 'End-March 2021',
@@ -44,6 +48,7 @@ export const stats: readonly StatEntry[] = [
     unit: '%',
     label: 'NBFC credit as a share of scheduled commercial bank credit',
     kind: 'cited',
+    sourceType: 'primary',
     source: 'RBI, Report on Trend and Progress of Banking in India 2024-25',
     url: 'https://rbi.org.in/SCRIPTS/PublicationsView.aspx?id=23641',
     asOf: 'End-March 2025',
@@ -54,6 +59,7 @@ export const stats: readonly StatEntry[] = [
     unit: '%',
     label: 'NBFC credit as a share of scheduled commercial bank credit (prior year)',
     kind: 'cited',
+    sourceType: 'primary',
     source: 'RBI, Report on Trend and Progress of Banking in India 2024-25',
     url: 'https://rbi.org.in/SCRIPTS/PublicationsView.aspx?id=23641',
     asOf: 'End-March 2024',
@@ -64,6 +70,7 @@ export const stats: readonly StatEntry[] = [
     unit: '%',
     label: 'Upper Layer share of NBFC entities (includes HFCs, CICs and standalone PDs)',
     kind: 'cited',
+    sourceType: 'primary',
     source: 'RBI, Report on Trend and Progress of Banking in India 2024-25',
     url: 'https://rbi.org.in/SCRIPTS/PublicationsView.aspx?id=23641',
     asOf: 'End-March 2025',
@@ -74,6 +81,7 @@ export const stats: readonly StatEntry[] = [
     unit: '%',
     label: 'Upper Layer share of NBFC assets (includes HFCs, CICs and standalone PDs)',
     kind: 'cited',
+    sourceType: 'primary',
     source: 'RBI, Report on Trend and Progress of Banking in India 2024-25',
     url: 'https://rbi.org.in/SCRIPTS/PublicationsView.aspx?id=23641',
     asOf: 'End-March 2025',
@@ -84,6 +92,7 @@ export const stats: readonly StatEntry[] = [
     unit: '%',
     label: 'Middle Layer share of NBFC entities (includes HFCs, CICs and standalone PDs)',
     kind: 'cited',
+    sourceType: 'primary',
     source: 'RBI, Report on Trend and Progress of Banking in India 2024-25',
     url: 'https://rbi.org.in/SCRIPTS/PublicationsView.aspx?id=23641',
     asOf: 'End-March 2025',
@@ -94,6 +103,7 @@ export const stats: readonly StatEntry[] = [
     unit: '%',
     label: 'Middle Layer share of NBFC assets (includes government-owned NBFCs)',
     kind: 'cited',
+    sourceType: 'primary',
     source: 'RBI, Report on Trend and Progress of Banking in India 2024-25',
     url: 'https://rbi.org.in/SCRIPTS/PublicationsView.aspx?id=23641',
     asOf: 'End-March 2025',
@@ -104,6 +114,7 @@ export const stats: readonly StatEntry[] = [
     unit: '%',
     label: 'Base Layer share of NBFC entities (includes HFCs, CICs and standalone PDs)',
     kind: 'cited',
+    sourceType: 'primary',
     source: 'RBI, Report on Trend and Progress of Banking in India 2024-25',
     url: 'https://rbi.org.in/SCRIPTS/PublicationsView.aspx?id=23641',
     asOf: 'End-March 2025',
@@ -114,6 +125,7 @@ export const stats: readonly StatEntry[] = [
     unit: '%',
     label: 'Base Layer share of NBFC assets (includes HFCs, CICs and standalone PDs)',
     kind: 'cited',
+    sourceType: 'primary',
     source: 'RBI, Report on Trend and Progress of Banking in India 2024-25',
     url: 'https://rbi.org.in/SCRIPTS/PublicationsView.aspx?id=23641',
     asOf: 'End-March 2025',
@@ -124,6 +136,7 @@ export const stats: readonly StatEntry[] = [
     unit: '% YoY',
     label: 'NBFC credit growth year-on-year in September 2026 (verify against RBI)',
     kind: 'cited',
+    sourceType: 'press',
     source: 'Asianet Newsable citing RBI data (secondary source — verify against RBI)',
     url: 'https://newsable.asianetnews.com/business/nbfc-credit-growth-accelerates-to-15-4-percent-in-september-2026-articleshow-abzs6b6',
     asOf: 'September 2026',
@@ -144,8 +157,24 @@ export function getStat(id: StatId): StatEntry {
   return entry
 }
 
+export function parseStatNumber(stat: StatEntry): number {
+  const match = stat.value.match(/[\d.]+/)
+  if (!match) {
+    throw new Error(`Stat ${stat.id} has non-numeric value: ${stat.value}`)
+  }
+  return Number.parseFloat(match[0])
+}
+
+export function formatLakhCrore(valueInTrillions: number, options?: { plus?: boolean }): string {
+  const rounded = Number.isInteger(valueInTrillions)
+    ? String(valueInTrillions)
+    : valueInTrillions.toFixed(1)
+  return `₹${rounded}${options?.plus ? '+' : ''} lakh crore`
+}
+
 export function formatStatSource(stat: StatEntry): string {
   const parts = [stat.kind.toUpperCase()]
+  if (stat.sourceType) parts.push(stat.sourceType)
   if (stat.source) parts.push(stat.source)
   if (stat.asOf) parts.push(`As of ${stat.asOf}`)
   return parts.join(' · ')
@@ -167,5 +196,11 @@ export const todoVerify: readonly TodoVerifyItem[] = [
     claim:
       'RBI Fraud Risk Management Directions for NBFCs (exact scope, timelines, and thresholds)',
     reason: 'Must verify directly against the official RBI Master Direction circular.',
+  },
+  {
+    id: 'rbi-fy26-reported-frauds',
+    claim:
+      'RBI annual report FY26 reported frauds INR 48,021 crore, up 46.4% (scope unclear: do not use until verified)',
+    reason: 'Scope unclear (entity breakdown and reporting baseline); do not use until verified.',
   },
 ]

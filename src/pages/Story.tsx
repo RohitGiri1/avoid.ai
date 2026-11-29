@@ -1,6 +1,9 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router'
 import { Hook } from '@/components/scenes/Hook'
+import { Problem } from '@/components/scenes/Problem'
+import { Scale } from '@/components/scenes/Scale'
+import { WhyNow } from '@/components/scenes/WhyNow'
 import { Scene } from '@/components/ui/Scene'
 import { scenes, type SceneId } from '@/data/scenes'
 import { useActiveScene } from '@/hooks/useActiveScene'
@@ -8,8 +11,9 @@ import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { ScrollTrigger } from '@/lib/gsap'
 import { scrollToElement } from '@/lib/lenis'
 
+const IMPLEMENTED_SCENES = new Set<SceneId>(['hook', 'scale', 'problem', 'why-now'])
 const DARK_SCENES = new Set<SceneId>(['reinvent', 'trust', 'ask'])
-const PLACEHOLDER_SCENES = scenes.filter((scene) => scene.id !== 'hook')
+const PLACEHOLDER_SCENES = scenes.filter((scene) => !IMPLEMENTED_SCENES.has(scene.id))
 
 export default function Story() {
   const prefersReducedMotion = useReducedMotion()
@@ -40,6 +44,9 @@ export default function Story() {
   return (
     <div data-active-scene={activeScene ?? ''}>
       <Hook />
+      <Scale />
+      <Problem />
+      <WhyNow />
       {PLACEHOLDER_SCENES.map((scene) => (
         <Scene
           key={scene.id}

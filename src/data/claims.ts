@@ -1,0 +1,101 @@
+import type { SourceType } from '@/data/stats'
+
+export interface ClaimSource {
+  label: string
+  url: string
+  type: SourceType
+  asOf?: string
+}
+
+export interface ClaimEntry {
+  id: string
+  text: string
+  kind: 'cited'
+  advisory?: boolean
+  sources: readonly ClaimSource[]
+}
+
+export const claims: readonly ClaimEntry[] = [
+  {
+    id: 'fraud-directions-2026',
+    text: 'RBI’s NBFC Fraud Risk Management Directions, 2026 (31 July 2026, effective immediately) apply to Upper Layer, Middle Layer and Base Layer NBFCs with assets of INR 500 crore and above; they require a Board-approved fraud policy and compliance with natural justice before fraud classification, and an Early Warning Signal framework for Upper and Middle Layer NBFCs.',
+    kind: 'cited',
+    sources: [
+      {
+        label: 'RBI Master Directions',
+        url: 'https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13590',
+        type: 'primary',
+        asOf: '2026-07-31',
+      },
+    ],
+  },
+  {
+    id: 'free-ai',
+    text: 'RBI’s FREE-AI committee report (13 August 2025) sets out six pillars, 26 recommendations and seven guiding principles, including explainability and accountability. It is advisory at present.',
+    kind: 'cited',
+    advisory: true,
+    sources: [
+      {
+        label: 'RBI FREE-AI Committee Report',
+        url: 'https://rbi.org.in/scripts/PublicationReportDetails.aspx?ID=1306',
+        type: 'primary',
+        asOf: '2025-08-13',
+      },
+      {
+        label: 'Legal500 (advisory-status note)',
+        url: 'https://www.legal500.com/firms/237811-saga-legal/c-india/news-and-developments/rbis-free-ai-framework-navigating-the-legal-and-regulatory-landscape',
+        type: 'secondary',
+      },
+    ],
+  },
+  {
+    id: 'synthetic-statements-press',
+    text: 'Industry executives say synthetic bank statements and video-KYC deepfakes are being produced with low-cost AI models; one source cited a fraud of INR 15 to 20 crore at an NBFC from such applications (anonymous).',
+    kind: 'cited',
+    sources: [
+      {
+        label: 'Business Standard — Smaller AI models',
+        url: 'https://www.business-standard.com/technology/artificial-intelligence/smaller-ai-models-likely-powering-india-s-escalating-deepfake-menace-126062000009_1.html',
+        type: 'press',
+        asOf: 'June 2026',
+      },
+      {
+        label: 'Business Standard — Deepfake fraud threat',
+        url: 'https://www.business-standard.com/technology/tech-news/low-cost-ai-models-are-fuelling-india-s-growing-deepfake-fraud-threat-126061700977_1.html',
+        type: 'press',
+        asOf: 'June 2026',
+      },
+    ],
+  },
+  {
+    id: 'synthetic-statements-vendor',
+    text: 'Vendors report that fully AI-generated statements can pass format checks, with clean metadata and running balances that add up; one anonymised NBFC case reports a loss of INR 20 crore.',
+    kind: 'cited',
+    sources: [
+      {
+        label: 'FinBox Research',
+        url: 'https://research.finbox.in/newsletter/infinite-loop/why-verification-cant-be-a-one-time-check/',
+        type: 'vendor',
+      },
+      {
+        label: 'Precisa on Indie Hackers',
+        url: 'https://www.indiehackers.com/post/what-tampered-financial-documents-actually-look-like-in-india-and-why-theyre-getting-harder-to-catch-Map5Onvc7Gc83V9570sJ',
+        type: 'vendor',
+      },
+    ],
+  },
+] as const
+
+export type ClaimId = (typeof claims)[number]['id']
+
+export const claimsById: Record<string, ClaimEntry> = Object.fromEntries(
+  claims.map((entry) => [entry.id, entry]),
+)
+
+export function getClaim(id: ClaimId): ClaimEntry {
+  const entry = claimsById[id]
+  if (!entry) {
+    throw new Error(`Unknown claim id: ${id}`)
+  }
+  return entry
+}
