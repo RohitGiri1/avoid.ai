@@ -203,4 +203,10 @@ export const todoVerify: readonly TodoVerifyItem[] = [
       'RBI annual report FY26 reported frauds INR 48,021 crore, up 46.4% (scope unclear: do not use until verified)',
     reason: 'Scope unclear (entity breakdown and reporting baseline); do not use until verified.',
   },
+  {
+    id: 'digital-lending-directions-2025',
+    claim: 'RBI Digital Lending Directions, 2025 (RBI/2025-26/36)',
+    reason:
+      'Add the RBI primary link for the Digital Lending Directions, 2025 (RBI/2025-26/36); currently only law-firm and consultancy summaries.',
+  },
 ]

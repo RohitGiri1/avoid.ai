@@ -121,6 +121,11 @@ export function SourceNote({ stat, claim, className = '' }: SourceNoteProps) {
                 ) : null}
               </span>
               <span className="mt-1.5 block leading-relaxed text-ink">{claim.text}</span>
+              {claim.note ? (
+                <span className="mt-1 block font-mono text-[0.6875rem] text-muted">
+                  {claim.note}
+                </span>
+              ) : null}
               <span className="mt-2 flex flex-col gap-1.5 border-t border-line pt-2">
                 {claim.sources.map((src) => (
                   <span key={src.url} className="block">

@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useLocation } from 'react-router'
 import { demoCopy } from '@/data/demo'
+import { resolveDeepLinkedPack } from '@/demo/deepLink'
 import { useScenario } from '@/demo/engine/useScenario'
 import { loadManifest } from '@/demo/manifest'
 import { recognizeFiles } from '@/demo/recognition'
@@ -58,6 +60,8 @@ export function DemoShell<I, S>({
   const desktopFirstPackRef = useRef<HTMLButtonElement>(null)
   const mobileFirstPackRef = useRef<HTMLButtonElement>(null)
   const pendingPackAutoStartRef = useRef(false)
+  const appliedDeepLinkRef = useRef<string | null>(null)
+  const { search } = useLocation()
 
   useEffect(() => {
     if (manifestOverride) {
@@ -120,8 +124,8 @@ export function DemoShell<I, S>({
     [manifest, scenarioId],
   )
 
-  const handleUsePack = useCallback(
-    async (pack: Pack) => {
+  const loadPackIntoRecognition = useCallback(
+    async (pack: Pack, autoStart: boolean) => {
       const loadedFiles: File[] = []
       for (const entry of pack.files) {
         let bytes: Uint8Array
@@ -139,11 +143,34 @@ export function DemoShell<I, S>({
 
       const result = await recognizeFiles(loadedFiles, manifest, { scenario: scenarioId })
       const nextInput = scenarioDef.accepts(result.recognized)
-      pendingPackAutoStartRef.current = nextInput !== null
+      pendingPackAutoStartRef.current = autoStart && nextInput !== null
       setRecognition(result)
     },
     [manifest, resolveFileBytes, scenarioDef, scenarioId],
   )
+
+  const handleUsePack = useCallback(
+    async (pack: Pack) => {
+      await loadPackIntoRecognition(pack, true)
+    },
+    [loadPackIntoRecognition],
+  )
+
+  const deepLinkedPack = useMemo(
+    () => resolveDeepLinkedPack(search, manifest, scenarioId),
+    [manifest, scenarioId, search],
+  )
+
+  useEffect(() => {
+    if (!deepLinkedPack) return
+    const key = `${scenarioId}:${deepLinkedPack.id}:${manifest.packs.length}`
+    if (appliedDeepLinkRef.current === key) return
+    appliedDeepLinkRef.current = key
+    // Preselect pack in drop zone without auto-starting a simulation run
+    void loadPackIntoRecognition(deepLinkedPack, false)
+  }, [deepLinkedPack, loadPackIntoRecognition, manifest.packs.length, scenarioId])
+
+  const highlightedPackId = recognition?.recognized[0]?.pack.id ?? deepLinkedPack?.id ?? null
 
   const handleBrowsePacks = () => {
     const isDesktop =
@@ -173,6 +200,7 @@ export function DemoShell<I, S>({
         <DocsSidebar
           scenario={scenarioId}
           packs={manifest.packs}
+          highlightedPackId={highlightedPackId}
           manifestError={manifestError}
           onUsePack={handleUsePack}
           resolveFileBytes={resolveFileBytes}

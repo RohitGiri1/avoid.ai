@@ -12,6 +12,7 @@ This repository contains the P0 foundation for the scroll-driven investor pitch 
 - `npm run lint` — Run ESLint across the repository
 - `npm run test` — Run Vitest unit & generator tests
 - `npm run gen:docs` — Deterministically regenerate synthetic underwriting & compliance PDF test packs in `public/test-docs/` (see [docs/test-packs.md](docs/test-packs.md) and [docs/compliance-packs.md](docs/compliance-packs.md))
+- `npm run gen:teaser` — Recompute `src/data/teaserSnapshot.json` from the live underwriting scenario logic over the 5 underwriting packs (keeps the Story teaser in sync with `/demo/underwriting` without bundling demo code)
 
 ## Folder Structure
 

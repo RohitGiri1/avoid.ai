@@ -5,6 +5,7 @@ import type { Pack, PackFileEntry, ScenarioId } from '@/demo/types'
 export interface DocsSidebarProps {
   scenario: ScenarioId
   packs: readonly Pack[]
+  highlightedPackId?: string | null
   manifestError?: string | null
   onUsePack: (pack: Pack) => void | Promise<void>
   resolveFileBytes?: (entry: PackFileEntry) => Promise<Uint8Array>
@@ -32,6 +33,7 @@ function formatBytes(bytes: number): string {
 
 interface SidebarListProps {
   packs: readonly Pack[]
+  highlightedPackId?: string | null
   manifestError?: string | null
   onUsePack: (pack: Pack) => void | Promise<void>
   onDownloadZip: (pack: Pack) => Promise<void>
@@ -43,6 +45,7 @@ interface SidebarListProps {
 
 function SidebarList({
   packs,
+  highlightedPackId,
   manifestError,
   onUsePack,
   onDownloadZip,
@@ -73,65 +76,81 @@ function SidebarList({
 
   return (
     <div className="mt-4 space-y-4">
-      {packs.map((pack, idx) => (
-        <article key={pack.id} className="rounded-2xl border border-line bg-paper p-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="text-sm font-semibold tracking-tight text-ink">{pack.title}</h3>
-            <span className="mono-label text-[0.625rem] text-muted">
-              {pack.scenario === 'compliance' ? `Scenario: ${pack.persona}` : pack.persona}
-            </span>
-          </div>
-
-          <p className="mt-1.5 text-xs leading-relaxed text-ink/85">{pack.summary}</p>
-          <p className="mt-2 font-mono text-[0.6875rem] text-muted">
-            <strong className="text-ink">What this tests:</strong> {pack.tests}
-          </p>
-
-          <ul className="mt-3 space-y-1.5 border-t border-line pt-2.5">
-            {pack.files.map((entry) => {
-              const href = resolveDownloadUrl ? resolveDownloadUrl(entry) : entry.path
-              return (
-                <li
-                  key={`${pack.id}-${entry.name}`}
-                  className="flex items-center justify-between gap-2 text-xs"
-                >
-                  <a
-                    href={href}
-                    download={entry.name}
-                    className="truncate font-mono text-[0.6875rem] text-ink underline underline-offset-2 hover:opacity-80"
-                  >
-                    {entry.name}
-                  </a>
-                  <span className="shrink-0 font-mono text-[0.625rem] text-muted">
-                    {entry.role ? `${entry.role} · ` : ''}
-                    {formatBytes(entry.bytes)}
+      {packs.map((pack, idx) => {
+        const isHighlighted = highlightedPackId === pack.id
+        return (
+          <article
+            key={pack.id}
+            data-highlighted={isHighlighted ? 'true' : 'false'}
+            className={`rounded-2xl border p-4 transition-colors ${
+              isHighlighted ? 'border-ink bg-paper ring-1 ring-ink' : 'border-line bg-paper'
+            }`}
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-sm font-semibold tracking-tight text-ink">{pack.title}</h3>
+                {isHighlighted ? (
+                  <span className="mono-label rounded-full border border-ink px-2 py-0.5 text-[0.5625rem] text-ink">
+                    Selected
                   </span>
-                </li>
-              )
-            })}
-          </ul>
+                ) : null}
+              </div>
+              <span className="mono-label text-[0.625rem] text-muted">
+                {pack.scenario === 'compliance' ? `Scenario: ${pack.persona}` : pack.persona}
+              </span>
+            </div>
 
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button
-              ref={idx === 0 ? firstPackRef : undefined}
-              type="button"
-              onClick={() => onUsePack(pack)}
-              className="mono-label min-h-8 cursor-pointer rounded-full border border-ink bg-ink px-3 py-1 text-[0.6875rem] text-paper hover:opacity-90"
-            >
-              Use this pack
-            </button>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink/85">{pack.summary}</p>
+            <p className="mt-2 font-mono text-[0.6875rem] text-muted">
+              <strong className="text-ink">What this tests:</strong> {pack.tests}
+            </p>
 
-            <button
-              type="button"
-              disabled={zippingPackId === pack.id}
-              onClick={() => onDownloadZip(pack)}
-              className="mono-label min-h-8 cursor-pointer rounded-full border border-line bg-paper px-3 py-1 text-[0.6875rem] text-ink hover:border-ink disabled:opacity-50"
-            >
-              {zippingPackId === pack.id ? 'Packing…' : 'Download pack (.zip)'}
-            </button>
-          </div>
-        </article>
-      ))}
+            <ul className="mt-3 space-y-1.5 border-t border-line pt-2.5">
+              {pack.files.map((entry) => {
+                const href = resolveDownloadUrl ? resolveDownloadUrl(entry) : entry.path
+                return (
+                  <li
+                    key={`${pack.id}-${entry.name}`}
+                    className="flex items-center justify-between gap-2 text-xs"
+                  >
+                    <a
+                      href={href}
+                      download={entry.name}
+                      className="truncate font-mono text-[0.6875rem] text-ink underline underline-offset-2 hover:opacity-80"
+                    >
+                      {entry.name}
+                    </a>
+                    <span className="shrink-0 font-mono text-[0.625rem] text-muted">
+                      {entry.role ? `${entry.role} · ` : ''}
+                      {formatBytes(entry.bytes)}
+                    </span>
+                  </li>
+                )
+              })}
+            </ul>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button
+                ref={idx === 0 ? firstPackRef : undefined}
+                type="button"
+                onClick={() => onUsePack(pack)}
+                className="mono-label min-h-8 cursor-pointer rounded-full border border-ink bg-ink px-3 py-1 text-[0.6875rem] text-paper hover:opacity-90"
+              >
+                Use this pack
+              </button>
+
+              <button
+                type="button"
+                disabled={zippingPackId === pack.id}
+                onClick={() => onDownloadZip(pack)}
+                className="mono-label min-h-8 cursor-pointer rounded-full border border-line bg-paper px-3 py-1 text-[0.6875rem] text-ink hover:border-ink disabled:opacity-50"
+              >
+                {zippingPackId === pack.id ? 'Packing…' : 'Download pack (.zip)'}
+              </button>
+            </div>
+          </article>
+        )
+      })}
     </div>
   )
 }
@@ -139,6 +158,7 @@ function SidebarList({
 export function DocsSidebar({
   scenario,
   packs,
+  highlightedPackId,
   manifestError,
   onUsePack,
   resolveFileBytes = defaultFetchBytes,
@@ -264,6 +284,7 @@ export function DocsSidebar({
 
           <SidebarList
             packs={scenarioPacks}
+            highlightedPackId={highlightedPackId}
             manifestError={manifestError}
             onUsePack={async (pack) => {
               await onUsePack(pack)
@@ -297,6 +318,7 @@ export function DocsSidebar({
 
         <SidebarList
           packs={scenarioPacks}
+          highlightedPackId={highlightedPackId}
           manifestError={manifestError}
           onUsePack={onUsePack}
           onDownloadZip={handleDownloadZip}

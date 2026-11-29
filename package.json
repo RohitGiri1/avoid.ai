@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "gen:docs": "node scripts/generate-test-docs.mjs"
+    "gen:docs": "node scripts/generate-test-docs.mjs",
+    "gen:teaser": "tsx --tsconfig tsconfig.app.json scripts/generate-teaser-snapshot.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter-tight": "^5.3.0",
@@ -38,6 +39,7 @@
     "globals": "^17.14.0",
     "pdf-lib": "^1.17.1",
     "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.73.0",
     "unpdf": "^2.2.3",

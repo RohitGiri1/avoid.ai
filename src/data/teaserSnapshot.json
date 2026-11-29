@@ -1,0 +1,371 @@
+[
+  {
+    "id": "clean-salaried",
+    "title": "Clean Salaried Profile",
+    "persona": "Aarav Demo · Salaried Engineer",
+    "tests": "A clean file should produce no material flags.",
+    "arithmeticPasses": true,
+    "failingRow": null,
+    "flags": [],
+    "suggestedAction": "Proceed to sanction checks",
+    "headline": "Proceed",
+    "ledgerExcerpt": [
+      {
+        "rowNumber": 1,
+        "date": "01 Apr 2026",
+        "narration": "NEFT SALARY KITEWORKS DEMO SOFTWARE",
+        "debit": 0,
+        "credit": 84820,
+        "balance": 196820
+      },
+      {
+        "rowNumber": 2,
+        "date": "05 Apr 2026",
+        "narration": "NACH EMI DEMO HOUSING FIN",
+        "debit": 12500,
+        "credit": 0,
+        "balance": 184320
+      },
+      {
+        "rowNumber": 3,
+        "date": "07 Apr 2026",
+        "narration": "UPI PAY SYNTHETIC GROCERS MART",
+        "debit": 2589,
+        "credit": 0,
+        "balance": 181731
+      },
+      {
+        "rowNumber": 4,
+        "date": "10 Apr 2026",
+        "narration": "UPI UTILITY DEMO POWER BOARD",
+        "debit": 2347,
+        "credit": 0,
+        "balance": 179384
+      },
+      {
+        "rowNumber": 5,
+        "date": "12 Apr 2026",
+        "narration": "IMPS RENT EXAMPLE APARTMENTS",
+        "debit": 18000,
+        "credit": 0,
+        "balance": 161384
+      },
+      {
+        "rowNumber": 6,
+        "date": "14 Apr 2026",
+        "narration": "ATM CASH WITHDRAWAL SAMPLE STN",
+        "debit": 4000,
+        "credit": 0,
+        "balance": 157384
+      }
+    ]
+  },
+  {
+    "id": "perfect-on-paper",
+    "title": "Perfect On Paper (Cross-Source Mismatch)",
+    "persona": "Meera Sample · Salaried Manager",
+    "tests": "Looks perfect inside one document. Fails when sources are compared.",
+    "arithmeticPasses": true,
+    "failingRow": null,
+    "flags": [
+      {
+        "title": "ITR income materially lower than salary evidence",
+        "severity": "high"
+      },
+      {
+        "title": "Employer name mismatch across sources",
+        "severity": "high"
+      },
+      {
+        "title": "Mechanically uniform round salary credits",
+        "severity": "medium"
+      }
+    ],
+    "suggestedAction": "Escalate: verify income at source before sanction",
+    "headline": "Escalate",
+    "ledgerExcerpt": [
+      {
+        "rowNumber": 1,
+        "date": "01 Apr 2026",
+        "narration": "NEFT SALARY HORIZON CLOUD SYNTHETIC",
+        "debit": 0,
+        "credit": 120000,
+        "balance": 265000
+      },
+      {
+        "rowNumber": 2,
+        "date": "06 Apr 2026",
+        "narration": "NACH EMI DEMO AUTO LEASE",
+        "debit": 18000,
+        "credit": 0,
+        "balance": 247000
+      },
+      {
+        "rowNumber": 3,
+        "date": "08 Apr 2026",
+        "narration": "IMPS RENT MOCK TOWERS",
+        "debit": 24000,
+        "credit": 0,
+        "balance": 223000
+      },
+      {
+        "rowNumber": 4,
+        "date": "10 Apr 2026",
+        "narration": "UPI SAMPLE GROCERY CHAIN",
+        "debit": 3315,
+        "credit": 0,
+        "balance": 219685
+      },
+      {
+        "rowNumber": 5,
+        "date": "13 Apr 2026",
+        "narration": "UPI SYNTHETIC ENERGY UTIL",
+        "debit": 2581,
+        "credit": 0,
+        "balance": 217104
+      },
+      {
+        "rowNumber": 6,
+        "date": "15 Apr 2026",
+        "narration": "ATM WITHDRAWAL SAMPLE PLAZA",
+        "debit": 5000,
+        "credit": 0,
+        "balance": 212104
+      }
+    ]
+  },
+  {
+    "id": "edited-statement",
+    "title": "Edited Statement (Tampered Row & PDF)",
+    "persona": "Rohan Demo · Salaried Executive",
+    "tests": "A simple edit to a statement.",
+    "arithmeticPasses": false,
+    "failingRow": 31,
+    "flags": [
+      {
+        "title": "Running balance breaks at Row 31",
+        "severity": "high"
+      },
+      {
+        "title": "Modification timestamp mismatch",
+        "severity": "high"
+      },
+      {
+        "title": "Page producer string differs",
+        "severity": "high"
+      },
+      {
+        "title": "Secondary font embedded on edited cells",
+        "severity": "high"
+      }
+    ],
+    "suggestedAction": "Do not proceed. Request the original statement directly from the bank or via Account Aggregator.",
+    "headline": "Do not proceed",
+    "ledgerExcerpt": [
+      {
+        "rowNumber": 29,
+        "date": "12 Jun 2026",
+        "narration": "UPI DEMO UTILITIES CORP",
+        "debit": 1946,
+        "credit": 0,
+        "balance": 150116
+      },
+      {
+        "rowNumber": 30,
+        "date": "15 Jun 2026",
+        "narration": "ATM WITHDRAWAL SAMPLE LANE",
+        "debit": 3500,
+        "credit": 0,
+        "balance": 146616
+      },
+      {
+        "rowNumber": 31,
+        "date": "18 Jun 2026",
+        "narration": "NEFT CLIENT RETAINER RECEIPT",
+        "debit": 0,
+        "credit": 58500,
+        "balance": 215116
+      },
+      {
+        "rowNumber": 32,
+        "date": "20 Jun 2026",
+        "narration": "POS SAMPLE RETAIL HUB",
+        "debit": 3048,
+        "credit": 0,
+        "balance": 152068
+      },
+      {
+        "rowNumber": 33,
+        "date": "22 Jun 2026",
+        "narration": "UPI DEMO PHARMACY CENTRE",
+        "debit": 1206,
+        "credit": 0,
+        "balance": 150862
+      },
+      {
+        "rowNumber": 34,
+        "date": "24 Jun 2026",
+        "narration": "UPI SYNTHETIC TELECOM NET",
+        "debit": 899,
+        "credit": 0,
+        "balance": 149963
+      }
+    ]
+  },
+  {
+    "id": "hidden-obligations",
+    "title": "Hidden Obligations & Stretched FOIR",
+    "persona": "Priya Sample · Salaried Coordinator",
+    "tests": "Undisclosed liabilities and stretched affordability.",
+    "arithmeticPasses": true,
+    "failingRow": null,
+    "flags": [
+      {
+        "title": "FOIR 70.7% exceeds 50% illustrative limit",
+        "severity": "high"
+      },
+      {
+        "title": "2 undeclared recurring obligation(s) found",
+        "severity": "medium"
+      },
+      {
+        "title": "3 bounced payment return(s) in statement",
+        "severity": "medium"
+      },
+      {
+        "title": "Thin month-end liquidity buffer",
+        "severity": "medium"
+      }
+    ],
+    "suggestedAction": "Counter-offer: reduce the amount to ₹3,35,000 to stay within the policy limit",
+    "headline": "Counter-offer",
+    "ledgerExcerpt": [
+      {
+        "rowNumber": 1,
+        "date": "02 Apr 2026",
+        "narration": "NEFT SALARY BLUEWAVE DEMO LOGISTICS",
+        "debit": 0,
+        "credit": 67850,
+        "balance": 80650
+      },
+      {
+        "rowNumber": 2,
+        "date": "05 Apr 2026",
+        "narration": "NACH EMI SAMPLE AUTO FIN",
+        "debit": 8000,
+        "credit": 0,
+        "balance": 72650
+      },
+      {
+        "rowNumber": 3,
+        "date": "07 Apr 2026",
+        "narration": "NACH EMI DEMO CONSUMER LOAN",
+        "debit": 9000,
+        "credit": 0,
+        "balance": 63650
+      },
+      {
+        "rowNumber": 4,
+        "date": "10 Apr 2026",
+        "narration": "EMI ACH CRESTLINE SYNTHETIC FIN",
+        "debit": 5500,
+        "credit": 0,
+        "balance": 58150
+      },
+      {
+        "rowNumber": 5,
+        "date": "12 Apr 2026",
+        "narration": "IMPS RENT SAMPLE RESIDENCY",
+        "debit": 17500,
+        "credit": 0,
+        "balance": 40650
+      },
+      {
+        "rowNumber": 6,
+        "date": "14 Apr 2026",
+        "narration": "UPI MOCK GROCERY DEPOT",
+        "debit": 4111,
+        "credit": 0,
+        "balance": 36539
+      }
+    ]
+  },
+  {
+    "id": "thin-file-self-employed",
+    "title": "Thin-File Self-Employed",
+    "persona": "Vikram Demo · Proprietor, Craft Supplies",
+    "tests": "Irregular income and unreconciled turnover.",
+    "arithmeticPasses": true,
+    "failingRow": null,
+    "flags": [
+      {
+        "title": "High monthly credit variability (CV 47.5%)",
+        "severity": "medium"
+      },
+      {
+        "title": "High cash deposit share (38.5% of credits)",
+        "severity": "medium"
+      },
+      {
+        "title": "Thin credit history (8 months)",
+        "severity": "medium"
+      },
+      {
+        "title": "GST declared turnover does not reconcile with bank credits",
+        "severity": "medium"
+      }
+    ],
+    "suggestedAction": "Manual review: verify high monthly credit variability (cv 47.5%); high cash deposit share (38.5% of credits); thin credit history (8 months)",
+    "headline": "Manual review",
+    "ledgerExcerpt": [
+      {
+        "rowNumber": 1,
+        "date": "03 Apr 2026",
+        "narration": "NEFT INVOICE SETTLEMENT DEMO TRADERS",
+        "debit": 0,
+        "credit": 10800,
+        "balance": 52800
+      },
+      {
+        "rowNumber": 2,
+        "date": "06 Apr 2026",
+        "narration": "NACH EMI DEMO EQUIPMENT FIN",
+        "debit": 6000,
+        "credit": 0,
+        "balance": 46800
+      },
+      {
+        "rowNumber": 3,
+        "date": "07 Apr 2026",
+        "narration": "NEFT SUPPLIER SYNTHETIC MATERIALS",
+        "debit": 12600,
+        "credit": 0,
+        "balance": 34200
+      },
+      {
+        "rowNumber": 4,
+        "date": "09 Apr 2026",
+        "narration": "CASH DEPOSIT COUNTER SAMPLE BRANCH",
+        "debit": 0,
+        "credit": 12000,
+        "balance": 46200
+      },
+      {
+        "rowNumber": 5,
+        "date": "11 Apr 2026",
+        "narration": "UPI SHOP RENT EXAMPLE COMPLEX",
+        "debit": 12000,
+        "credit": 0,
+        "balance": 34200
+      },
+      {
+        "rowNumber": 6,
+        "date": "14 Apr 2026",
+        "narration": "UPI UTILITY DEMO WORKSHOP POWER",
+        "debit": 3133,
+        "credit": 0,
+        "balance": 31067
+      }
+    ]
+  }
+]

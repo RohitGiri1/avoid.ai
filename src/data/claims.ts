@@ -10,6 +10,7 @@ export interface ClaimSource {
 export interface ClaimEntry {
   id: string
   text: string
+  note?: string
   kind: 'cited'
   advisory?: boolean
   sources: readonly ClaimSource[]
@@ -81,6 +82,32 @@ export const claims: readonly ClaimEntry[] = [
         label: 'Precisa on Indie Hackers',
         url: 'https://www.indiehackers.com/post/what-tampered-financial-documents-actually-look-like-in-india-and-why-theyre-getting-harder-to-catch-Map5Onvc7Gc83V9570sJ',
         type: 'vendor',
+      },
+    ],
+  },
+  {
+    id: 'digital-lending-data-localisation',
+    text: 'RBI’s Digital Lending Directions, 2025 (issued 8 May 2025, reference RBI/2025-26/36) require borrower data to be stored on servers located in India; data processed outside India must be deleted from foreign servers and brought back to India within 24 hours.',
+    note: 'Applies to digital lending by regulated entities.',
+    kind: 'cited',
+    sources: [
+      {
+        label: 'Grant Thornton India — RBI Regulatory Banking Insights (May 2025)',
+        url: 'https://www.grantthornton.in/globalassets/1.-member-firms/india/assets/pdfs/newsletters/rbi_reg_banking_insights_may_2025.pdf',
+        type: 'secondary',
+        asOf: '2025-05',
+      },
+      {
+        label: 'AZB & Partners — Digital Lending Directions 2025',
+        url: 'https://www.azbpartners.com/wp-content/uploads/2025/05/AZB-Update-Digital-Lending-Directions-2025.pdf',
+        type: 'secondary',
+        asOf: '2025-05',
+      },
+      {
+        label: 'JSA — Prism FinTech May 2025 Digital Lending',
+        url: 'https://www.jsalaw.com/wp-content/uploads/2025/05/JSA-Prism-FinTech-May-2025-Digital-Lending.Final_.pdf',
+        type: 'secondary',
+        asOf: '2025-05',
       },
     ],
   },
