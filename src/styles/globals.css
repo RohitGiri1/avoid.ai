@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f7f5f0;
+  --color-ink: #0e0e10;
+  --color-muted: #6b6a66;
+  --color-line: #e4e0d8;
+
+  /* Strict semantic colors — never decorative */
+  --color-risk: #ff4b3a;
+  --color-verified: #18a957;
+  --color-caution: #f5a524;
+
+  /* Dark stage sections */
+  --color-stage: #0b0d12;
+  --color-stage-ink: #f2f1ec;
+
+  --font-sans: 'Inter Tight Variable', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-card: 20px;
+}
+
+:root {
+  --paper: var(--color-paper);
+  --ink: var(--color-ink);
+  --muted: var(--color-muted);
+  --line: var(--color-line);
+  --risk: var(--color-risk);
+  --verified: var(--color-verified);
+  --caution: var(--color-caution);
+  --stage: var(--color-stage);
+  --stage-ink: var(--color-stage-ink);
+
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  /* Accessible high-contrast focus indicator */
+  :where(a:any-link, button, summary, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+/* Reusable editorial typography & layout utilities */
+.headline-xl {
+  font-family: var(--font-sans);
+  font-size: clamp(2.75rem, 7.5vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  max-width: 15ch;
+}
+
+.headline-lg {
+  font-family: var(--font-sans);
+  font-size: clamp(2.125rem, 5vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  max-width: 19ch;
+}
+
+.prose-measure {
+  max-width: 54ch;
+  line-height: 1.6;
+}
+
+.accent-word {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card-surface {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-line);
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Scroll progress indicator (CSS Scroll-Driven Animation + fallback support) */
+.scroll-progress-bar {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes avoid-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      animation: avoid-scroll-progress auto linear;
+      animation-timeline: scroll(root);
+    }
+  }
+}
