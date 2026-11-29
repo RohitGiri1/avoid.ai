@@ -51,7 +51,7 @@ export const phases: readonly LadderPhase[] = [
     status: 'concept',
     whyFollows: 'Same buyer ecosystem, regulation-driven budgets, and it reuses the document AI.',
     demoHref: '/demo/compliance',
-    demoReady: false,
+    demoReady: true,
   },
   {
     id: 'monitor',

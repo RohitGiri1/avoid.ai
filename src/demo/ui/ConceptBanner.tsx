@@ -3,9 +3,10 @@ import { demoCopy } from '@/data/demo'
 
 export interface ConceptBannerProps {
   banner?: string
+  bannerNote?: string
 }
 
-export function ConceptBanner({ banner }: ConceptBannerProps) {
+export function ConceptBanner({ banner, bannerNote }: ConceptBannerProps) {
   const [privacyOpen, setPrivacyOpen] = useState(false)
   const noteId = useId()
 
@@ -16,6 +17,9 @@ export function ConceptBanner({ banner }: ConceptBannerProps) {
           <p className="font-mono text-xs font-medium text-stage-ink">
             {banner ?? demoCopy.bannerBase}
           </p>
+          {bannerNote ? (
+            <p className="mt-1 text-xs leading-relaxed text-caution">{bannerNote}</p>
+          ) : null}
           <p className="mt-1 text-xs leading-relaxed text-stage-ink/75">{demoCopy.honestyLine}</p>
         </div>
 

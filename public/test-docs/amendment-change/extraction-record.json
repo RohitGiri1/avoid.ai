@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "packId": "amendment-change",
+  "circularTitle": "Fictional Direction on Customer Grievance Turnaround",
+  "circularRef": "FICTIONAL-CIRCULAR-S-2026-412",
+  "issuingBody": "Sample Regulatory Authority (fictional)",
+  "companyName": "Sample Finance Co (fictional)",
+  "policyTitle": "Sample Finance Co Customer Grievance Charter v3.0",
+  "policyVersion": "v3.0 (Fictional)",
+  "obligations": [
+    {
+      "id": "ob-amd-response",
+      "clauseRef": "Clause S-412.1",
+      "title": "Maximum customer grievance acknowledgment SLA",
+      "summary": "All Base, Middle, and Upper layer entities must issue a written grievance acknowledgment with tracking reference within a maximum of 15 days of receipt.",
+      "topic": "grievance-sla",
+      "appliesTo": [
+        "Base",
+        "Middle",
+        "Upper"
+      ],
+      "requirement": {
+        "kind": "max-days",
+        "value": 15
+      },
+      "policyKey": "grievanceAckMaxDays",
+      "ownerFunction": "Operations",
+      "effectiveDate": "2026-07-01",
+      "graceDays": 30,
+      "whyItMatters": "Exceeding updated turnaround limits breaches statutory customer service obligations after amendment cutover."
+    },
+    {
+      "id": "ob-amd-escalation",
+      "clauseRef": "Clause S-412.2",
+      "title": "Board escalation matrix for unresolved grievances",
+      "summary": "Middle and Upper layer entities must maintain a documented executive escalation matrix for overdue complaints.",
+      "topic": "escalation-matrix",
+      "appliesTo": [
+        "Middle",
+        "Upper"
+      ],
+      "requirement": {
+        "kind": "exists"
+      },
+      "policyKey": "grievanceEscalationEnabled",
+      "ownerFunction": "Compliance",
+      "effectiveDate": "2026-07-01",
+      "graceDays": 30,
+      "whyItMatters": "Unresolved complaints without escalation paths compound regulatory and reputational exposure."
+    }
+  ],
+  "amendment": {
+    "circularRef": "FICTIONAL-CIRCULAR-S-2026-412-A1",
+    "title": "Fictional Amendment A1 to Grievance Turnaround Direction",
+    "issuedDate": "2026-10-12",
+    "changes": [
+      {
+        "obligationId": "ob-amd-response",
+        "newRequirement": {
+          "kind": "max-days",
+          "value": 7
+        },
+        "newEffectiveDate": "2026-11-01",
+        "newGraceDays": 21,
+        "newSummary": "By Amendment A1, Clause S-412.1 is modified to tighten maximum grievance acknowledgment SLA from 15 days to 7 days, effective 2026-11-01 with 21 grace days."
+      }
+    ]
+  },
+  "policySections": [
+    {
+      "id": "sec-amd-1",
+      "title": "Section 2.1: Grievance Acknowledgment Service Level",
+      "topic": "grievance-sla",
+      "text": "Sample Finance Co issues written grievance acknowledgments within 15 days of customer complaint logging.",
+      "values": {
+        "grievanceAckMaxDays": 15
+      },
+      "fields": [
+        {
+          "key": "grievanceAckMaxDays",
+          "label": "Grievance acknowledgment SLA (days)",
+          "valueType": "number",
+          "unit": "days",
+          "min": 1,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "id": "sec-amd-2",
+      "title": "Section 2.2: Escalation Matrix",
+      "topic": "escalation-matrix",
+      "text": "Grievances unresolved after SLA escalate automatically to the Internal Grievance Committee and Compliance Head.",
+      "values": {
+        "grievanceEscalationEnabled": true
+      },
+      "fields": [
+        {
+          "key": "grievanceEscalationEnabled",
+          "label": "Executive escalation matrix documented",
+          "valueType": "boolean"
+        }
+      ]
+    }
+  ]
+}

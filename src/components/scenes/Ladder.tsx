@@ -183,7 +183,7 @@ function PhaseDetailContent({ phase, simStage }: { phase: LadderPhase; simStage:
               to={phase.demoHref}
               className="inline-flex min-h-9 items-center rounded-full border border-ink bg-ink px-4 py-1.5 text-xs font-medium text-paper hover:opacity-90"
             >
-              Open demo
+              {phase.status === 'concept' ? 'Open concept preview' : 'Open demo'}
             </Link>
           ) : null}
         </div>

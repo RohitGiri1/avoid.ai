@@ -3,6 +3,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PDFDocument, PDFName, StandardFonts, degrees, rgb } from 'pdf-lib'
+import { generateCompliancePacks } from './generate-compliance-docs.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT_DIR = path.resolve(__dirname, '..')
@@ -1271,6 +1272,9 @@ async function main() {
     })
   }
 
+  const compliancePacks = await generateCompliancePacks(OUTPUT_DIR)
+  manifestPacks.push(...compliancePacks)
+
   const manifest = {
     version: 1,
     packs: manifestPacks,
@@ -1281,7 +1285,7 @@ async function main() {
   )
 
   console.log(
-    `Generated ${manifestPacks.length} packs in public/test-docs/ (manifest + PDFs + extraction records).`,
+    `Generated ${manifestPacks.length} packs in public/test-docs/ (5 underwriting + ${compliancePacks.length} compliance).`,
   )
 }
 

@@ -77,7 +77,9 @@ function SidebarList({
         <article key={pack.id} className="rounded-2xl border border-line bg-paper p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h3 className="text-sm font-semibold tracking-tight text-ink">{pack.title}</h3>
-            <span className="mono-label text-[0.625rem] text-muted">{pack.persona}</span>
+            <span className="mono-label text-[0.625rem] text-muted">
+              {pack.scenario === 'compliance' ? `Scenario: ${pack.persona}` : pack.persona}
+            </span>
           </div>
 
           <p className="mt-1.5 text-xs leading-relaxed text-ink/85">{pack.summary}</p>
@@ -101,6 +103,7 @@ function SidebarList({
                     {entry.name}
                   </a>
                   <span className="shrink-0 font-mono text-[0.625rem] text-muted">
+                    {entry.role ? `${entry.role} · ` : ''}
                     {formatBytes(entry.bytes)}
                   </span>
                 </li>

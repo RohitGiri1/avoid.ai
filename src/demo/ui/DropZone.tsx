@@ -102,7 +102,8 @@ export function DropZone({
                 </span>
                 <span>{item.file.name}</span>
                 <span className="text-stage-ink/75">
-                  · {item.pack.title} ({item.entry.kind})
+                  · {item.pack.title} ({item.entry.kind}
+                  {item.entry.role ? ` · ${item.entry.role}` : ''})
                 </span>
                 {item.fallbackMatchedByName ? (
                   <span className="text-caution">· {demoCopy.fallbackRecognisedNote}</span>

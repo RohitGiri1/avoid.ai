@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "packId": "incident-reporting",
+  "circularTitle": "Fictional Direction on Cyber and Fraud Incident Reporting",
+  "circularRef": "FICTIONAL-CIRCULAR-S-2026-204",
+  "issuingBody": "Sample Regulatory Authority (fictional)",
+  "companyName": "Sample Finance Co (fictional)",
+  "policyTitle": "Sample Finance Co Incident Response Policy v1.4",
+  "policyVersion": "v1.4 (Fictional)",
+  "obligations": [
+    {
+      "id": "ob-inc-window",
+      "clauseRef": "Clause S-204.1",
+      "title": "Maximum cyber or fraud incident reporting window",
+      "summary": "Middle and Upper layer entities must notify the supervisory portal within a maximum window of 6 hours of detecting any material cyber or fraud incident. Base layer entities are exempt from mandatory early portal filing.",
+      "topic": "reporting-window",
+      "appliesTo": [
+        "Middle",
+        "Upper"
+      ],
+      "requirement": {
+        "kind": "max-hours",
+        "value": 6
+      },
+      "policyKey": "incidentReportMaxHours",
+      "ownerFunction": "IT",
+      "effectiveDate": "2026-10-01",
+      "graceDays": 30,
+      "whyItMatters": "Slow external escalation limits coordinated containment when payment or credential compromises propagate."
+    },
+    {
+      "id": "ob-inc-officer",
+      "clauseRef": "Clause S-204.2",
+      "title": "Named Incident Response Officer",
+      "summary": "Middle and Upper layer entities must designate a named Incident Response Officer accountable for supervisory escalation. Base layer entities are exempt.",
+      "topic": "incident-officer",
+      "appliesTo": [
+        "Middle",
+        "Upper"
+      ],
+      "requirement": {
+        "kind": "exists"
+      },
+      "policyKey": "namedIncidentOfficer",
+      "ownerFunction": "Risk",
+      "effectiveDate": "2026-10-01",
+      "graceDays": 30,
+      "whyItMatters": "Unclear incident ownership causes coordination delays during live outages or suspected fraud events."
+    }
+  ],
+  "policySections": [
+    {
+      "id": "sec-inc-1",
+      "title": "Section 5.1: Escalation Timeline",
+      "topic": "reporting-window",
+      "text": "Detected security or fraud events shall be compiled and reported by Operations within 24 hours of confirmation.",
+      "values": {
+        "incidentReportMaxHours": 24
+      },
+      "fields": [
+        {
+          "key": "incidentReportMaxHours",
+          "label": "Incident reporting window (hours)",
+          "valueType": "number",
+          "unit": "hours",
+          "min": 1,
+          "max": 168
+        }
+      ]
+    },
+    {
+      "id": "sec-inc-2",
+      "title": "Section 5.2: Designated Incident Officer",
+      "topic": "incident-officer",
+      "text": "The Head of Information Risk serves as the named Incident Response Officer for all supervisory communications.",
+      "values": {
+        "namedIncidentOfficer": true
+      },
+      "fields": [
+        {
+          "key": "namedIncidentOfficer",
+          "label": "Named Incident Response Officer designated",
+          "valueType": "boolean"
+        }
+      ]
+    }
+  ]
+}

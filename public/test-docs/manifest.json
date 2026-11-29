@@ -222,6 +222,134 @@
         "sha256": "c7a2e143c4d3335ea5d5221f9c82848e1045d0b25ab8dd48cdcee733fdd6933e",
         "bytes": 15049
       }
+    },
+    {
+      "id": "kyc-refresh",
+      "scenario": "compliance",
+      "title": "KYC Periodic Refresh & Retention",
+      "persona": "Fictional Circular S-2026-101 vs Policy",
+      "summary": "Tests periodic high-risk customer re-verification intervals and verification log retention rules with Middle and Upper layer applicability.",
+      "tests": "Weaker value and missing clause.",
+      "files": [
+        {
+          "name": "kyc-refresh-circular.pdf",
+          "kind": "circular",
+          "role": "original",
+          "path": "/test-docs/kyc-refresh/kyc-refresh-circular.pdf",
+          "sha256": "150155df3f018b5ec904e2b6f5987fb61338508963fea344a690c81b160d98ad",
+          "bytes": 4553
+        },
+        {
+          "name": "kyc-refresh-policy.pdf",
+          "kind": "policy",
+          "path": "/test-docs/kyc-refresh/kyc-refresh-policy.pdf",
+          "sha256": "552401279cc9ac64fda681946d93e036b0cd9b32ef585c618b1fc12c39824a39",
+          "bytes": 4143
+        }
+      ],
+      "extractionRecord": {
+        "path": "/test-docs/kyc-refresh/extraction-record.json",
+        "sha256": "2f20cf095d7d3404b669d9235b779479cde3b72403390bfaa56ad20a2908c134",
+        "bytes": 5890
+      }
+    },
+    {
+      "id": "incident-reporting",
+      "scenario": "compliance",
+      "title": "Cyber & Fraud Incident Reporting",
+      "persona": "Fictional Circular S-2026-204 vs Policy",
+      "summary": "Tests shortened cyber/fraud reporting hours and officer designation for Upper and Middle layers while leaving Base layer exempt.",
+      "tests": "Layer changes applicability. Switch to Base and nothing applies.",
+      "files": [
+        {
+          "name": "incident-reporting-circular.pdf",
+          "kind": "circular",
+          "role": "original",
+          "path": "/test-docs/incident-reporting/incident-reporting-circular.pdf",
+          "sha256": "4e124fbd17b3f31133968d95e61477f5e129aabf495bf76b681f43b5c1c7c28b",
+          "bytes": 3867
+        },
+        {
+          "name": "incident-reporting-policy.pdf",
+          "kind": "policy",
+          "path": "/test-docs/incident-reporting/incident-reporting-policy.pdf",
+          "sha256": "475a79efadc795e720cd4983dfbca7a969a59405c9e09b4e0daf38ffab0d883c",
+          "bytes": 3607
+        }
+      ],
+      "extractionRecord": {
+        "path": "/test-docs/incident-reporting/extraction-record.json",
+        "sha256": "97662e8efe160059357fe2ba1a8ff914b768f3dca0f70b0c3c6ee2210e1154e2",
+        "bytes": 3068
+      }
+    },
+    {
+      "id": "ai-vendor-governance",
+      "scenario": "compliance",
+      "title": "AI Model & Vendor Governance",
+      "persona": "Fictional Circular S-2026-309 vs Policy",
+      "summary": "Tests AI/vendor inventory controls, annual governance reviews, and automated decision explanation logging (Middle & Upper only for logging).",
+      "tests": "Missing clauses and one aligned item.",
+      "files": [
+        {
+          "name": "ai-vendor-governance-circular.pdf",
+          "kind": "circular",
+          "role": "original",
+          "path": "/test-docs/ai-vendor-governance/ai-vendor-governance-circular.pdf",
+          "sha256": "ca2024b551af0096b5412fdd3f71ba6285e1f00f90748d644833bcd3df2604f7",
+          "bytes": 4241
+        },
+        {
+          "name": "ai-vendor-governance-policy.pdf",
+          "kind": "policy",
+          "path": "/test-docs/ai-vendor-governance/ai-vendor-governance-policy.pdf",
+          "sha256": "67e0c52bc695c11993dd5431c79b59925c62fa3ef02a809349d75997ad08d650",
+          "bytes": 3833
+        }
+      ],
+      "extractionRecord": {
+        "path": "/test-docs/ai-vendor-governance/extraction-record.json",
+        "sha256": "e874bf956ff23eff095f994056c2ba2442fa17d3b9528e32a2f260b8b7b70139",
+        "bytes": 4335
+      }
+    },
+    {
+      "id": "amendment-change",
+      "scenario": "compliance",
+      "title": "Grievance SLA & Subsequent Amendment",
+      "persona": "Fictional Circular S-2026-412 + Amendment A1",
+      "summary": "An original circular sets a 15-day grievance acknowledgment window matching current policy, then Amendment A1 tightens it to 7 days with a moved effective date.",
+      "tests": "A later amendment makes a compliant policy outdated.",
+      "files": [
+        {
+          "name": "amendment-change-circular-original.pdf",
+          "kind": "circular",
+          "role": "original",
+          "path": "/test-docs/amendment-change/amendment-change-circular-original.pdf",
+          "sha256": "cf461bff4e261aacc01cb5a6153f4ddf7e39e641aa2917b3a429164abdce020e",
+          "bytes": 3791
+        },
+        {
+          "name": "amendment-change-circular-amendment.pdf",
+          "kind": "circular",
+          "role": "amendment",
+          "path": "/test-docs/amendment-change/amendment-change-circular-amendment.pdf",
+          "sha256": "bddbfc78a8c7cb101b2636dd78b4abfb0a584d08dc37b05cd7e858f91621ab1b",
+          "bytes": 3445
+        },
+        {
+          "name": "amendment-change-policy.pdf",
+          "kind": "policy",
+          "path": "/test-docs/amendment-change/amendment-change-policy.pdf",
+          "sha256": "e92017a0ad35f05c6b4322996def8ffc566adb5c2549c89827901f6b1b1e12e8",
+          "bytes": 3579
+        }
+      ],
+      "extractionRecord": {
+        "path": "/test-docs/amendment-change/extraction-record.json",
+        "sha256": "624c2f8d3f75c4d55721c9e44a97f75da4bbecf0710d2ce6e25285ff75d44896",
+        "bytes": 3609
+      }
     }
   ]
 }

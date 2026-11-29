@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "packId": "ai-vendor-governance",
+  "circularTitle": "Fictional Advisory Circular on AI Models & External Vendors",
+  "circularRef": "FICTIONAL-CIRCULAR-S-2026-309",
+  "issuingBody": "Sample Regulatory Authority (fictional)",
+  "companyName": "Sample Finance Co (fictional)",
+  "policyTitle": "Sample Finance Co Model Governance Policy v1.0",
+  "policyVersion": "v1.0 (Fictional)",
+  "obligations": [
+    {
+      "id": "ob-ai-inventory",
+      "clauseRef": "Clause S-309.1",
+      "title": "Maintain register of AI models and external vendors",
+      "summary": "All Base, Middle, and Upper layer entities using scoring or automated workflows must maintain a documented inventory of internal models and external vendors.",
+      "topic": "ai-inventory",
+      "appliesTo": [
+        "Base",
+        "Middle",
+        "Upper"
+      ],
+      "requirement": {
+        "kind": "exists"
+      },
+      "policyKey": "aiVendorInventoryMaintained",
+      "ownerFunction": "IT",
+      "effectiveDate": "2026-10-20",
+      "graceDays": 30,
+      "whyItMatters": "Uninventoried vendor models create blind spots during third-party outages, model drift, or data breaches."
+    },
+    {
+      "id": "ob-ai-review",
+      "clauseRef": "Clause S-309.2",
+      "title": "Maximum interval between model governance reviews",
+      "summary": "All supervised layers (Base, Middle, Upper) must perform a formal governance review of statistical or automated models at least once every 1 year.",
+      "topic": "annual-review",
+      "appliesTo": [
+        "Base",
+        "Middle",
+        "Upper"
+      ],
+      "requirement": {
+        "kind": "max-years",
+        "value": 1
+      },
+      "policyKey": "aiReviewMaxYears",
+      "ownerFunction": "Risk",
+      "effectiveDate": "2026-10-20",
+      "graceDays": 30,
+      "whyItMatters": "Periodic reviews detect silent performance decay as borrower populations evolve."
+    },
+    {
+      "id": "ob-ai-explain-log",
+      "clauseRef": "Clause S-309.3",
+      "title": "Log explanation traces for automated lending decisions",
+      "summary": "Middle and Upper layer entities deploying automated underwriting must log reason codes and explanation traces for every adverse or manual-review outcome. Base layer entities are exempt.",
+      "topic": "explanation-logging",
+      "appliesTo": [
+        "Middle",
+        "Upper"
+      ],
+      "requirement": {
+        "kind": "exists"
+      },
+      "policyKey": "automatedDecisionExplanationLogged",
+      "ownerFunction": "Credit",
+      "effectiveDate": "2026-11-01",
+      "graceDays": 45,
+      "whyItMatters": "Without explanation traces, credit teams cannot justify or audit why specific applications were declined."
+    }
+  ],
+  "policySections": [
+    {
+      "id": "sec-ai-1",
+      "title": "Section 4.1: Annual Model Review Cadence",
+      "topic": "annual-review",
+      "text": "All automated decision models undergo a documented validation review every 1 year before the Risk Committee.",
+      "values": {
+        "aiReviewMaxYears": 1
+      },
+      "fields": [
+        {
+          "key": "aiReviewMaxYears",
+          "label": "Governance review interval (years)",
+          "valueType": "number",
+          "unit": "years",
+          "min": 1,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "id": "sec-ai-2",
+      "title": "Section 4.2: Third-Party Vendor Register",
+      "topic": "ai-inventory",
+      "text": "This policy edition contains no vendor or AI model inventory mandate.",
+      "values": {
+        "aiVendorInventoryMaintained": null
+      },
+      "fields": [
+        {
+          "key": "aiVendorInventoryMaintained",
+          "label": "AI model & vendor inventory register maintained",
+          "valueType": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "sec-ai-3",
+      "title": "Section 4.3: Automated Decision Explainability Logging",
+      "topic": "explanation-logging",
+      "text": "No explicit automated decision explanation logging requirement is specified in this document.",
+      "values": {
+        "automatedDecisionExplanationLogged": null
+      },
+      "fields": [
+        {
+          "key": "automatedDecisionExplanationLogged",
+          "label": "Explanation traces logged for automated decisions",
+          "valueType": "boolean"
+        }
+      ]
+    }
+  ]
+}

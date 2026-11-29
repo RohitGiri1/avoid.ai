@@ -370,9 +370,18 @@ describe('Manifest validation', () => {
             {
               name: 'gst.pdf',
               kind: 'gst-summary',
+              role: 'original',
               path: '/test-docs/uw-1/gst.pdf',
               sha256: 'd'.repeat(64),
               bytes: 950,
+            },
+            {
+              name: 'amendment.pdf',
+              kind: 'circular',
+              role: 'amendment',
+              path: '/test-docs/uw-1/amendment.pdf',
+              sha256: 'f'.repeat(64),
+              bytes: 1100,
             },
           ],
           extractionRecord: {
@@ -384,6 +393,33 @@ describe('Manifest validation', () => {
       ],
     })
     expect(extended.packs[0].extractionRecord?.bytes).toBe(2048)
+    expect(extended.packs[0].files[3].role).toBe('amendment')
+
+    expect(() =>
+      parseManifest({
+        version: 1,
+        packs: [
+          {
+            id: 'role-bad',
+            scenario: 'compliance',
+            title: 'Bad Role',
+            persona: 'Scenario',
+            summary: 'Summary',
+            tests: 'Rejects unknown file role',
+            files: [
+              {
+                name: 'bad.pdf',
+                kind: 'circular',
+                role: 'supersedes',
+                path: '/test-docs/bad.pdf',
+                sha256: 'a'.repeat(64),
+                bytes: 100,
+              },
+            ],
+          },
+        ],
+      }),
+    ).toThrow()
 
     expect(() =>
       parseManifest({

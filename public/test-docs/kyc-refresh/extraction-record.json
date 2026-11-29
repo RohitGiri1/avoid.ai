@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "packId": "kyc-refresh",
+  "circularTitle": "Fictional Framework on Customer Periodic KYC Refresh",
+  "circularRef": "FICTIONAL-CIRCULAR-S-2026-101",
+  "issuingBody": "Sample Regulatory Authority (fictional)",
+  "companyName": "Sample Finance Co (fictional)",
+  "policyTitle": "Sample Finance Co Internal KYC Policy v2.1",
+  "policyVersion": "v2.1 (Fictional)",
+  "obligations": [
+    {
+      "id": "ob-kyc-high-risk",
+      "clauseRef": "Clause S-101.1",
+      "title": "High-risk customer periodic KYC re-verification",
+      "summary": "Middle and Upper layer entities must re-verify high-risk customer KYC records within a maximum interval of 2 years. Base layer entities are encouraged but not mandated to follow the same cycle.",
+      "topic": "high-risk-refresh",
+      "appliesTo": [
+        "Middle",
+        "Upper"
+      ],
+      "requirement": {
+        "kind": "max-years",
+        "value": 2
+      },
+      "policyKey": "highRiskRefreshYears",
+      "ownerFunction": "Compliance",
+      "effectiveDate": "2026-09-01",
+      "graceDays": 60,
+      "whyItMatters": "Stale KYC records on higher-risk accounts increase exposure to impersonation and unmonitored risk shifts."
+    },
+    {
+      "id": "ob-kyc-log-retention",
+      "clauseRef": "Clause S-101.2",
+      "title": "Verification audit log retention period",
+      "summary": "Middle and Upper layer entities shall retain tamper-evident identity verification logs for a minimum period of 5 years after account activity cessation. Base layer entities are encouraged to maintain logs where practical.",
+      "topic": "log-retention",
+      "appliesTo": [
+        "Middle",
+        "Upper"
+      ],
+      "requirement": {
+        "kind": "min-years",
+        "value": 5
+      },
+      "policyKey": "verificationLogRetentionYears",
+      "ownerFunction": "Operations",
+      "effectiveDate": "2026-10-01",
+      "graceDays": 55,
+      "whyItMatters": "Missing retention minimums prevent reconstructive audits when customer disputes or enquiries arise later."
+    },
+    {
+      "id": "ob-kyc-std-refresh",
+      "clauseRef": "Clause S-101.3",
+      "title": "Standard-risk customer periodic update",
+      "summary": "All Base, Middle, and Upper layer entities must complete periodic updates for standard-risk borrowers within a maximum interval of 8 years.",
+      "topic": "standard-refresh",
+      "appliesTo": [
+        "Base",
+        "Middle",
+        "Upper"
+      ],
+      "requirement": {
+        "kind": "max-years",
+        "value": 8
+      },
+      "policyKey": "standardRefreshYears",
+      "ownerFunction": "Operations",
+      "effectiveDate": "2026-09-01",
+      "graceDays": 90,
+      "whyItMatters": "Keeping baseline address and contact data current reduces unreachable-borrower servicing delays."
+    },
+    {
+      "id": "ob-kyc-doc-check",
+      "clauseRef": "Clause S-101.4",
+      "title": "Digital document authenticity verification before onboarding",
+      "summary": "All supervised layers (Base, Middle, Upper) must maintain an explicit pre-disbursal digital document authenticity check in internal SOPs.",
+      "topic": "onboarding-check",
+      "appliesTo": [
+        "Base",
+        "Middle",
+        "Upper"
+      ],
+      "requirement": {
+        "kind": "exists"
+      },
+      "policyKey": "onboardingVerificationEnabled",
+      "ownerFunction": "Compliance",
+      "effectiveDate": "2026-09-01",
+      "graceDays": 60,
+      "whyItMatters": "Pre-onboarding document checks catch synthetic identity artifacts before account activation."
+    }
+  ],
+  "policySections": [
+    {
+      "id": "sec-kyc-1",
+      "title": "Section 3.1: High-Risk KYC Refresh Schedule",
+      "topic": "high-risk-refresh",
+      "text": "Sample Finance Co re-verifies high-risk customer accounts every 4 years through branch or digital workflows.",
+      "values": {
+        "highRiskRefreshYears": 4
+      },
+      "fields": [
+        {
+          "key": "highRiskRefreshYears",
+          "label": "High-risk re-verification interval (years)",
+          "valueType": "number",
+          "unit": "years",
+          "min": 1,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "id": "sec-kyc-2",
+      "title": "Section 3.2: Record Retention & Archival",
+      "topic": "log-retention",
+      "text": "Record retention timelines are left to team discretion; no minimum retention years clause is specified in this policy edition.",
+      "values": {
+        "verificationLogRetentionYears": null
+      },
+      "fields": [
+        {
+          "key": "verificationLogRetentionYears",
+          "label": "Verification log minimum retention (years)",
+          "valueType": "number",
+          "unit": "years",
+          "min": 1,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "id": "sec-kyc-3",
+      "title": "Section 3.3: Standard-Risk Update Cycle",
+      "topic": "standard-refresh",
+      "text": "Standard-risk customer profiles are scheduled for periodic refresh within 8 years of onboarding or prior update.",
+      "values": {
+        "standardRefreshYears": 8
+      },
+      "fields": [
+        {
+          "key": "standardRefreshYears",
+          "label": "Standard-risk update interval (years)",
+          "valueType": "number",
+          "unit": "years",
+          "min": 1,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "id": "sec-kyc-4",
+      "title": "Section 3.4: Onboarding Document Verification Control",
+      "topic": "onboarding-check",
+      "text": "All new retail and SME borrower onboarding requires digital authenticity verification prior to sanction.",
+      "values": {
+        "onboardingVerificationEnabled": true
+      },
+      "fields": [
+        {
+          "key": "onboardingVerificationEnabled",
+          "label": "Pre-onboarding authenticity verification enabled",
+          "valueType": "boolean"
+        }
+      ]
+    }
+  ]
+}

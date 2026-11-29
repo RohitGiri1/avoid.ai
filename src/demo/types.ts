@@ -12,6 +12,8 @@ export type DocKind =
   | 'memo'
   | 'other'
 
+export type FileRole = 'original' | 'amendment'
+
 export interface ExtractionRecordRef {
   path: string
   sha256: string
@@ -21,6 +23,7 @@ export interface ExtractionRecordRef {
 export interface PackFileEntry {
   name: string
   kind: DocKind
+  role?: FileRole
   path: string
   sha256: string
   bytes: number
@@ -88,6 +91,7 @@ export interface ScenarioDef<I, S> {
   id: string
   title: string
   banner: string
+  bannerNote?: string
   accepts(recognized: RecognizedFile[]): I | null
   explainRejection?(recognized: RecognizedFile[]): string | null
   initialState(input: I): S

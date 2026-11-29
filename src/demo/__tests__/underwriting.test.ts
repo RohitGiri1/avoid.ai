@@ -55,9 +55,10 @@ function makeRecognizedForPack(pack: Pack, kinds?: readonly DocKind[]): Recogniz
 describe('Synthetic test document generator and PDFs', () => {
   it('validates manifest checksums, byte counts, and deterministic regeneration', async () => {
     const beforeManifest = await loadRealManifest()
-    expect(beforeManifest.packs).toHaveLength(5)
+    const underwritingPacks = beforeManifest.packs.filter((p) => p.scenario === 'underwriting')
+    expect(underwritingPacks).toHaveLength(5)
 
-    for (const pack of beforeManifest.packs) {
+    for (const pack of underwritingPacks) {
       for (const fileEntry of pack.files) {
         const abs = path.join(ROOT_DIR, 'public', fileEntry.path.replace(/^\/+/, ''))
         const bytes = await fs.readFile(abs)
@@ -96,7 +97,8 @@ describe('Synthetic test document generator and PDFs', () => {
       /\bINDUSIND\b/i,
     ]
 
-    for (const pack of manifest.packs) {
+    const underwritingPacks = manifest.packs.filter((p) => p.scenario === 'underwriting')
+    for (const pack of underwritingPacks) {
       for (const entry of pack.files) {
         const abs = path.join(ROOT_DIR, 'public', entry.path.replace(/^\/+/, ''))
         const rawBytes = await fs.readFile(abs)

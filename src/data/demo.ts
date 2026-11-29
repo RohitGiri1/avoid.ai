@@ -59,3 +59,28 @@ export const underwritingPolicyDisclosure = {
   badgeLabel: 'illustrative',
   note: 'All thresholds below are illustrative demo parameters defined solely for this concept prototype. They do not represent RBI mandates or production NBFC underwriting policy.',
 } as const
+
+export const DEMO_AS_OF = '2026-11-15'
+
+export type NbfcLayer = 'Base' | 'Middle' | 'Upper'
+
+export interface CompliancePolicyConfig {
+  dueSoonDays: number
+  defaultLayer: NbfcLayer
+}
+
+export const compliancePolicy: CompliancePolicyConfig = {
+  dueSoonDays: 14,
+  defaultLayer: 'Middle',
+}
+
+export const complianceCopy = {
+  banner: 'Concept preview of Phase 2. Phase 1 (Underwriting) is the module in development.',
+  fictionalNote:
+    'All regulations in these samples are fictional. Not legal advice. Applicability and mapping logic is illustrative.',
+  extractionNote:
+    'In the product a model reads the clauses. In this concept, structured fields recorded at extraction stand in for that.',
+  demoDateLabel: 'Demo date',
+  layerHelpLabel: 'illustrative applicability',
+  dueSoonBadge: 'Due soon <= 14 days (illustrative)',
+} as const

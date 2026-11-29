@@ -185,7 +185,7 @@ export function DemoShell<I, S>({
 
         {/* Dark Stage Main Panel */}
         <div className="card-surface min-w-0 space-y-5 bg-stage p-4 text-stage-ink sm:p-6">
-          <ConceptBanner banner={scenarioDef.banner} />
+          <ConceptBanner banner={scenarioDef.banner} bannerNote={scenarioDef.bannerNote} />
 
           <DropZone
             recognition={recognition}

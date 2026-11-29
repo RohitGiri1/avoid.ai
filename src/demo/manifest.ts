@@ -2,12 +2,14 @@ import type {
   DemoManifest,
   DocKind,
   ExtractionRecordRef,
+  FileRole,
   Pack,
   PackFileEntry,
   ScenarioId,
 } from '@/demo/types'
 
 const VALID_SCENARIOS = new Set<ScenarioId>(['underwriting', 'compliance'])
+const VALID_ROLES = new Set<FileRole>(['original', 'amendment'])
 const VALID_DOC_KINDS = new Set<DocKind>([
   'bank-statement',
   'application-form',
@@ -31,6 +33,12 @@ function isNonEmptyString(value: unknown): value is string {
 
 function isPackFileEntry(value: unknown): value is PackFileEntry {
   if (!isRecord(value)) return false
+  if (
+    value.role !== undefined &&
+    (typeof value.role !== 'string' || !VALID_ROLES.has(value.role as FileRole))
+  ) {
+    return false
+  }
   return (
     isNonEmptyString(value.name) &&
     typeof value.kind === 'string' &&
