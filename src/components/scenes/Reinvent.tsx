@@ -801,7 +801,14 @@ export function Reinvent() {
           </div>
         </div>
 
-        <p className="accent-word mt-8 text-center text-[clamp(1.35rem,2.6vw,2rem)] text-ink">
+        <p
+          data-testid="reinvent-evidence-note"
+          className="accent-word mx-auto mt-6 max-w-3xl text-center text-lg text-ink/85 sm:text-xl"
+        >
+          {reinventCopy.evidenceNote}
+        </p>
+
+        <p className="accent-word mt-4 text-center text-[clamp(1.35rem,2.6vw,2rem)] text-ink">
           {reinventCopy.closingLine}
         </p>
       </div>

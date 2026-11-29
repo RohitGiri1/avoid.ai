@@ -1,4 +1,4 @@
-export type StatKind = 'cited' | 'estimate' | 'illustrative'
+export type StatKind = 'cited' | 'estimate' | 'illustrative' | 'plan'
 export type SourceType = 'primary' | 'secondary' | 'press' | 'vendor'
 
 export interface StatEntry {

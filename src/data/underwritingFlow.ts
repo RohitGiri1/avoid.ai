@@ -61,5 +61,7 @@ export const reinventCopy = {
   rebuiltBadge: 'Rebuilt',
   todayLabel: 'Today',
   avoidLabel: 'With Avoid',
+  evidenceNote:
+    'Many lenders already automate parts of this. Our bet is to rebuild the whole step around evidence.',
   closingLine: 'The analyst still decides.',
 } as const

@@ -77,11 +77,13 @@ export const claims: readonly ClaimEntry[] = [
         label: 'FinBox Research',
         url: 'https://research.finbox.in/newsletter/infinite-loop/why-verification-cant-be-a-one-time-check/',
         type: 'vendor',
+        asOf: '2026-11',
       },
       {
         label: 'Precisa on Indie Hackers',
         url: 'https://www.indiehackers.com/post/what-tampered-financial-documents-actually-look-like-in-india-and-why-theyre-getting-harder-to-catch-Map5Onvc7Gc83V9570sJ',
         type: 'vendor',
+        asOf: '2026-11',
       },
     ],
   },
@@ -108,6 +110,89 @@ export const claims: readonly ClaimEntry[] = [
         url: 'https://www.jsalaw.com/wp-content/uploads/2025/05/JSA-Prism-FinTech-May-2025-Digital-Lending.Final_.pdf',
         type: 'secondary',
         asOf: '2025-05',
+      },
+    ],
+  },
+  {
+    id: 'perfios-bsa',
+    text: 'Perfios offers a bank statement analyser whose marketplace listing describes a built-in fraud-check utility for flagging PDF and transaction manipulation, and says it is used by over 1,000 institutions (vendor claim).',
+    kind: 'cited',
+    sources: [
+      {
+        label: 'SoftwareOne marketplace listing for Perfios',
+        url: 'https://platform.softwareone.com/product/bank-statement-analyser/PCP-1929-8966',
+        type: 'vendor',
+        asOf: '2026-11',
+      },
+    ],
+  },
+  {
+    id: 'perfios-suite',
+    text: 'Perfios also describes bank, tax and GST statement analysis, and a bank case study describes combining its statement analyser, bureau reports, income and tax statements into one credit assessment report.',
+    kind: 'cited',
+    sources: [
+      {
+        label: 'Elets BFSI',
+        url: 'https://bfsi.eletsonline.com/?p=21234',
+        type: 'press',
+        asOf: '2026-11',
+      },
+      {
+        label: 'IBSi Fintech Journal (21 June 2022)',
+        url: 'https://ibsintelligence.com/?p=529657',
+        type: 'press',
+        asOf: '2026-11',
+      },
+    ],
+  },
+  {
+    id: 'finbox-bankconnect',
+    text: 'FinBox BankConnect analyses statements from PDF uploads and from Account Aggregator data, and says it runs over 150 built-in rule checks.',
+    kind: 'cited',
+    sources: [
+      {
+        label: 'FinBox BankConnect Fraud',
+        url: 'https://www.finbox.in/lp/bcfraud',
+        type: 'vendor',
+        asOf: '2026-11',
+      },
+      {
+        label: 'FinBox Research — Bank Statement Analyser',
+        url: 'https://research.finbox.in/blog/bank-statement-analyser-india-2/',
+        type: 'vendor',
+        asOf: '2026-11',
+      },
+    ],
+  },
+  {
+    id: 'finbox-fraud',
+    text: 'FinBox describes document fingerprinting that scans metadata, fonts, dates, logos and structure, and detection of patterns such as fake salary credits and round-tripping of funds.',
+    kind: 'cited',
+    sources: [
+      {
+        label: 'FinBox Bank Statement Analyser — Fraud',
+        url: 'https://www.finbox.in/lp/bankstatementanalyser/fraud',
+        type: 'vendor',
+        asOf: '2026-11',
+      },
+    ],
+  },
+  {
+    id: 'others-and-aa',
+    text: 'Vendor pages also name Signzy among bank statement analysis providers and Finvu and Anumati among Account Aggregators, and a document-forgery article from HyperVerge discusses forgery in the age of AI. Account Aggregators move the data; an analysis layer parses and scores it.',
+    kind: 'cited',
+    sources: [
+      {
+        label: 'FinBox Research — AA Platforms Comparison',
+        url: 'https://research.finbox.in/blog/cashflow-underwriting-platforms-account-aggregator-data-comparison-india/',
+        type: 'vendor',
+        asOf: '2026-11',
+      },
+      {
+        label: 'HyperVerge — Forgery in the Age of AI',
+        url: 'https://hyperverge.co/blog/new-face-of-forgery-in-the-age-of-ai/',
+        type: 'vendor',
+        asOf: '2026-11',
       },
     ],
   },
