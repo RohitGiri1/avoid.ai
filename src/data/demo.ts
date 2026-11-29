@@ -27,3 +27,35 @@ export const demoCopy = {
     none: 'Input',
   },
 } as const
+
+export interface UnderwritingPolicyConfig {
+  incomeTolerancePct: number
+  obligationTolerancePct: number
+  foirLimitPct: number
+  assumedAnnualRatePct: number
+  roundingPatternThresholdPct: number
+  cashShareThresholdPct: number
+  turnoverReconciliationTolerancePct: number
+  thinBureauHistoryMonths: number
+  minIncomeVariabilityCvPct: number
+  thinMonthEndBufferMultiplier: number
+}
+
+export const underwritingPolicy: UnderwritingPolicyConfig = {
+  incomeTolerancePct: 15,
+  obligationTolerancePct: 15,
+  foirLimitPct: 50,
+  assumedAnnualRatePct: 14,
+  roundingPatternThresholdPct: 75,
+  cashShareThresholdPct: 30,
+  turnoverReconciliationTolerancePct: 15,
+  thinBureauHistoryMonths: 12,
+  minIncomeVariabilityCvPct: 25,
+  thinMonthEndBufferMultiplier: 1.0,
+}
+
+export const underwritingPolicyDisclosure = {
+  buttonLabel: 'Policy used (illustrative, not RBI or industry norms)',
+  badgeLabel: 'illustrative',
+  note: 'All thresholds below are illustrative demo parameters defined solely for this concept prototype. They do not represent RBI mandates or production NBFC underwriting policy.',
+} as const

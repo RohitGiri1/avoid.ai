@@ -1,0 +1,659 @@
+{
+  "version": 1,
+  "packId": "thin-file-self-employed",
+  "persona": "Vikram Demo · Proprietor, Craft Supplies",
+  "accountNumber": "SAMPLE-0005",
+  "periodLabel": "01 Apr 2026 - 30 Sep 2026",
+  "statementSummary": {
+    "openingBalance": 42000,
+    "closingBalance": 45725,
+    "totalCredits": 390000,
+    "totalDebits": 386275,
+    "transactionCount": 72,
+    "monthEndBalances": [
+      {
+        "month": "Apr 2026",
+        "balance": 22584
+      },
+      {
+        "month": "May 2026",
+        "balance": 37426
+      },
+      {
+        "month": "Jun 2026",
+        "balance": 24081
+      },
+      {
+        "month": "Jul 2026",
+        "balance": 50596
+      },
+      {
+        "month": "Aug 2026",
+        "balance": 33950
+      },
+      {
+        "month": "Sep 2026",
+        "balance": 45725
+      }
+    ]
+  },
+  "transactions": [
+    {
+      "rowNumber": 1,
+      "date": "03 Apr 2026",
+      "narration": "NEFT INVOICE SETTLEMENT DEMO TRADERS",
+      "debit": 0,
+      "credit": 10800,
+      "balance": 52800
+    },
+    {
+      "rowNumber": 2,
+      "date": "06 Apr 2026",
+      "narration": "NACH EMI DEMO EQUIPMENT FIN",
+      "debit": 6000,
+      "credit": 0,
+      "balance": 46800
+    },
+    {
+      "rowNumber": 3,
+      "date": "07 Apr 2026",
+      "narration": "NEFT SUPPLIER SYNTHETIC MATERIALS",
+      "debit": 12600,
+      "credit": 0,
+      "balance": 34200
+    },
+    {
+      "rowNumber": 4,
+      "date": "09 Apr 2026",
+      "narration": "CASH DEPOSIT COUNTER SAMPLE BRANCH",
+      "debit": 0,
+      "credit": 12000,
+      "balance": 46200
+    },
+    {
+      "rowNumber": 5,
+      "date": "11 Apr 2026",
+      "narration": "UPI SHOP RENT EXAMPLE COMPLEX",
+      "debit": 12000,
+      "credit": 0,
+      "balance": 34200
+    },
+    {
+      "rowNumber": 6,
+      "date": "14 Apr 2026",
+      "narration": "UPI UTILITY DEMO WORKSHOP POWER",
+      "debit": 3133,
+      "credit": 0,
+      "balance": 31067
+    },
+    {
+      "rowNumber": 7,
+      "date": "15 Apr 2026",
+      "narration": "IMPS CLIENT RECEIPT MOCK BUYERS",
+      "debit": 0,
+      "credit": 7200,
+      "balance": 38267
+    },
+    {
+      "rowNumber": 8,
+      "date": "18 Apr 2026",
+      "narration": "ATM WITHDRAWAL SAMPLE MARKET",
+      "debit": 4500,
+      "credit": 0,
+      "balance": 33767
+    },
+    {
+      "rowNumber": 9,
+      "date": "20 Apr 2026",
+      "narration": "UPI TRANSPORT MOCK CARRIERS",
+      "debit": 4184,
+      "credit": 0,
+      "balance": 29583
+    },
+    {
+      "rowNumber": 10,
+      "date": "23 Apr 2026",
+      "narration": "POS PACKAGING SAMPLE SUPPLIES",
+      "debit": 2669,
+      "credit": 0,
+      "balance": 26914
+    },
+    {
+      "rowNumber": 11,
+      "date": "26 Apr 2026",
+      "narration": "UPI HOUSEHOLD DEMO GROCERIES",
+      "debit": 4212,
+      "credit": 0,
+      "balance": 22702
+    },
+    {
+      "rowNumber": 12,
+      "date": "28 Apr 2026",
+      "narration": "BANK SERVICE CHARGE SMS FEE",
+      "debit": 118,
+      "credit": 0,
+      "balance": 22584
+    },
+    {
+      "rowNumber": 13,
+      "date": "03 May 2026",
+      "narration": "NEFT INVOICE SETTLEMENT DEMO TRADERS",
+      "debit": 0,
+      "credit": 33600,
+      "balance": 56184
+    },
+    {
+      "rowNumber": 14,
+      "date": "06 May 2026",
+      "narration": "NACH EMI DEMO EQUIPMENT FIN",
+      "debit": 6000,
+      "credit": 0,
+      "balance": 50184
+    },
+    {
+      "rowNumber": 15,
+      "date": "07 May 2026",
+      "narration": "NEFT SUPPLIER SYNTHETIC MATERIALS",
+      "debit": 37800,
+      "credit": 0,
+      "balance": 12384
+    },
+    {
+      "rowNumber": 16,
+      "date": "09 May 2026",
+      "narration": "CASH DEPOSIT COUNTER SAMPLE BRANCH",
+      "debit": 0,
+      "credit": 34000,
+      "balance": 46384
+    },
+    {
+      "rowNumber": 17,
+      "date": "11 May 2026",
+      "narration": "UPI SHOP RENT EXAMPLE COMPLEX",
+      "debit": 12000,
+      "credit": 0,
+      "balance": 34384
+    },
+    {
+      "rowNumber": 18,
+      "date": "14 May 2026",
+      "narration": "UPI UTILITY DEMO WORKSHOP POWER",
+      "debit": 3800,
+      "credit": 0,
+      "balance": 30584
+    },
+    {
+      "rowNumber": 19,
+      "date": "15 May 2026",
+      "narration": "IMPS CLIENT RECEIPT MOCK BUYERS",
+      "debit": 0,
+      "credit": 22400,
+      "balance": 52984
+    },
+    {
+      "rowNumber": 20,
+      "date": "18 May 2026",
+      "narration": "ATM WITHDRAWAL SAMPLE MARKET",
+      "debit": 4500,
+      "credit": 0,
+      "balance": 48484
+    },
+    {
+      "rowNumber": 21,
+      "date": "20 May 2026",
+      "narration": "UPI TRANSPORT MOCK CARRIERS",
+      "debit": 3729,
+      "credit": 0,
+      "balance": 44755
+    },
+    {
+      "rowNumber": 22,
+      "date": "23 May 2026",
+      "narration": "POS PACKAGING SAMPLE SUPPLIES",
+      "debit": 2677,
+      "credit": 0,
+      "balance": 42078
+    },
+    {
+      "rowNumber": 23,
+      "date": "26 May 2026",
+      "narration": "UPI HOUSEHOLD DEMO GROCERIES",
+      "debit": 4534,
+      "credit": 0,
+      "balance": 37544
+    },
+    {
+      "rowNumber": 24,
+      "date": "28 May 2026",
+      "narration": "BANK SERVICE CHARGE SMS FEE",
+      "debit": 118,
+      "credit": 0,
+      "balance": 37426
+    },
+    {
+      "rowNumber": 25,
+      "date": "03 Jun 2026",
+      "narration": "NEFT INVOICE SETTLEMENT DEMO TRADERS",
+      "debit": 0,
+      "credit": 15600,
+      "balance": 53026
+    },
+    {
+      "rowNumber": 26,
+      "date": "06 Jun 2026",
+      "narration": "NACH EMI DEMO EQUIPMENT FIN",
+      "debit": 6000,
+      "credit": 0,
+      "balance": 47026
+    },
+    {
+      "rowNumber": 27,
+      "date": "07 Jun 2026",
+      "narration": "NEFT SUPPLIER SYNTHETIC MATERIALS",
+      "debit": 17220,
+      "credit": 0,
+      "balance": 29806
+    },
+    {
+      "rowNumber": 28,
+      "date": "09 Jun 2026",
+      "narration": "CASH DEPOSIT COUNTER SAMPLE BRANCH",
+      "debit": 0,
+      "credit": 15000,
+      "balance": 44806
+    },
+    {
+      "rowNumber": 29,
+      "date": "11 Jun 2026",
+      "narration": "UPI SHOP RENT EXAMPLE COMPLEX",
+      "debit": 12000,
+      "credit": 0,
+      "balance": 32806
+    },
+    {
+      "rowNumber": 30,
+      "date": "14 Jun 2026",
+      "narration": "UPI UTILITY DEMO WORKSHOP POWER",
+      "debit": 3437,
+      "credit": 0,
+      "balance": 29369
+    },
+    {
+      "rowNumber": 31,
+      "date": "15 Jun 2026",
+      "narration": "IMPS CLIENT RECEIPT MOCK BUYERS",
+      "debit": 0,
+      "credit": 10400,
+      "balance": 39769
+    },
+    {
+      "rowNumber": 32,
+      "date": "18 Jun 2026",
+      "narration": "ATM WITHDRAWAL SAMPLE MARKET",
+      "debit": 4500,
+      "credit": 0,
+      "balance": 35269
+    },
+    {
+      "rowNumber": 33,
+      "date": "20 Jun 2026",
+      "narration": "UPI TRANSPORT MOCK CARRIERS",
+      "debit": 4051,
+      "credit": 0,
+      "balance": 31218
+    },
+    {
+      "rowNumber": 34,
+      "date": "23 Jun 2026",
+      "narration": "POS PACKAGING SAMPLE SUPPLIES",
+      "debit": 2366,
+      "credit": 0,
+      "balance": 28852
+    },
+    {
+      "rowNumber": 35,
+      "date": "26 Jun 2026",
+      "narration": "UPI HOUSEHOLD DEMO GROCERIES",
+      "debit": 4653,
+      "credit": 0,
+      "balance": 24199
+    },
+    {
+      "rowNumber": 36,
+      "date": "28 Jun 2026",
+      "narration": "BANK SERVICE CHARGE SMS FEE",
+      "debit": 118,
+      "credit": 0,
+      "balance": 24081
+    },
+    {
+      "rowNumber": 37,
+      "date": "03 Jul 2026",
+      "narration": "NEFT INVOICE SETTLEMENT DEMO TRADERS",
+      "debit": 0,
+      "credit": 40800,
+      "balance": 64881
+    },
+    {
+      "rowNumber": 38,
+      "date": "06 Jul 2026",
+      "narration": "NACH EMI DEMO EQUIPMENT FIN",
+      "debit": 6000,
+      "credit": 0,
+      "balance": 58881
+    },
+    {
+      "rowNumber": 39,
+      "date": "07 Jul 2026",
+      "narration": "NEFT SUPPLIER SYNTHETIC MATERIALS",
+      "debit": 46200,
+      "credit": 0,
+      "balance": 12681
+    },
+    {
+      "rowNumber": 40,
+      "date": "09 Jul 2026",
+      "narration": "CASH DEPOSIT COUNTER SAMPLE BRANCH",
+      "debit": 0,
+      "credit": 42000,
+      "balance": 54681
+    },
+    {
+      "rowNumber": 41,
+      "date": "11 Jul 2026",
+      "narration": "UPI SHOP RENT EXAMPLE COMPLEX",
+      "debit": 12000,
+      "credit": 0,
+      "balance": 42681
+    },
+    {
+      "rowNumber": 42,
+      "date": "14 Jul 2026",
+      "narration": "UPI UTILITY DEMO WORKSHOP POWER",
+      "debit": 3728,
+      "credit": 0,
+      "balance": 38953
+    },
+    {
+      "rowNumber": 43,
+      "date": "15 Jul 2026",
+      "narration": "IMPS CLIENT RECEIPT MOCK BUYERS",
+      "debit": 0,
+      "credit": 27200,
+      "balance": 66153
+    },
+    {
+      "rowNumber": 44,
+      "date": "18 Jul 2026",
+      "narration": "ATM WITHDRAWAL SAMPLE MARKET",
+      "debit": 4500,
+      "credit": 0,
+      "balance": 61653
+    },
+    {
+      "rowNumber": 45,
+      "date": "20 Jul 2026",
+      "narration": "UPI TRANSPORT MOCK CARRIERS",
+      "debit": 4259,
+      "credit": 0,
+      "balance": 57394
+    },
+    {
+      "rowNumber": 46,
+      "date": "23 Jul 2026",
+      "narration": "POS PACKAGING SAMPLE SUPPLIES",
+      "debit": 2379,
+      "credit": 0,
+      "balance": 55015
+    },
+    {
+      "rowNumber": 47,
+      "date": "26 Jul 2026",
+      "narration": "UPI HOUSEHOLD DEMO GROCERIES",
+      "debit": 4301,
+      "credit": 0,
+      "balance": 50714
+    },
+    {
+      "rowNumber": 48,
+      "date": "28 Jul 2026",
+      "narration": "BANK SERVICE CHARGE SMS FEE",
+      "debit": 118,
+      "credit": 0,
+      "balance": 50596
+    },
+    {
+      "rowNumber": 49,
+      "date": "03 Aug 2026",
+      "narration": "NEFT INVOICE SETTLEMENT DEMO TRADERS",
+      "debit": 0,
+      "credit": 12600,
+      "balance": 63196
+    },
+    {
+      "rowNumber": 50,
+      "date": "06 Aug 2026",
+      "narration": "NACH EMI DEMO EQUIPMENT FIN",
+      "debit": 6000,
+      "credit": 0,
+      "balance": 57196
+    },
+    {
+      "rowNumber": 51,
+      "date": "07 Aug 2026",
+      "narration": "NEFT SUPPLIER SYNTHETIC MATERIALS",
+      "debit": 14700,
+      "credit": 0,
+      "balance": 42496
+    },
+    {
+      "rowNumber": 52,
+      "date": "09 Aug 2026",
+      "narration": "CASH DEPOSIT COUNTER SAMPLE BRANCH",
+      "debit": 0,
+      "credit": 14000,
+      "balance": 56496
+    },
+    {
+      "rowNumber": 53,
+      "date": "11 Aug 2026",
+      "narration": "UPI SHOP RENT EXAMPLE COMPLEX",
+      "debit": 12000,
+      "credit": 0,
+      "balance": 44496
+    },
+    {
+      "rowNumber": 54,
+      "date": "14 Aug 2026",
+      "narration": "UPI UTILITY DEMO WORKSHOP POWER",
+      "debit": 3591,
+      "credit": 0,
+      "balance": 40905
+    },
+    {
+      "rowNumber": 55,
+      "date": "15 Aug 2026",
+      "narration": "IMPS CLIENT RECEIPT MOCK BUYERS",
+      "debit": 0,
+      "credit": 8400,
+      "balance": 49305
+    },
+    {
+      "rowNumber": 56,
+      "date": "18 Aug 2026",
+      "narration": "ATM WITHDRAWAL SAMPLE MARKET",
+      "debit": 4500,
+      "credit": 0,
+      "balance": 44805
+    },
+    {
+      "rowNumber": 57,
+      "date": "20 Aug 2026",
+      "narration": "UPI TRANSPORT MOCK CARRIERS",
+      "debit": 3425,
+      "credit": 0,
+      "balance": 41380
+    },
+    {
+      "rowNumber": 58,
+      "date": "23 Aug 2026",
+      "narration": "POS PACKAGING SAMPLE SUPPLIES",
+      "debit": 3003,
+      "credit": 0,
+      "balance": 38377
+    },
+    {
+      "rowNumber": 59,
+      "date": "26 Aug 2026",
+      "narration": "UPI HOUSEHOLD DEMO GROCERIES",
+      "debit": 4309,
+      "credit": 0,
+      "balance": 34068
+    },
+    {
+      "rowNumber": 60,
+      "date": "28 Aug 2026",
+      "narration": "BANK SERVICE CHARGE SMS FEE",
+      "debit": 118,
+      "credit": 0,
+      "balance": 33950
+    },
+    {
+      "rowNumber": 61,
+      "date": "03 Sep 2026",
+      "narration": "NEFT INVOICE SETTLEMENT DEMO TRADERS",
+      "debit": 0,
+      "credit": 30600,
+      "balance": 64550
+    },
+    {
+      "rowNumber": 62,
+      "date": "06 Sep 2026",
+      "narration": "NACH EMI DEMO EQUIPMENT FIN",
+      "debit": 6000,
+      "credit": 0,
+      "balance": 58550
+    },
+    {
+      "rowNumber": 63,
+      "date": "07 Sep 2026",
+      "narration": "NEFT SUPPLIER SYNTHETIC MATERIALS",
+      "debit": 35280,
+      "credit": 0,
+      "balance": 23270
+    },
+    {
+      "rowNumber": 64,
+      "date": "09 Sep 2026",
+      "narration": "CASH DEPOSIT COUNTER SAMPLE BRANCH",
+      "debit": 0,
+      "credit": 33000,
+      "balance": 56270
+    },
+    {
+      "rowNumber": 65,
+      "date": "11 Sep 2026",
+      "narration": "UPI SHOP RENT EXAMPLE COMPLEX",
+      "debit": 12000,
+      "credit": 0,
+      "balance": 44270
+    },
+    {
+      "rowNumber": 66,
+      "date": "14 Sep 2026",
+      "narration": "UPI UTILITY DEMO WORKSHOP POWER",
+      "debit": 3249,
+      "credit": 0,
+      "balance": 41021
+    },
+    {
+      "rowNumber": 67,
+      "date": "15 Sep 2026",
+      "narration": "IMPS CLIENT RECEIPT MOCK BUYERS",
+      "debit": 0,
+      "credit": 20400,
+      "balance": 61421
+    },
+    {
+      "rowNumber": 68,
+      "date": "18 Sep 2026",
+      "narration": "ATM WITHDRAWAL SAMPLE MARKET",
+      "debit": 4500,
+      "credit": 0,
+      "balance": 56921
+    },
+    {
+      "rowNumber": 69,
+      "date": "20 Sep 2026",
+      "narration": "UPI TRANSPORT MOCK CARRIERS",
+      "debit": 4070,
+      "credit": 0,
+      "balance": 52851
+    },
+    {
+      "rowNumber": 70,
+      "date": "23 Sep 2026",
+      "narration": "POS PACKAGING SAMPLE SUPPLIES",
+      "debit": 2495,
+      "credit": 0,
+      "balance": 50356
+    },
+    {
+      "rowNumber": 71,
+      "date": "26 Sep 2026",
+      "narration": "UPI HOUSEHOLD DEMO GROCERIES",
+      "debit": 4513,
+      "credit": 0,
+      "balance": 45843
+    },
+    {
+      "rowNumber": 72,
+      "date": "28 Sep 2026",
+      "narration": "BANK SERVICE CHARGE SMS FEE",
+      "debit": 118,
+      "credit": 0,
+      "balance": 45725
+    }
+  ],
+  "application": {
+    "applicantName": "Vikram Demo",
+    "applicantId": "DEMO-APP-005",
+    "employerOrBusiness": "Demo Craft Supplies Trading",
+    "employmentType": "self-employed",
+    "declaredMonthlyIncome": 65000,
+    "declaredMonthlyObligations": 6000,
+    "requestedAmount": 400000,
+    "tenureMonths": 36
+  },
+  "bureauSummary": {
+    "historyMonths": 8,
+    "activeLoansCount": 1,
+    "totalReportedMonthlyEmi": 6000,
+    "bouncesLast6Months": 0,
+    "enquiriesLast6Months": 2
+  },
+  "gstSummary": {
+    "referenceId": "SAMPLE-GST-2026-005",
+    "periodLabel": "Apr 2026 - Sep 2026",
+    "declaredSixMonthTurnover": 515000
+  },
+  "pdfMetadata": {
+    "title": "SAMPLE Bank Statement - thin-file-self-employed",
+    "producer": "SampleBank PDF Core 1.0",
+    "pageProducers": [
+      "SampleBank PDF Core 1.0",
+      "SampleBank PDF Core 1.0",
+      "SampleBank PDF Core 1.0"
+    ],
+    "creationDate": "2026-10-01T10:00:00.000Z",
+    "modificationDate": "2026-10-01T10:00:00.000Z",
+    "fontsUsed": [
+      "Helvetica",
+      "Helvetica-Bold",
+      "Courier"
+    ],
+    "secondFontCells": [],
+    "pageCount": 3
+  },
+  "integrityFindings": []
+}

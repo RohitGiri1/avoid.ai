@@ -341,5 +341,70 @@ describe('Manifest validation', () => {
     expect(() => parseManifest({ version: 2, packs: [] })).toThrow()
     expect(() => parseManifest({ version: 1, packs: [{ id: 'bad' }] })).toThrow()
     expect(() => parseManifest(null)).toThrow()
+
+    const extended = parseManifest({
+      version: 1,
+      packs: [
+        {
+          id: 'uw-1',
+          scenario: 'underwriting',
+          title: 'Underwriting Pack',
+          persona: 'A. Demo',
+          summary: 'Summary',
+          tests: 'Tests application + itr + gst kinds and extractionRecord',
+          files: [
+            {
+              name: 'app.pdf',
+              kind: 'application-form',
+              path: '/test-docs/uw-1/app.pdf',
+              sha256: 'b'.repeat(64),
+              bytes: 1024,
+            },
+            {
+              name: 'itr.pdf',
+              kind: 'itr-summary',
+              path: '/test-docs/uw-1/itr.pdf',
+              sha256: 'c'.repeat(64),
+              bytes: 900,
+            },
+            {
+              name: 'gst.pdf',
+              kind: 'gst-summary',
+              path: '/test-docs/uw-1/gst.pdf',
+              sha256: 'd'.repeat(64),
+              bytes: 950,
+            },
+          ],
+          extractionRecord: {
+            path: '/test-docs/uw-1/extraction-record.json',
+            sha256: 'e'.repeat(64),
+            bytes: 2048,
+          },
+        },
+      ],
+    })
+    expect(extended.packs[0].extractionRecord?.bytes).toBe(2048)
+
+    expect(() =>
+      parseManifest({
+        version: 1,
+        packs: [
+          {
+            id: 'uw-bad',
+            scenario: 'underwriting',
+            title: 'Bad Record',
+            persona: 'A. Demo',
+            summary: 'Summary',
+            tests: 'Rejects malformed extractionRecord',
+            files: [],
+            extractionRecord: {
+              path: '/test-docs/bad.json',
+              sha256: 'not-a-hash',
+              bytes: 10,
+            },
+          },
+        ],
+      }),
+    ).toThrow()
   })
 })

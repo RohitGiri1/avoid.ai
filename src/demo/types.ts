@@ -1,7 +1,22 @@
 export type ScenarioId = 'underwriting' | 'compliance'
 
 export type DocKind =
-  'bank-statement' | 'salary-slip' | 'bureau-summary' | 'circular' | 'policy' | 'memo' | 'other'
+  | 'bank-statement'
+  | 'application-form'
+  | 'salary-slip'
+  | 'bureau-summary'
+  | 'itr-summary'
+  | 'gst-summary'
+  | 'circular'
+  | 'policy'
+  | 'memo'
+  | 'other'
+
+export interface ExtractionRecordRef {
+  path: string
+  sha256: string
+  bytes: number
+}
 
 export interface PackFileEntry {
   name: string
@@ -19,6 +34,7 @@ export interface Pack {
   summary: string
   tests: string
   files: readonly PackFileEntry[]
+  extractionRecord?: ExtractionRecordRef
 }
 
 export interface DemoManifest {
@@ -73,6 +89,7 @@ export interface ScenarioDef<I, S> {
   title: string
   banner: string
   accepts(recognized: RecognizedFile[]): I | null
+  explainRejection?(recognized: RecognizedFile[]): string | null
   initialState(input: I): S
   steps: readonly StepDef<I, S>[]
 }

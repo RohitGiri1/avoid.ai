@@ -4,6 +4,7 @@ import { useScenario } from '@/demo/engine/useScenario'
 import { loadManifest } from '@/demo/manifest'
 import { recognizeFiles } from '@/demo/recognition'
 import type {
+  AuditEntry,
   DemoManifest,
   Pack,
   PackFileEntry,
@@ -31,7 +32,10 @@ export interface DemoShellProps<I, S> {
     status: ReturnType<typeof useScenario<I, S>>['status']
     state: S | null
     input: I | null
+    stepStatuses: ReturnType<typeof useScenario<I, S>>['stepStatuses']
     rerunLive: (overrides: Partial<I> | ((prev: I) => I)) => Promise<void>
+    appendLog: (entry: Omit<AuditEntry, 'atMs'> & { atMs?: number }) => void
+    manifest: DemoManifest
   }) => ReactNode
 }
 
@@ -83,6 +87,11 @@ export function DemoShell<I, S>({
     if (!recognition || recognition.recognized.length === 0) return null
     return scenarioDef.accepts(recognition.recognized)
   }, [recognition, scenarioDef])
+
+  const rejectionMessage = useMemo(() => {
+    if (!recognition || recognition.recognized.length === 0 || acceptedInput !== null) return null
+    return scenarioDef.explainRejection?.(recognition.recognized) ?? null
+  }, [acceptedInput, recognition, scenarioDef])
 
   const hasUnrecognisedOnly = Boolean(
     recognition &&
@@ -194,6 +203,16 @@ export function DemoShell<I, S>({
             <UnrecognisedPanel onBrowsePacks={handleBrowsePacks} />
           ) : null}
 
+          {rejectionMessage ? (
+            <div
+              role="alert"
+              className="rounded-2xl border border-caution/70 bg-caution/10 p-4 text-xs text-stage-ink"
+            >
+              <p className="font-mono font-medium text-caution">Cannot run yet</p>
+              <p className="mt-1 leading-relaxed text-stage-ink/90">{rejectionMessage}</p>
+            </div>
+          ) : null}
+
           <div className="flex flex-wrap items-center justify-between gap-3">
             <RunControls
               status={engine.status}
@@ -229,7 +248,10 @@ export function DemoShell<I, S>({
                 status: engine.status,
                 state: engine.state,
                 input: engine.input,
+                stepStatuses: engine.stepStatuses,
                 rerunLive: engine.rerunLive,
+                appendLog: engine.appendLog,
+                manifest,
               })}
             </div>
           ) : null}

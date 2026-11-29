@@ -1,0 +1,692 @@
+{
+  "version": 1,
+  "packId": "edited-statement",
+  "persona": "Rohan Demo · Salaried Executive",
+  "accountNumber": "SAMPLE-0003",
+  "periodLabel": "01 Apr 2026 - 30 Sep 2026",
+  "statementSummary": {
+    "openingBalance": 68500,
+    "closingBalance": 204572,
+    "totalCredits": 508790,
+    "totalDebits": 322718,
+    "transactionCount": 72,
+    "monthEndBalances": [
+      {
+        "month": "Apr 2026",
+        "balance": 88862
+      },
+      {
+        "month": "May 2026",
+        "balance": 110468
+      },
+      {
+        "month": "Jun 2026",
+        "balance": 141999
+      },
+      {
+        "month": "Jul 2026",
+        "balance": 163000
+      },
+      {
+        "month": "Aug 2026",
+        "balance": 183928
+      },
+      {
+        "month": "Sep 2026",
+        "balance": 204572
+      }
+    ]
+  },
+  "transactions": [
+    {
+      "rowNumber": 1,
+      "date": "02 Apr 2026",
+      "narration": "NEFT SALARY GREENLEAF DEMO RETAIL",
+      "debit": 0,
+      "credit": 74880,
+      "balance": 143380
+    },
+    {
+      "rowNumber": 2,
+      "date": "05 Apr 2026",
+      "narration": "NACH EMI DEMO PERSONAL CREDIT",
+      "debit": 14000,
+      "credit": 0,
+      "balance": 129380
+    },
+    {
+      "rowNumber": 3,
+      "date": "07 Apr 2026",
+      "narration": "IMPS RENT EXAMPLE COURTYARD",
+      "debit": 16500,
+      "credit": 0,
+      "balance": 112880
+    },
+    {
+      "rowNumber": 4,
+      "date": "09 Apr 2026",
+      "narration": "UPI MOCK GROCERY MART",
+      "debit": 3131,
+      "credit": 0,
+      "balance": 109749
+    },
+    {
+      "rowNumber": 5,
+      "date": "12 Apr 2026",
+      "narration": "UPI DEMO UTILITIES CORP",
+      "debit": 2132,
+      "credit": 0,
+      "balance": 107617
+    },
+    {
+      "rowNumber": 6,
+      "date": "15 Apr 2026",
+      "narration": "ATM WITHDRAWAL SAMPLE LANE",
+      "debit": 3500,
+      "credit": 0,
+      "balance": 104117
+    },
+    {
+      "rowNumber": 7,
+      "date": "18 Apr 2026",
+      "narration": "UPI SAMPLE STORE PURCHASE",
+      "debit": 1909,
+      "credit": 0,
+      "balance": 102208
+    },
+    {
+      "rowNumber": 8,
+      "date": "20 Apr 2026",
+      "narration": "POS SAMPLE RETAIL HUB",
+      "debit": 3181,
+      "credit": 0,
+      "balance": 99027
+    },
+    {
+      "rowNumber": 9,
+      "date": "22 Apr 2026",
+      "narration": "UPI DEMO PHARMACY CENTRE",
+      "debit": 995,
+      "credit": 0,
+      "balance": 98032
+    },
+    {
+      "rowNumber": 10,
+      "date": "24 Apr 2026",
+      "narration": "UPI SYNTHETIC TELECOM NET",
+      "debit": 899,
+      "credit": 0,
+      "balance": 97133
+    },
+    {
+      "rowNumber": 11,
+      "date": "26 Apr 2026",
+      "narration": "NEFT DEMO SAVINGS SWEEP",
+      "debit": 6000,
+      "credit": 0,
+      "balance": 91133
+    },
+    {
+      "rowNumber": 12,
+      "date": "28 Apr 2026",
+      "narration": "UPI EXAMPLE BAZAAR",
+      "debit": 2271,
+      "credit": 0,
+      "balance": 88862
+    },
+    {
+      "rowNumber": 13,
+      "date": "01 May 2026",
+      "narration": "NEFT SALARY GREENLEAF DEMO RETAIL",
+      "debit": 0,
+      "credit": 75120,
+      "balance": 163982
+    },
+    {
+      "rowNumber": 14,
+      "date": "05 May 2026",
+      "narration": "NACH EMI DEMO PERSONAL CREDIT",
+      "debit": 14000,
+      "credit": 0,
+      "balance": 149982
+    },
+    {
+      "rowNumber": 15,
+      "date": "07 May 2026",
+      "narration": "IMPS RENT EXAMPLE COURTYARD",
+      "debit": 16500,
+      "credit": 0,
+      "balance": 133482
+    },
+    {
+      "rowNumber": 16,
+      "date": "09 May 2026",
+      "narration": "UPI MOCK GROCERY MART",
+      "debit": 2519,
+      "credit": 0,
+      "balance": 130963
+    },
+    {
+      "rowNumber": 17,
+      "date": "12 May 2026",
+      "narration": "UPI DEMO UTILITIES CORP",
+      "debit": 1865,
+      "credit": 0,
+      "balance": 129098
+    },
+    {
+      "rowNumber": 18,
+      "date": "15 May 2026",
+      "narration": "ATM WITHDRAWAL SAMPLE LANE",
+      "debit": 3500,
+      "credit": 0,
+      "balance": 125598
+    },
+    {
+      "rowNumber": 19,
+      "date": "18 May 2026",
+      "narration": "UPI SAMPLE STORE PURCHASE",
+      "debit": 1796,
+      "credit": 0,
+      "balance": 123802
+    },
+    {
+      "rowNumber": 20,
+      "date": "20 May 2026",
+      "narration": "POS SAMPLE RETAIL HUB",
+      "debit": 2990,
+      "credit": 0,
+      "balance": 120812
+    },
+    {
+      "rowNumber": 21,
+      "date": "22 May 2026",
+      "narration": "UPI DEMO PHARMACY CENTRE",
+      "debit": 972,
+      "credit": 0,
+      "balance": 119840
+    },
+    {
+      "rowNumber": 22,
+      "date": "24 May 2026",
+      "narration": "UPI SYNTHETIC TELECOM NET",
+      "debit": 899,
+      "credit": 0,
+      "balance": 118941
+    },
+    {
+      "rowNumber": 23,
+      "date": "26 May 2026",
+      "narration": "NEFT DEMO SAVINGS SWEEP",
+      "debit": 6000,
+      "credit": 0,
+      "balance": 112941
+    },
+    {
+      "rowNumber": 24,
+      "date": "28 May 2026",
+      "narration": "UPI EXAMPLE BAZAAR",
+      "debit": 2473,
+      "credit": 0,
+      "balance": 110468
+    },
+    {
+      "rowNumber": 25,
+      "date": "02 Jun 2026",
+      "narration": "NEFT SALARY GREENLEAF DEMO RETAIL",
+      "debit": 0,
+      "credit": 74960,
+      "balance": 185428
+    },
+    {
+      "rowNumber": 26,
+      "date": "05 Jun 2026",
+      "narration": "NACH EMI DEMO PERSONAL CREDIT",
+      "debit": 14000,
+      "credit": 0,
+      "balance": 171428
+    },
+    {
+      "rowNumber": 27,
+      "date": "07 Jun 2026",
+      "narration": "IMPS RENT EXAMPLE COURTYARD",
+      "debit": 16500,
+      "credit": 0,
+      "balance": 154928
+    },
+    {
+      "rowNumber": 28,
+      "date": "09 Jun 2026",
+      "narration": "UPI MOCK GROCERY MART",
+      "debit": 2866,
+      "credit": 0,
+      "balance": 152062
+    },
+    {
+      "rowNumber": 29,
+      "date": "12 Jun 2026",
+      "narration": "UPI DEMO UTILITIES CORP",
+      "debit": 1946,
+      "credit": 0,
+      "balance": 150116
+    },
+    {
+      "rowNumber": 30,
+      "date": "15 Jun 2026",
+      "narration": "ATM WITHDRAWAL SAMPLE LANE",
+      "debit": 3500,
+      "credit": 0,
+      "balance": 146616
+    },
+    {
+      "rowNumber": 31,
+      "date": "18 Jun 2026",
+      "narration": "NEFT CLIENT RETAINER RECEIPT",
+      "debit": 0,
+      "credit": 58500,
+      "balance": 215116
+    },
+    {
+      "rowNumber": 32,
+      "date": "20 Jun 2026",
+      "narration": "POS SAMPLE RETAIL HUB",
+      "debit": 3048,
+      "credit": 0,
+      "balance": 152068
+    },
+    {
+      "rowNumber": 33,
+      "date": "22 Jun 2026",
+      "narration": "UPI DEMO PHARMACY CENTRE",
+      "debit": 1206,
+      "credit": 0,
+      "balance": 150862
+    },
+    {
+      "rowNumber": 34,
+      "date": "24 Jun 2026",
+      "narration": "UPI SYNTHETIC TELECOM NET",
+      "debit": 899,
+      "credit": 0,
+      "balance": 149963
+    },
+    {
+      "rowNumber": 35,
+      "date": "26 Jun 2026",
+      "narration": "NEFT DEMO SAVINGS SWEEP",
+      "debit": 6000,
+      "credit": 0,
+      "balance": 143963
+    },
+    {
+      "rowNumber": 36,
+      "date": "28 Jun 2026",
+      "narration": "UPI EXAMPLE BAZAAR",
+      "debit": 1964,
+      "credit": 0,
+      "balance": 141999
+    },
+    {
+      "rowNumber": 37,
+      "date": "01 Jul 2026",
+      "narration": "NEFT SALARY GREENLEAF DEMO RETAIL",
+      "debit": 0,
+      "credit": 75240,
+      "balance": 217239
+    },
+    {
+      "rowNumber": 38,
+      "date": "05 Jul 2026",
+      "narration": "NACH EMI DEMO PERSONAL CREDIT",
+      "debit": 14000,
+      "credit": 0,
+      "balance": 203239
+    },
+    {
+      "rowNumber": 39,
+      "date": "07 Jul 2026",
+      "narration": "IMPS RENT EXAMPLE COURTYARD",
+      "debit": 16500,
+      "credit": 0,
+      "balance": 186739
+    },
+    {
+      "rowNumber": 40,
+      "date": "09 Jul 2026",
+      "narration": "UPI MOCK GROCERY MART",
+      "debit": 2745,
+      "credit": 0,
+      "balance": 183994
+    },
+    {
+      "rowNumber": 41,
+      "date": "12 Jul 2026",
+      "narration": "UPI DEMO UTILITIES CORP",
+      "debit": 1996,
+      "credit": 0,
+      "balance": 181998
+    },
+    {
+      "rowNumber": 42,
+      "date": "15 Jul 2026",
+      "narration": "ATM WITHDRAWAL SAMPLE LANE",
+      "debit": 3500,
+      "credit": 0,
+      "balance": 178498
+    },
+    {
+      "rowNumber": 43,
+      "date": "18 Jul 2026",
+      "narration": "UPI SAMPLE STORE PURCHASE",
+      "debit": 1760,
+      "credit": 0,
+      "balance": 176738
+    },
+    {
+      "rowNumber": 44,
+      "date": "20 Jul 2026",
+      "narration": "POS SAMPLE RETAIL HUB",
+      "debit": 3298,
+      "credit": 0,
+      "balance": 173440
+    },
+    {
+      "rowNumber": 45,
+      "date": "22 Jul 2026",
+      "narration": "UPI DEMO PHARMACY CENTRE",
+      "debit": 936,
+      "credit": 0,
+      "balance": 172504
+    },
+    {
+      "rowNumber": 46,
+      "date": "24 Jul 2026",
+      "narration": "UPI SYNTHETIC TELECOM NET",
+      "debit": 899,
+      "credit": 0,
+      "balance": 171605
+    },
+    {
+      "rowNumber": 47,
+      "date": "26 Jul 2026",
+      "narration": "NEFT DEMO SAVINGS SWEEP",
+      "debit": 6000,
+      "credit": 0,
+      "balance": 165605
+    },
+    {
+      "rowNumber": 48,
+      "date": "28 Jul 2026",
+      "narration": "UPI EXAMPLE BAZAAR",
+      "debit": 2605,
+      "credit": 0,
+      "balance": 163000
+    },
+    {
+      "rowNumber": 49,
+      "date": "03 Aug 2026",
+      "narration": "NEFT SALARY GREENLEAF DEMO RETAIL",
+      "debit": 0,
+      "credit": 74910,
+      "balance": 237910
+    },
+    {
+      "rowNumber": 50,
+      "date": "05 Aug 2026",
+      "narration": "NACH EMI DEMO PERSONAL CREDIT",
+      "debit": 14000,
+      "credit": 0,
+      "balance": 223910
+    },
+    {
+      "rowNumber": 51,
+      "date": "07 Aug 2026",
+      "narration": "IMPS RENT EXAMPLE COURTYARD",
+      "debit": 16500,
+      "credit": 0,
+      "balance": 207410
+    },
+    {
+      "rowNumber": 52,
+      "date": "09 Aug 2026",
+      "narration": "UPI MOCK GROCERY MART",
+      "debit": 3154,
+      "credit": 0,
+      "balance": 204256
+    },
+    {
+      "rowNumber": 53,
+      "date": "12 Aug 2026",
+      "narration": "UPI DEMO UTILITIES CORP",
+      "debit": 1808,
+      "credit": 0,
+      "balance": 202448
+    },
+    {
+      "rowNumber": 54,
+      "date": "15 Aug 2026",
+      "narration": "ATM WITHDRAWAL SAMPLE LANE",
+      "debit": 3500,
+      "credit": 0,
+      "balance": 198948
+    },
+    {
+      "rowNumber": 55,
+      "date": "18 Aug 2026",
+      "narration": "UPI SAMPLE STORE PURCHASE",
+      "debit": 1483,
+      "credit": 0,
+      "balance": 197465
+    },
+    {
+      "rowNumber": 56,
+      "date": "20 Aug 2026",
+      "narration": "POS SAMPLE RETAIL HUB",
+      "debit": 3129,
+      "credit": 0,
+      "balance": 194336
+    },
+    {
+      "rowNumber": 57,
+      "date": "22 Aug 2026",
+      "narration": "UPI DEMO PHARMACY CENTRE",
+      "debit": 1114,
+      "credit": 0,
+      "balance": 193222
+    },
+    {
+      "rowNumber": 58,
+      "date": "24 Aug 2026",
+      "narration": "UPI SYNTHETIC TELECOM NET",
+      "debit": 899,
+      "credit": 0,
+      "balance": 192323
+    },
+    {
+      "rowNumber": 59,
+      "date": "26 Aug 2026",
+      "narration": "NEFT DEMO SAVINGS SWEEP",
+      "debit": 6000,
+      "credit": 0,
+      "balance": 186323
+    },
+    {
+      "rowNumber": 60,
+      "date": "28 Aug 2026",
+      "narration": "UPI EXAMPLE BAZAAR",
+      "debit": 2395,
+      "credit": 0,
+      "balance": 183928
+    },
+    {
+      "rowNumber": 61,
+      "date": "02 Sep 2026",
+      "narration": "NEFT SALARY GREENLEAF DEMO RETAIL",
+      "debit": 0,
+      "credit": 75180,
+      "balance": 259108
+    },
+    {
+      "rowNumber": 62,
+      "date": "05 Sep 2026",
+      "narration": "NACH EMI DEMO PERSONAL CREDIT",
+      "debit": 14000,
+      "credit": 0,
+      "balance": 245108
+    },
+    {
+      "rowNumber": 63,
+      "date": "07 Sep 2026",
+      "narration": "IMPS RENT EXAMPLE COURTYARD",
+      "debit": 16500,
+      "credit": 0,
+      "balance": 228608
+    },
+    {
+      "rowNumber": 64,
+      "date": "09 Sep 2026",
+      "narration": "UPI MOCK GROCERY MART",
+      "debit": 2247,
+      "credit": 0,
+      "balance": 226361
+    },
+    {
+      "rowNumber": 65,
+      "date": "12 Sep 2026",
+      "narration": "UPI DEMO UTILITIES CORP",
+      "debit": 1969,
+      "credit": 0,
+      "balance": 224392
+    },
+    {
+      "rowNumber": 66,
+      "date": "15 Sep 2026",
+      "narration": "ATM WITHDRAWAL SAMPLE LANE",
+      "debit": 3500,
+      "credit": 0,
+      "balance": 220892
+    },
+    {
+      "rowNumber": 67,
+      "date": "18 Sep 2026",
+      "narration": "UPI SAMPLE STORE PURCHASE",
+      "debit": 1891,
+      "credit": 0,
+      "balance": 219001
+    },
+    {
+      "rowNumber": 68,
+      "date": "20 Sep 2026",
+      "narration": "POS SAMPLE RETAIL HUB",
+      "debit": 3583,
+      "credit": 0,
+      "balance": 215418
+    },
+    {
+      "rowNumber": 69,
+      "date": "22 Sep 2026",
+      "narration": "UPI DEMO PHARMACY CENTRE",
+      "debit": 1105,
+      "credit": 0,
+      "balance": 214313
+    },
+    {
+      "rowNumber": 70,
+      "date": "24 Sep 2026",
+      "narration": "UPI SYNTHETIC TELECOM NET",
+      "debit": 899,
+      "credit": 0,
+      "balance": 213414
+    },
+    {
+      "rowNumber": 71,
+      "date": "26 Sep 2026",
+      "narration": "NEFT DEMO SAVINGS SWEEP",
+      "debit": 6000,
+      "credit": 0,
+      "balance": 207414
+    },
+    {
+      "rowNumber": 72,
+      "date": "28 Sep 2026",
+      "narration": "UPI EXAMPLE BAZAAR",
+      "debit": 2842,
+      "credit": 0,
+      "balance": 204572
+    }
+  ],
+  "application": {
+    "applicantName": "Rohan Demo",
+    "applicantId": "DEMO-APP-003",
+    "employerOrBusiness": "Greenleaf Demo Retail Pvt Ltd",
+    "employmentType": "salaried",
+    "declaredMonthlyIncome": 75000,
+    "declaredMonthlyObligations": 14000,
+    "requestedAmount": 500000,
+    "tenureMonths": 36
+  },
+  "salarySlip": {
+    "employeeName": "Rohan Demo",
+    "employerName": "Greenleaf Demo Retail Pvt Ltd",
+    "monthLabel": "September 2026",
+    "grossPay": 83200,
+    "deductions": 8200,
+    "netPay": 75000
+  },
+  "bureauSummary": {
+    "historyMonths": 30,
+    "activeLoansCount": 1,
+    "totalReportedMonthlyEmi": 14000,
+    "bouncesLast6Months": 0,
+    "enquiriesLast6Months": 2
+  },
+  "pdfMetadata": {
+    "title": "SAMPLE Bank Statement - edited-statement",
+    "producer": "QuickEdit PDF 2.4 (Modified Page 2)",
+    "pageProducers": [
+      "SampleBank PDF Core 1.0",
+      "QuickEdit PDF 2.4 (Modified Page 2)",
+      "SampleBank PDF Core 1.0"
+    ],
+    "creationDate": "2026-10-01T10:00:00.000Z",
+    "modificationDate": "2026-10-03T18:42:15.000Z",
+    "fontsUsed": [
+      "Helvetica",
+      "Helvetica-Bold",
+      "Courier",
+      "Times-Bold"
+    ],
+    "secondFontCells": [
+      {
+        "rowNumber": 31,
+        "columns": [
+          "date",
+          "credit",
+          "balance"
+        ],
+        "font": "Times-Bold"
+      }
+    ],
+    "pageCount": 3
+  },
+  "integrityFindings": [
+    {
+      "id": "mod-after-create",
+      "severity": "high",
+      "label": "Modification timestamp mismatch",
+      "detail": "PDF ModificationDate (2026-10-03T18:42:15.000Z) is 56h 42m later than CreationDate (2026-10-01T10:00:00.000Z)."
+    },
+    {
+      "id": "producer-mismatch",
+      "severity": "high",
+      "label": "Page producer string differs",
+      "detail": "Page 2 metadata producer (\"QuickEdit PDF 2.4 (Modified Page 2)\") differs from unedited statement pages (\"SampleBank PDF Core 1.0\")."
+    },
+    {
+      "id": "mixed-font-cells",
+      "severity": "high",
+      "label": "Secondary font embedded on edited cells",
+      "detail": "3 cells on Row 31 (Date, Credit, Balance) use TimesRomanBold instead of the statement table font (Helvetica)."
+    }
+  ]
+}

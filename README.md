@@ -10,6 +10,8 @@ This repository contains the P0 foundation for the scroll-driven investor pitch 
 - `npm run build` — Run strict TypeScript check (`tsc -b`) and production build
 - `npm run preview` — Preview production build locally
 - `npm run lint` — Run ESLint across the repository
+- `npm run test` — Run Vitest unit & generator tests
+- `npm run gen:docs` — Deterministically regenerate synthetic PDF test packs in `public/test-docs/` (see [docs/test-packs.md](docs/test-packs.md))
 
 ## Folder Structure
 

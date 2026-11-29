@@ -35,6 +35,7 @@ export interface ScenarioRunner<I, S> {
   setSpeed(speed: 1 | 2): void
   skipToResult(): Promise<void>
   rerunLive(overrides: Partial<I> | ((prev: I) => I)): Promise<void>
+  appendLog(entry: Omit<AuditEntry, 'atMs'> & { atMs?: number }): void
   destroy(): void
 }
 
@@ -420,6 +421,23 @@ export function createScenarioRunner<I, S>(
     await runFromIndex(firstLiveIdx, preLiveElapsedMs)
   }
 
+  const appendLog = (entry: Omit<AuditEntry, 'atMs'> & { atMs?: number }) => {
+    const computedAt =
+      entry.atMs !== undefined
+        ? entry.atMs
+        : reducedMotion
+          ? 0
+          : elapsedMs + (activeSegmentStart > 0 ? Date.now() - activeSegmentStart : 0)
+    log = [
+      ...log,
+      {
+        ...entry,
+        atMs: computedAt,
+      },
+    ]
+    emit()
+  }
+
   const destroy = () => {
     cancelExecution()
   }
@@ -435,6 +453,7 @@ export function createScenarioRunner<I, S>(
     setSpeed,
     skipToResult,
     rerunLive,
+    appendLog,
     destroy,
   }
 }

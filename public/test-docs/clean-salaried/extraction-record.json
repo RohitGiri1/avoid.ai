@@ -1,0 +1,662 @@
+{
+  "version": 1,
+  "packId": "clean-salaried",
+  "persona": "Aarav Demo · Salaried Engineer",
+  "accountNumber": "SAMPLE-0001",
+  "periodLabel": "01 Apr 2026 - 30 Sep 2026",
+  "statementSummary": {
+    "openingBalance": 112000,
+    "closingBalance": 278326,
+    "totalCredits": 510320,
+    "totalDebits": 343994,
+    "transactionCount": 72,
+    "monthEndBalances": [
+      {
+        "month": "Apr 2026",
+        "balance": 138877
+      },
+      {
+        "month": "May 2026",
+        "balance": 166120
+      },
+      {
+        "month": "Jun 2026",
+        "balance": 193989
+      },
+      {
+        "month": "Jul 2026",
+        "balance": 222260
+      },
+      {
+        "month": "Aug 2026",
+        "balance": 250314
+      },
+      {
+        "month": "Sep 2026",
+        "balance": 278326
+      }
+    ]
+  },
+  "transactions": [
+    {
+      "rowNumber": 1,
+      "date": "01 Apr 2026",
+      "narration": "NEFT SALARY KITEWORKS DEMO SOFTWARE",
+      "debit": 0,
+      "credit": 84820,
+      "balance": 196820
+    },
+    {
+      "rowNumber": 2,
+      "date": "05 Apr 2026",
+      "narration": "NACH EMI DEMO HOUSING FIN",
+      "debit": 12500,
+      "credit": 0,
+      "balance": 184320
+    },
+    {
+      "rowNumber": 3,
+      "date": "07 Apr 2026",
+      "narration": "UPI PAY SYNTHETIC GROCERS MART",
+      "debit": 2589,
+      "credit": 0,
+      "balance": 181731
+    },
+    {
+      "rowNumber": 4,
+      "date": "10 Apr 2026",
+      "narration": "UPI UTILITY DEMO POWER BOARD",
+      "debit": 2347,
+      "credit": 0,
+      "balance": 179384
+    },
+    {
+      "rowNumber": 5,
+      "date": "12 Apr 2026",
+      "narration": "IMPS RENT EXAMPLE APARTMENTS",
+      "debit": 18000,
+      "credit": 0,
+      "balance": 161384
+    },
+    {
+      "rowNumber": 6,
+      "date": "14 Apr 2026",
+      "narration": "ATM CASH WITHDRAWAL SAMPLE STN",
+      "debit": 4000,
+      "credit": 0,
+      "balance": 157384
+    },
+    {
+      "rowNumber": 7,
+      "date": "16 Apr 2026",
+      "narration": "UPI PHARMACY MOCK WELLNESS",
+      "debit": 1586,
+      "credit": 0,
+      "balance": 155798
+    },
+    {
+      "rowNumber": 8,
+      "date": "19 Apr 2026",
+      "narration": "POS CARD DEMO TRANSIT FUEL",
+      "debit": 2871,
+      "credit": 0,
+      "balance": 152927
+    },
+    {
+      "rowNumber": 9,
+      "date": "21 Apr 2026",
+      "narration": "UPI SYNTHETIC TELECOM BILL",
+      "debit": 999,
+      "credit": 0,
+      "balance": 151928
+    },
+    {
+      "rowNumber": 10,
+      "date": "23 Apr 2026",
+      "narration": "UPI EXAMPLE COFFEE WORKS",
+      "debit": 842,
+      "credit": 0,
+      "balance": 151086
+    },
+    {
+      "rowNumber": 11,
+      "date": "25 Apr 2026",
+      "narration": "NEFT TRANSFER SAMPLE SIP INVEST",
+      "debit": 8000,
+      "credit": 0,
+      "balance": 143086
+    },
+    {
+      "rowNumber": 12,
+      "date": "28 Apr 2026",
+      "narration": "UPI DEMO SUPERMARKET",
+      "debit": 4209,
+      "credit": 0,
+      "balance": 138877
+    },
+    {
+      "rowNumber": 13,
+      "date": "02 May 2026",
+      "narration": "NEFT SALARY KITEWORKS DEMO SOFTWARE",
+      "debit": 0,
+      "credit": 85150,
+      "balance": 224027
+    },
+    {
+      "rowNumber": 14,
+      "date": "05 May 2026",
+      "narration": "NACH EMI DEMO HOUSING FIN",
+      "debit": 12500,
+      "credit": 0,
+      "balance": 211527
+    },
+    {
+      "rowNumber": 15,
+      "date": "07 May 2026",
+      "narration": "UPI PAY SYNTHETIC GROCERS MART",
+      "debit": 3222,
+      "credit": 0,
+      "balance": 208305
+    },
+    {
+      "rowNumber": 16,
+      "date": "10 May 2026",
+      "narration": "UPI UTILITY DEMO POWER BOARD",
+      "debit": 2476,
+      "credit": 0,
+      "balance": 205829
+    },
+    {
+      "rowNumber": 17,
+      "date": "12 May 2026",
+      "narration": "IMPS RENT EXAMPLE APARTMENTS",
+      "debit": 18000,
+      "credit": 0,
+      "balance": 187829
+    },
+    {
+      "rowNumber": 18,
+      "date": "14 May 2026",
+      "narration": "ATM CASH WITHDRAWAL SAMPLE STN",
+      "debit": 4000,
+      "credit": 0,
+      "balance": 183829
+    },
+    {
+      "rowNumber": 19,
+      "date": "16 May 2026",
+      "narration": "UPI PHARMACY MOCK WELLNESS",
+      "debit": 1305,
+      "credit": 0,
+      "balance": 182524
+    },
+    {
+      "rowNumber": 20,
+      "date": "19 May 2026",
+      "narration": "POS CARD DEMO TRANSIT FUEL",
+      "debit": 2193,
+      "credit": 0,
+      "balance": 180331
+    },
+    {
+      "rowNumber": 21,
+      "date": "21 May 2026",
+      "narration": "UPI SYNTHETIC TELECOM BILL",
+      "debit": 999,
+      "credit": 0,
+      "balance": 179332
+    },
+    {
+      "rowNumber": 22,
+      "date": "23 May 2026",
+      "narration": "UPI EXAMPLE COFFEE WORKS",
+      "debit": 842,
+      "credit": 0,
+      "balance": 178490
+    },
+    {
+      "rowNumber": 23,
+      "date": "25 May 2026",
+      "narration": "NEFT TRANSFER SAMPLE SIP INVEST",
+      "debit": 8000,
+      "credit": 0,
+      "balance": 170490
+    },
+    {
+      "rowNumber": 24,
+      "date": "28 May 2026",
+      "narration": "UPI DEMO SUPERMARKET",
+      "debit": 4370,
+      "credit": 0,
+      "balance": 166120
+    },
+    {
+      "rowNumber": 25,
+      "date": "01 Jun 2026",
+      "narration": "NEFT SALARY KITEWORKS DEMO SOFTWARE",
+      "debit": 0,
+      "credit": 84940,
+      "balance": 251060
+    },
+    {
+      "rowNumber": 26,
+      "date": "05 Jun 2026",
+      "narration": "NACH EMI DEMO HOUSING FIN",
+      "debit": 12500,
+      "credit": 0,
+      "balance": 238560
+    },
+    {
+      "rowNumber": 27,
+      "date": "07 Jun 2026",
+      "narration": "UPI PAY SYNTHETIC GROCERS MART",
+      "debit": 2947,
+      "credit": 0,
+      "balance": 235613
+    },
+    {
+      "rowNumber": 28,
+      "date": "10 Jun 2026",
+      "narration": "UPI UTILITY DEMO POWER BOARD",
+      "debit": 2418,
+      "credit": 0,
+      "balance": 233195
+    },
+    {
+      "rowNumber": 29,
+      "date": "12 Jun 2026",
+      "narration": "IMPS RENT EXAMPLE APARTMENTS",
+      "debit": 18000,
+      "credit": 0,
+      "balance": 215195
+    },
+    {
+      "rowNumber": 30,
+      "date": "14 Jun 2026",
+      "narration": "ATM CASH WITHDRAWAL SAMPLE STN",
+      "debit": 4000,
+      "credit": 0,
+      "balance": 211195
+    },
+    {
+      "rowNumber": 31,
+      "date": "16 Jun 2026",
+      "narration": "UPI PHARMACY MOCK WELLNESS",
+      "debit": 1528,
+      "credit": 0,
+      "balance": 209667
+    },
+    {
+      "rowNumber": 32,
+      "date": "19 Jun 2026",
+      "narration": "POS CARD DEMO TRANSIT FUEL",
+      "debit": 2231,
+      "credit": 0,
+      "balance": 207436
+    },
+    {
+      "rowNumber": 33,
+      "date": "21 Jun 2026",
+      "narration": "UPI SYNTHETIC TELECOM BILL",
+      "debit": 999,
+      "credit": 0,
+      "balance": 206437
+    },
+    {
+      "rowNumber": 34,
+      "date": "23 Jun 2026",
+      "narration": "UPI EXAMPLE COFFEE WORKS",
+      "debit": 680,
+      "credit": 0,
+      "balance": 205757
+    },
+    {
+      "rowNumber": 35,
+      "date": "25 Jun 2026",
+      "narration": "NEFT TRANSFER SAMPLE SIP INVEST",
+      "debit": 8000,
+      "credit": 0,
+      "balance": 197757
+    },
+    {
+      "rowNumber": 36,
+      "date": "28 Jun 2026",
+      "narration": "UPI DEMO SUPERMARKET",
+      "debit": 3768,
+      "credit": 0,
+      "balance": 193989
+    },
+    {
+      "rowNumber": 37,
+      "date": "02 Jul 2026",
+      "narration": "NEFT SALARY KITEWORKS DEMO SOFTWARE",
+      "debit": 0,
+      "credit": 85210,
+      "balance": 279199
+    },
+    {
+      "rowNumber": 38,
+      "date": "05 Jul 2026",
+      "narration": "NACH EMI DEMO HOUSING FIN",
+      "debit": 12500,
+      "credit": 0,
+      "balance": 266699
+    },
+    {
+      "rowNumber": 39,
+      "date": "07 Jul 2026",
+      "narration": "UPI PAY SYNTHETIC GROCERS MART",
+      "debit": 2441,
+      "credit": 0,
+      "balance": 264258
+    },
+    {
+      "rowNumber": 40,
+      "date": "10 Jul 2026",
+      "narration": "UPI UTILITY DEMO POWER BOARD",
+      "debit": 1977,
+      "credit": 0,
+      "balance": 262281
+    },
+    {
+      "rowNumber": 41,
+      "date": "12 Jul 2026",
+      "narration": "IMPS RENT EXAMPLE APARTMENTS",
+      "debit": 18000,
+      "credit": 0,
+      "balance": 244281
+    },
+    {
+      "rowNumber": 42,
+      "date": "14 Jul 2026",
+      "narration": "ATM CASH WITHDRAWAL SAMPLE STN",
+      "debit": 4000,
+      "credit": 0,
+      "balance": 240281
+    },
+    {
+      "rowNumber": 43,
+      "date": "16 Jul 2026",
+      "narration": "UPI PHARMACY MOCK WELLNESS",
+      "debit": 1784,
+      "credit": 0,
+      "balance": 238497
+    },
+    {
+      "rowNumber": 44,
+      "date": "19 Jul 2026",
+      "narration": "POS CARD DEMO TRANSIT FUEL",
+      "debit": 2425,
+      "credit": 0,
+      "balance": 236072
+    },
+    {
+      "rowNumber": 45,
+      "date": "21 Jul 2026",
+      "narration": "UPI SYNTHETIC TELECOM BILL",
+      "debit": 999,
+      "credit": 0,
+      "balance": 235073
+    },
+    {
+      "rowNumber": 46,
+      "date": "23 Jul 2026",
+      "narration": "UPI EXAMPLE COFFEE WORKS",
+      "debit": 678,
+      "credit": 0,
+      "balance": 234395
+    },
+    {
+      "rowNumber": 47,
+      "date": "25 Jul 2026",
+      "narration": "NEFT TRANSFER SAMPLE SIP INVEST",
+      "debit": 8000,
+      "credit": 0,
+      "balance": 226395
+    },
+    {
+      "rowNumber": 48,
+      "date": "28 Jul 2026",
+      "narration": "UPI DEMO SUPERMARKET",
+      "debit": 4135,
+      "credit": 0,
+      "balance": 222260
+    },
+    {
+      "rowNumber": 49,
+      "date": "01 Aug 2026",
+      "narration": "NEFT SALARY KITEWORKS DEMO SOFTWARE",
+      "debit": 0,
+      "credit": 84890,
+      "balance": 307150
+    },
+    {
+      "rowNumber": 50,
+      "date": "05 Aug 2026",
+      "narration": "NACH EMI DEMO HOUSING FIN",
+      "debit": 12500,
+      "credit": 0,
+      "balance": 294650
+    },
+    {
+      "rowNumber": 51,
+      "date": "07 Aug 2026",
+      "narration": "UPI PAY SYNTHETIC GROCERS MART",
+      "debit": 2459,
+      "credit": 0,
+      "balance": 292191
+    },
+    {
+      "rowNumber": 52,
+      "date": "10 Aug 2026",
+      "narration": "UPI UTILITY DEMO POWER BOARD",
+      "debit": 2233,
+      "credit": 0,
+      "balance": 289958
+    },
+    {
+      "rowNumber": 53,
+      "date": "12 Aug 2026",
+      "narration": "IMPS RENT EXAMPLE APARTMENTS",
+      "debit": 18000,
+      "credit": 0,
+      "balance": 271958
+    },
+    {
+      "rowNumber": 54,
+      "date": "14 Aug 2026",
+      "narration": "ATM CASH WITHDRAWAL SAMPLE STN",
+      "debit": 4000,
+      "credit": 0,
+      "balance": 267958
+    },
+    {
+      "rowNumber": 55,
+      "date": "16 Aug 2026",
+      "narration": "UPI PHARMACY MOCK WELLNESS",
+      "debit": 1147,
+      "credit": 0,
+      "balance": 266811
+    },
+    {
+      "rowNumber": 56,
+      "date": "19 Aug 2026",
+      "narration": "POS CARD DEMO TRANSIT FUEL",
+      "debit": 2622,
+      "credit": 0,
+      "balance": 264189
+    },
+    {
+      "rowNumber": 57,
+      "date": "21 Aug 2026",
+      "narration": "UPI SYNTHETIC TELECOM BILL",
+      "debit": 999,
+      "credit": 0,
+      "balance": 263190
+    },
+    {
+      "rowNumber": 58,
+      "date": "23 Aug 2026",
+      "narration": "UPI EXAMPLE COFFEE WORKS",
+      "debit": 1080,
+      "credit": 0,
+      "balance": 262110
+    },
+    {
+      "rowNumber": 59,
+      "date": "25 Aug 2026",
+      "narration": "NEFT TRANSFER SAMPLE SIP INVEST",
+      "debit": 8000,
+      "credit": 0,
+      "balance": 254110
+    },
+    {
+      "rowNumber": 60,
+      "date": "28 Aug 2026",
+      "narration": "UPI DEMO SUPERMARKET",
+      "debit": 3796,
+      "credit": 0,
+      "balance": 250314
+    },
+    {
+      "rowNumber": 61,
+      "date": "01 Sep 2026",
+      "narration": "NEFT SALARY KITEWORKS DEMO SOFTWARE",
+      "debit": 0,
+      "credit": 85310,
+      "balance": 335624
+    },
+    {
+      "rowNumber": 62,
+      "date": "05 Sep 2026",
+      "narration": "NACH EMI DEMO HOUSING FIN",
+      "debit": 12500,
+      "credit": 0,
+      "balance": 323124
+    },
+    {
+      "rowNumber": 63,
+      "date": "07 Sep 2026",
+      "narration": "UPI PAY SYNTHETIC GROCERS MART",
+      "debit": 3444,
+      "credit": 0,
+      "balance": 319680
+    },
+    {
+      "rowNumber": 64,
+      "date": "10 Sep 2026",
+      "narration": "UPI UTILITY DEMO POWER BOARD",
+      "debit": 2448,
+      "credit": 0,
+      "balance": 317232
+    },
+    {
+      "rowNumber": 65,
+      "date": "12 Sep 2026",
+      "narration": "IMPS RENT EXAMPLE APARTMENTS",
+      "debit": 18000,
+      "credit": 0,
+      "balance": 299232
+    },
+    {
+      "rowNumber": 66,
+      "date": "14 Sep 2026",
+      "narration": "ATM CASH WITHDRAWAL SAMPLE STN",
+      "debit": 4000,
+      "credit": 0,
+      "balance": 295232
+    },
+    {
+      "rowNumber": 67,
+      "date": "16 Sep 2026",
+      "narration": "UPI PHARMACY MOCK WELLNESS",
+      "debit": 1664,
+      "credit": 0,
+      "balance": 293568
+    },
+    {
+      "rowNumber": 68,
+      "date": "19 Sep 2026",
+      "narration": "POS CARD DEMO TRANSIT FUEL",
+      "debit": 2181,
+      "credit": 0,
+      "balance": 291387
+    },
+    {
+      "rowNumber": 69,
+      "date": "21 Sep 2026",
+      "narration": "UPI SYNTHETIC TELECOM BILL",
+      "debit": 999,
+      "credit": 0,
+      "balance": 290388
+    },
+    {
+      "rowNumber": 70,
+      "date": "23 Sep 2026",
+      "narration": "UPI EXAMPLE COFFEE WORKS",
+      "debit": 729,
+      "credit": 0,
+      "balance": 289659
+    },
+    {
+      "rowNumber": 71,
+      "date": "25 Sep 2026",
+      "narration": "NEFT TRANSFER SAMPLE SIP INVEST",
+      "debit": 8000,
+      "credit": 0,
+      "balance": 281659
+    },
+    {
+      "rowNumber": 72,
+      "date": "28 Sep 2026",
+      "narration": "UPI DEMO SUPERMARKET",
+      "debit": 3333,
+      "credit": 0,
+      "balance": 278326
+    }
+  ],
+  "application": {
+    "applicantName": "Aarav Demo",
+    "applicantId": "DEMO-APP-001",
+    "employerOrBusiness": "Kiteworks Demo Software Pvt Ltd",
+    "employmentType": "salaried",
+    "declaredMonthlyIncome": 85000,
+    "declaredMonthlyObligations": 12500,
+    "requestedAmount": 600000,
+    "tenureMonths": 48
+  },
+  "salarySlip": {
+    "employeeName": "Aarav Demo",
+    "employerName": "Kiteworks Demo Software Pvt Ltd",
+    "monthLabel": "September 2026",
+    "grossPay": 94500,
+    "deductions": 9500,
+    "netPay": 85000
+  },
+  "bureauSummary": {
+    "historyMonths": 42,
+    "activeLoansCount": 1,
+    "totalReportedMonthlyEmi": 12500,
+    "bouncesLast6Months": 0,
+    "enquiriesLast6Months": 1
+  },
+  "pdfMetadata": {
+    "title": "SAMPLE Bank Statement - clean-salaried",
+    "producer": "SampleBank PDF Core 1.0",
+    "pageProducers": [
+      "SampleBank PDF Core 1.0",
+      "SampleBank PDF Core 1.0",
+      "SampleBank PDF Core 1.0"
+    ],
+    "creationDate": "2026-10-01T10:00:00.000Z",
+    "modificationDate": "2026-10-01T10:00:00.000Z",
+    "fontsUsed": [
+      "Helvetica",
+      "Helvetica-Bold",
+      "Courier"
+    ],
+    "secondFontCells": [],
+    "pageCount": 3
+  },
+  "integrityFindings": []
+}

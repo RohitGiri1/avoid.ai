@@ -39,7 +39,7 @@ export const phases: readonly LadderPhase[] = [
     status: 'building',
     whyFollows: 'Smallest scope and fastest pilot. Builds trust and data access.',
     demoHref: '/demo/underwriting',
-    demoReady: false,
+    demoReady: true,
   },
   {
     id: 'comply',

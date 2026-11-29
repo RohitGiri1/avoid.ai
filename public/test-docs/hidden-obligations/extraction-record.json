@@ -1,0 +1,686 @@
+{
+  "version": 1,
+  "packId": "hidden-obligations",
+  "persona": "Priya Sample · Salaried Coordinator",
+  "accountNumber": "SAMPLE-0004",
+  "periodLabel": "01 Apr 2026 - 30 Sep 2026",
+  "statementSummary": {
+    "openingBalance": 12800,
+    "closingBalance": 3942,
+    "totalCredits": 408250,
+    "totalDebits": 417108,
+    "transactionCount": 75,
+    "monthEndBalances": [
+      {
+        "month": "Apr 2026",
+        "balance": 11876
+      },
+      {
+        "month": "May 2026",
+        "balance": 10496
+      },
+      {
+        "month": "Jun 2026",
+        "balance": 8863
+      },
+      {
+        "month": "Jul 2026",
+        "balance": 7329
+      },
+      {
+        "month": "Aug 2026",
+        "balance": 5191
+      },
+      {
+        "month": "Sep 2026",
+        "balance": 3942
+      }
+    ]
+  },
+  "transactions": [
+    {
+      "rowNumber": 1,
+      "date": "02 Apr 2026",
+      "narration": "NEFT SALARY BLUEWAVE DEMO LOGISTICS",
+      "debit": 0,
+      "credit": 67850,
+      "balance": 80650
+    },
+    {
+      "rowNumber": 2,
+      "date": "05 Apr 2026",
+      "narration": "NACH EMI SAMPLE AUTO FIN",
+      "debit": 8000,
+      "credit": 0,
+      "balance": 72650
+    },
+    {
+      "rowNumber": 3,
+      "date": "07 Apr 2026",
+      "narration": "NACH EMI DEMO CONSUMER LOAN",
+      "debit": 9000,
+      "credit": 0,
+      "balance": 63650
+    },
+    {
+      "rowNumber": 4,
+      "date": "10 Apr 2026",
+      "narration": "EMI ACH CRESTLINE SYNTHETIC FIN",
+      "debit": 5500,
+      "credit": 0,
+      "balance": 58150
+    },
+    {
+      "rowNumber": 5,
+      "date": "12 Apr 2026",
+      "narration": "IMPS RENT SAMPLE RESIDENCY",
+      "debit": 17500,
+      "credit": 0,
+      "balance": 40650
+    },
+    {
+      "rowNumber": 6,
+      "date": "14 Apr 2026",
+      "narration": "UPI MOCK GROCERY DEPOT",
+      "debit": 4111,
+      "credit": 0,
+      "balance": 36539
+    },
+    {
+      "rowNumber": 7,
+      "date": "17 Apr 2026",
+      "narration": "ATM WITHDRAWAL SAMPLE POINT",
+      "debit": 6000,
+      "credit": 0,
+      "balance": 30539
+    },
+    {
+      "rowNumber": 8,
+      "date": "20 Apr 2026",
+      "narration": "UPI DEMO UTILITY GRID",
+      "debit": 2648,
+      "credit": 0,
+      "balance": 27891
+    },
+    {
+      "rowNumber": 9,
+      "date": "23 Apr 2026",
+      "narration": "POS CARD EXAMPLE RETAIL",
+      "debit": 5575,
+      "credit": 0,
+      "balance": 22316
+    },
+    {
+      "rowNumber": 10,
+      "date": "25 Apr 2026",
+      "narration": "UPI SYNTHETIC TRANSIT CARD",
+      "debit": 2675,
+      "credit": 0,
+      "balance": 19641
+    },
+    {
+      "rowNumber": 11,
+      "date": "27 Apr 2026",
+      "narration": "UPI DEMO GENERAL STORES",
+      "debit": 5193,
+      "credit": 0,
+      "balance": 14448
+    },
+    {
+      "rowNumber": 12,
+      "date": "29 Apr 2026",
+      "narration": "UPI EXAMPLE MART SPEND",
+      "debit": 2572,
+      "credit": 0,
+      "balance": 11876
+    },
+    {
+      "rowNumber": 13,
+      "date": "02 May 2026",
+      "narration": "NEFT SALARY BLUEWAVE DEMO LOGISTICS",
+      "debit": 0,
+      "credit": 68150,
+      "balance": 80026
+    },
+    {
+      "rowNumber": 14,
+      "date": "05 May 2026",
+      "narration": "NACH EMI SAMPLE AUTO FIN",
+      "debit": 8000,
+      "credit": 0,
+      "balance": 72026
+    },
+    {
+      "rowNumber": 15,
+      "date": "07 May 2026",
+      "narration": "NACH EMI DEMO CONSUMER LOAN",
+      "debit": 9000,
+      "credit": 0,
+      "balance": 63026
+    },
+    {
+      "rowNumber": 16,
+      "date": "10 May 2026",
+      "narration": "EMI ACH CRESTLINE SYNTHETIC FIN",
+      "debit": 5500,
+      "credit": 0,
+      "balance": 57526
+    },
+    {
+      "rowNumber": 17,
+      "date": "11 May 2026",
+      "narration": "NACH RETURN CHARGE INSUFFICIENT FUNDS BOUNCE",
+      "debit": 590,
+      "credit": 0,
+      "balance": 56936
+    },
+    {
+      "rowNumber": 18,
+      "date": "12 May 2026",
+      "narration": "IMPS RENT SAMPLE RESIDENCY",
+      "debit": 17500,
+      "credit": 0,
+      "balance": 39436
+    },
+    {
+      "rowNumber": 19,
+      "date": "14 May 2026",
+      "narration": "UPI MOCK GROCERY DEPOT",
+      "debit": 4334,
+      "credit": 0,
+      "balance": 35102
+    },
+    {
+      "rowNumber": 20,
+      "date": "17 May 2026",
+      "narration": "ATM WITHDRAWAL SAMPLE POINT",
+      "debit": 6000,
+      "credit": 0,
+      "balance": 29102
+    },
+    {
+      "rowNumber": 21,
+      "date": "20 May 2026",
+      "narration": "UPI DEMO UTILITY GRID",
+      "debit": 2374,
+      "credit": 0,
+      "balance": 26728
+    },
+    {
+      "rowNumber": 22,
+      "date": "23 May 2026",
+      "narration": "POS CARD EXAMPLE RETAIL",
+      "debit": 5711,
+      "credit": 0,
+      "balance": 21017
+    },
+    {
+      "rowNumber": 23,
+      "date": "25 May 2026",
+      "narration": "UPI SYNTHETIC TRANSIT CARD",
+      "debit": 2742,
+      "credit": 0,
+      "balance": 18275
+    },
+    {
+      "rowNumber": 24,
+      "date": "27 May 2026",
+      "narration": "UPI DEMO GENERAL STORES",
+      "debit": 5568,
+      "credit": 0,
+      "balance": 12707
+    },
+    {
+      "rowNumber": 25,
+      "date": "29 May 2026",
+      "narration": "UPI EXAMPLE MART SPEND",
+      "debit": 2211,
+      "credit": 0,
+      "balance": 10496
+    },
+    {
+      "rowNumber": 26,
+      "date": "02 Jun 2026",
+      "narration": "NEFT SALARY BLUEWAVE DEMO LOGISTICS",
+      "debit": 0,
+      "credit": 67920,
+      "balance": 78416
+    },
+    {
+      "rowNumber": 27,
+      "date": "05 Jun 2026",
+      "narration": "NACH EMI SAMPLE AUTO FIN",
+      "debit": 8000,
+      "credit": 0,
+      "balance": 70416
+    },
+    {
+      "rowNumber": 28,
+      "date": "07 Jun 2026",
+      "narration": "NACH EMI DEMO CONSUMER LOAN",
+      "debit": 9000,
+      "credit": 0,
+      "balance": 61416
+    },
+    {
+      "rowNumber": 29,
+      "date": "10 Jun 2026",
+      "narration": "EMI ACH CRESTLINE SYNTHETIC FIN",
+      "debit": 5500,
+      "credit": 0,
+      "balance": 55916
+    },
+    {
+      "rowNumber": 30,
+      "date": "12 Jun 2026",
+      "narration": "IMPS RENT SAMPLE RESIDENCY",
+      "debit": 17500,
+      "credit": 0,
+      "balance": 38416
+    },
+    {
+      "rowNumber": 31,
+      "date": "14 Jun 2026",
+      "narration": "UPI MOCK GROCERY DEPOT",
+      "debit": 4390,
+      "credit": 0,
+      "balance": 34026
+    },
+    {
+      "rowNumber": 32,
+      "date": "17 Jun 2026",
+      "narration": "ATM WITHDRAWAL SAMPLE POINT",
+      "debit": 6000,
+      "credit": 0,
+      "balance": 28026
+    },
+    {
+      "rowNumber": 33,
+      "date": "20 Jun 2026",
+      "narration": "UPI DEMO UTILITY GRID",
+      "debit": 2342,
+      "credit": 0,
+      "balance": 25684
+    },
+    {
+      "rowNumber": 34,
+      "date": "23 Jun 2026",
+      "narration": "POS CARD EXAMPLE RETAIL",
+      "debit": 5932,
+      "credit": 0,
+      "balance": 19752
+    },
+    {
+      "rowNumber": 35,
+      "date": "25 Jun 2026",
+      "narration": "UPI SYNTHETIC TRANSIT CARD",
+      "debit": 2985,
+      "credit": 0,
+      "balance": 16767
+    },
+    {
+      "rowNumber": 36,
+      "date": "27 Jun 2026",
+      "narration": "UPI DEMO GENERAL STORES",
+      "debit": 5387,
+      "credit": 0,
+      "balance": 11380
+    },
+    {
+      "rowNumber": 37,
+      "date": "29 Jun 2026",
+      "narration": "UPI EXAMPLE MART SPEND",
+      "debit": 2517,
+      "credit": 0,
+      "balance": 8863
+    },
+    {
+      "rowNumber": 38,
+      "date": "02 Jul 2026",
+      "narration": "NEFT SALARY BLUEWAVE DEMO LOGISTICS",
+      "debit": 0,
+      "credit": 68240,
+      "balance": 77103
+    },
+    {
+      "rowNumber": 39,
+      "date": "05 Jul 2026",
+      "narration": "NACH EMI SAMPLE AUTO FIN",
+      "debit": 8000,
+      "credit": 0,
+      "balance": 69103
+    },
+    {
+      "rowNumber": 40,
+      "date": "07 Jul 2026",
+      "narration": "NACH EMI DEMO CONSUMER LOAN",
+      "debit": 9000,
+      "credit": 0,
+      "balance": 60103
+    },
+    {
+      "rowNumber": 41,
+      "date": "10 Jul 2026",
+      "narration": "EMI ACH CRESTLINE SYNTHETIC FIN",
+      "debit": 5500,
+      "credit": 0,
+      "balance": 54603
+    },
+    {
+      "rowNumber": 42,
+      "date": "11 Jul 2026",
+      "narration": "NACH RETURN CHARGE INSUFFICIENT FUNDS BOUNCE",
+      "debit": 590,
+      "credit": 0,
+      "balance": 54013
+    },
+    {
+      "rowNumber": 43,
+      "date": "12 Jul 2026",
+      "narration": "IMPS RENT SAMPLE RESIDENCY",
+      "debit": 17500,
+      "credit": 0,
+      "balance": 36513
+    },
+    {
+      "rowNumber": 44,
+      "date": "14 Jul 2026",
+      "narration": "UPI MOCK GROCERY DEPOT",
+      "debit": 4287,
+      "credit": 0,
+      "balance": 32226
+    },
+    {
+      "rowNumber": 45,
+      "date": "17 Jul 2026",
+      "narration": "ATM WITHDRAWAL SAMPLE POINT",
+      "debit": 6000,
+      "credit": 0,
+      "balance": 26226
+    },
+    {
+      "rowNumber": 46,
+      "date": "20 Jul 2026",
+      "narration": "UPI DEMO UTILITY GRID",
+      "debit": 2570,
+      "credit": 0,
+      "balance": 23656
+    },
+    {
+      "rowNumber": 47,
+      "date": "23 Jul 2026",
+      "narration": "POS CARD EXAMPLE RETAIL",
+      "debit": 5850,
+      "credit": 0,
+      "balance": 17806
+    },
+    {
+      "rowNumber": 48,
+      "date": "25 Jul 2026",
+      "narration": "UPI SYNTHETIC TRANSIT CARD",
+      "debit": 2829,
+      "credit": 0,
+      "balance": 14977
+    },
+    {
+      "rowNumber": 49,
+      "date": "27 Jul 2026",
+      "narration": "UPI DEMO GENERAL STORES",
+      "debit": 5263,
+      "credit": 0,
+      "balance": 9714
+    },
+    {
+      "rowNumber": 50,
+      "date": "29 Jul 2026",
+      "narration": "UPI EXAMPLE MART SPEND",
+      "debit": 2385,
+      "credit": 0,
+      "balance": 7329
+    },
+    {
+      "rowNumber": 51,
+      "date": "02 Aug 2026",
+      "narration": "NEFT SALARY BLUEWAVE DEMO LOGISTICS",
+      "debit": 0,
+      "credit": 67980,
+      "balance": 75309
+    },
+    {
+      "rowNumber": 52,
+      "date": "05 Aug 2026",
+      "narration": "NACH EMI SAMPLE AUTO FIN",
+      "debit": 8000,
+      "credit": 0,
+      "balance": 67309
+    },
+    {
+      "rowNumber": 53,
+      "date": "07 Aug 2026",
+      "narration": "NACH EMI DEMO CONSUMER LOAN",
+      "debit": 9000,
+      "credit": 0,
+      "balance": 58309
+    },
+    {
+      "rowNumber": 54,
+      "date": "10 Aug 2026",
+      "narration": "EMI ACH CRESTLINE SYNTHETIC FIN",
+      "debit": 5500,
+      "credit": 0,
+      "balance": 52809
+    },
+    {
+      "rowNumber": 55,
+      "date": "11 Aug 2026",
+      "narration": "NACH RETURN CHARGE INSUFFICIENT FUNDS BOUNCE",
+      "debit": 590,
+      "credit": 0,
+      "balance": 52219
+    },
+    {
+      "rowNumber": 56,
+      "date": "12 Aug 2026",
+      "narration": "IMPS RENT SAMPLE RESIDENCY",
+      "debit": 17500,
+      "credit": 0,
+      "balance": 34719
+    },
+    {
+      "rowNumber": 57,
+      "date": "14 Aug 2026",
+      "narration": "UPI MOCK GROCERY DEPOT",
+      "debit": 4068,
+      "credit": 0,
+      "balance": 30651
+    },
+    {
+      "rowNumber": 58,
+      "date": "17 Aug 2026",
+      "narration": "ATM WITHDRAWAL SAMPLE POINT",
+      "debit": 6000,
+      "credit": 0,
+      "balance": 24651
+    },
+    {
+      "rowNumber": 59,
+      "date": "20 Aug 2026",
+      "narration": "UPI DEMO UTILITY GRID",
+      "debit": 2436,
+      "credit": 0,
+      "balance": 22215
+    },
+    {
+      "rowNumber": 60,
+      "date": "23 Aug 2026",
+      "narration": "POS CARD EXAMPLE RETAIL",
+      "debit": 6478,
+      "credit": 0,
+      "balance": 15737
+    },
+    {
+      "rowNumber": 61,
+      "date": "25 Aug 2026",
+      "narration": "UPI SYNTHETIC TRANSIT CARD",
+      "debit": 2975,
+      "credit": 0,
+      "balance": 12762
+    },
+    {
+      "rowNumber": 62,
+      "date": "27 Aug 2026",
+      "narration": "UPI DEMO GENERAL STORES",
+      "debit": 4888,
+      "credit": 0,
+      "balance": 7874
+    },
+    {
+      "rowNumber": 63,
+      "date": "29 Aug 2026",
+      "narration": "UPI EXAMPLE MART SPEND",
+      "debit": 2683,
+      "credit": 0,
+      "balance": 5191
+    },
+    {
+      "rowNumber": 64,
+      "date": "02 Sep 2026",
+      "narration": "NEFT SALARY BLUEWAVE DEMO LOGISTICS",
+      "debit": 0,
+      "credit": 68110,
+      "balance": 73301
+    },
+    {
+      "rowNumber": 65,
+      "date": "05 Sep 2026",
+      "narration": "NACH EMI SAMPLE AUTO FIN",
+      "debit": 8000,
+      "credit": 0,
+      "balance": 65301
+    },
+    {
+      "rowNumber": 66,
+      "date": "07 Sep 2026",
+      "narration": "NACH EMI DEMO CONSUMER LOAN",
+      "debit": 9000,
+      "credit": 0,
+      "balance": 56301
+    },
+    {
+      "rowNumber": 67,
+      "date": "10 Sep 2026",
+      "narration": "EMI ACH CRESTLINE SYNTHETIC FIN",
+      "debit": 5500,
+      "credit": 0,
+      "balance": 50801
+    },
+    {
+      "rowNumber": 68,
+      "date": "12 Sep 2026",
+      "narration": "IMPS RENT SAMPLE RESIDENCY",
+      "debit": 17500,
+      "credit": 0,
+      "balance": 33301
+    },
+    {
+      "rowNumber": 69,
+      "date": "14 Sep 2026",
+      "narration": "UPI MOCK GROCERY DEPOT",
+      "debit": 4051,
+      "credit": 0,
+      "balance": 29250
+    },
+    {
+      "rowNumber": 70,
+      "date": "17 Sep 2026",
+      "narration": "ATM WITHDRAWAL SAMPLE POINT",
+      "debit": 6000,
+      "credit": 0,
+      "balance": 23250
+    },
+    {
+      "rowNumber": 71,
+      "date": "20 Sep 2026",
+      "narration": "UPI DEMO UTILITY GRID",
+      "debit": 2399,
+      "credit": 0,
+      "balance": 20851
+    },
+    {
+      "rowNumber": 72,
+      "date": "23 Sep 2026",
+      "narration": "POS CARD EXAMPLE RETAIL",
+      "debit": 6172,
+      "credit": 0,
+      "balance": 14679
+    },
+    {
+      "rowNumber": 73,
+      "date": "25 Sep 2026",
+      "narration": "UPI SYNTHETIC TRANSIT CARD",
+      "debit": 2668,
+      "credit": 0,
+      "balance": 12011
+    },
+    {
+      "rowNumber": 74,
+      "date": "27 Sep 2026",
+      "narration": "UPI DEMO GENERAL STORES",
+      "debit": 5365,
+      "credit": 0,
+      "balance": 6646
+    },
+    {
+      "rowNumber": 75,
+      "date": "29 Sep 2026",
+      "narration": "UPI EXAMPLE MART SPEND",
+      "debit": 2704,
+      "credit": 0,
+      "balance": 3942
+    }
+  ],
+  "application": {
+    "applicantName": "Priya Sample",
+    "applicantId": "DEMO-APP-004",
+    "employerOrBusiness": "Bluewave Demo Logistics Pvt Ltd",
+    "employmentType": "salaried",
+    "declaredMonthlyIncome": 68000,
+    "declaredMonthlyObligations": 8000,
+    "requestedAmount": 750000,
+    "tenureMonths": 36
+  },
+  "salarySlip": {
+    "employeeName": "Priya Sample",
+    "employerName": "Bluewave Demo Logistics Pvt Ltd",
+    "monthLabel": "September 2026",
+    "grossPay": 75400,
+    "deductions": 7400,
+    "netPay": 68000
+  },
+  "bureauSummary": {
+    "historyMonths": 28,
+    "activeLoansCount": 3,
+    "totalReportedMonthlyEmi": 22500,
+    "bouncesLast6Months": 3,
+    "enquiriesLast6Months": 5
+  },
+  "pdfMetadata": {
+    "title": "SAMPLE Bank Statement - hidden-obligations",
+    "producer": "SampleBank PDF Core 1.0",
+    "pageProducers": [
+      "SampleBank PDF Core 1.0",
+      "SampleBank PDF Core 1.0",
+      "SampleBank PDF Core 1.0"
+    ],
+    "creationDate": "2026-10-01T10:00:00.000Z",
+    "modificationDate": "2026-10-01T10:00:00.000Z",
+    "fontsUsed": [
+      "Helvetica",
+      "Helvetica-Bold",
+      "Courier"
+    ],
+    "secondFontCells": [],
+    "pageCount": 3
+  },
+  "integrityFindings": []
+}

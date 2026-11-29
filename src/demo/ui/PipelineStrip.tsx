@@ -36,14 +36,14 @@ export function PipelineStrip<I, S>({ steps, stepStatuses, showActors }: Pipelin
   const completedCount = stepStatuses.filter((s) => s === 'done').length
   const progressRatio =
     steps.length > 1 ? Math.min(1, completedCount / (steps.length - 1)) : completedCount
+  const singleRowDesktop = steps.length <= 6
 
   return (
     <div className="rounded-2xl border border-stage-ink/15 bg-[#121620] p-4">
-      <div className="relative">
-        {/* Desktop horizontal progress connector */}
+      {!singleRowDesktop ? (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-4 right-6 left-6 hidden h-0.5 bg-stage-ink/15 min-[900px]:block"
+          className="mb-4 hidden h-0.5 w-full overflow-hidden rounded-full bg-stage-ink/15 min-[900px]:block"
         >
           <div
             style={{
@@ -53,6 +53,24 @@ export function PipelineStrip<I, S>({ steps, stepStatuses, showActors }: Pipelin
             className="h-full w-full bg-stage-ink transition-transform duration-200"
           />
         </div>
+      ) : null}
+
+      <div className="relative">
+        {/* Desktop horizontal progress connector (single-row pipelines <= 6 steps) */}
+        {singleRowDesktop ? (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-4 right-6 left-6 hidden h-0.5 bg-stage-ink/15 min-[900px]:block"
+          >
+            <div
+              style={{
+                transform: `scaleX(${progressRatio})`,
+                transformOrigin: 'left center',
+              }}
+              className="h-full w-full bg-stage-ink transition-transform duration-200"
+            />
+          </div>
+        ) : null}
 
         {/* Mobile vertical progress connector */}
         <div
@@ -68,7 +86,13 @@ export function PipelineStrip<I, S>({ steps, stepStatuses, showActors }: Pipelin
           />
         </div>
 
-        <ol className="relative grid grid-cols-1 gap-4 min-[900px]:grid-flow-col min-[900px]:auto-cols-fr min-[900px]:gap-3">
+        <ol
+          className={`relative grid grid-cols-1 gap-4 min-[900px]:gap-3 ${
+            singleRowDesktop
+              ? 'min-[900px]:grid-flow-col min-[900px]:auto-cols-fr'
+              : 'min-[900px]:grid-cols-2 min-[1180px]:grid-cols-5'
+          }`}
+        >
           {steps.map((step, index) => {
             const state = stepStatuses[index] ?? 'waiting'
             const marker = getStatusMarker(state)

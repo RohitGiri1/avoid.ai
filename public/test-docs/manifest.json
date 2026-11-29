@@ -1,4 +1,227 @@
 {
   "version": 1,
-  "packs": []
+  "packs": [
+    {
+      "id": "clean-salaried",
+      "scenario": "underwriting",
+      "title": "Clean Salaried Profile",
+      "persona": "Aarav Demo · Salaried Engineer",
+      "summary": "Salaried applicant with verified payroll credits, matched housing EMI obligations, zero bounces, and steady month-end liquidity.",
+      "tests": "A clean file should produce no material flags.",
+      "files": [
+        {
+          "name": "clean-salaried-bank-statement.pdf",
+          "kind": "bank-statement",
+          "path": "/test-docs/clean-salaried/clean-salaried-bank-statement.pdf",
+          "sha256": "a78a87f51aa56560bad7c98a6932b9dd2c11d2e28f621ca5416c9e9a8105dd47",
+          "bytes": 28787
+        },
+        {
+          "name": "clean-salaried-loan-application.pdf",
+          "kind": "application-form",
+          "path": "/test-docs/clean-salaried/clean-salaried-loan-application.pdf",
+          "sha256": "66cb2cd489cba36504b787a344eb394ab5c82c8338dce1689bb27789fa070a94",
+          "bytes": 3595
+        },
+        {
+          "name": "clean-salaried-bureau-summary.pdf",
+          "kind": "bureau-summary",
+          "path": "/test-docs/clean-salaried/clean-salaried-bureau-summary.pdf",
+          "sha256": "2d84fd91400011569b476c9747d5255e6124a9fc8a9014113c48a8ea43630624",
+          "bytes": 3405
+        },
+        {
+          "name": "clean-salaried-salary-slip.pdf",
+          "kind": "salary-slip",
+          "path": "/test-docs/clean-salaried/clean-salaried-salary-slip.pdf",
+          "sha256": "9ad192d789501847296fb3ef88011dbaeee55db1a3c4c2a3ac37893c4a0e2395",
+          "bytes": 3207
+        }
+      ],
+      "extractionRecord": {
+        "path": "/test-docs/clean-salaried/extraction-record.json",
+        "sha256": "1162a92cbd390c18ddd4f69414d3a73d69c0c595dee803da412f73ff8ab66fb8",
+        "bytes": 14970
+      }
+    },
+    {
+      "id": "perfect-on-paper",
+      "scenario": "underwriting",
+      "title": "Perfect On Paper (Cross-Source Mismatch)",
+      "persona": "Meera Sample · Salaried Manager",
+      "summary": "Internally balanced bank ledger with clean metadata, but ITR annual income is sharply lower, salary narrations name a different employer, and pay credits show a mechanical round-number pattern.",
+      "tests": "Looks perfect inside one document. Fails when sources are compared.",
+      "files": [
+        {
+          "name": "perfect-on-paper-bank-statement.pdf",
+          "kind": "bank-statement",
+          "path": "/test-docs/perfect-on-paper/perfect-on-paper-bank-statement.pdf",
+          "sha256": "853ea9ae8d925b35f9f8ef6a4cd1e40652ca68d4bb168fc93af11e3b01ec9570",
+          "bytes": 28679
+        },
+        {
+          "name": "perfect-on-paper-loan-application.pdf",
+          "kind": "application-form",
+          "path": "/test-docs/perfect-on-paper/perfect-on-paper-loan-application.pdf",
+          "sha256": "6897b330af9b46818ece57f10898a382b2eec2688e5afd8b5a1a70578291e6e7",
+          "bytes": 3608
+        },
+        {
+          "name": "perfect-on-paper-bureau-summary.pdf",
+          "kind": "bureau-summary",
+          "path": "/test-docs/perfect-on-paper/perfect-on-paper-bureau-summary.pdf",
+          "sha256": "4c161cb85c7e862edbe8bdcdfb4623eaa58b6da17a42f3a15c5bf732e48089ce",
+          "bytes": 3416
+        },
+        {
+          "name": "perfect-on-paper-salary-slip.pdf",
+          "kind": "salary-slip",
+          "path": "/test-docs/perfect-on-paper/perfect-on-paper-salary-slip.pdf",
+          "sha256": "4cf559adcfea76aed3eebd048e09ccb66dad0ce47ee00d01228c61d2aa945f71",
+          "bytes": 3214
+        },
+        {
+          "name": "perfect-on-paper-itr-summary.pdf",
+          "kind": "itr-summary",
+          "path": "/test-docs/perfect-on-paper/perfect-on-paper-itr-summary.pdf",
+          "sha256": "df5a7248cc5c20bbb1548e386c852e1a67d0baa7d29253c2bb56b67e65170b68",
+          "bytes": 3137
+        }
+      ],
+      "extractionRecord": {
+        "path": "/test-docs/perfect-on-paper/extraction-record.json",
+        "sha256": "753807b9957191ce6b6cffb1291efe4d3f3385276c1566741430719443b6b113",
+        "bytes": 14963
+      }
+    },
+    {
+      "id": "edited-statement",
+      "scenario": "underwriting",
+      "title": "Edited Statement (Tampered Row & PDF)",
+      "persona": "Rohan Demo · Salaried Executive",
+      "summary": "A bank statement where one credit row and its printed balance were altered post-export, breaking running-balance arithmetic alongside PDF metadata and font anomalies.",
+      "tests": "A simple edit to a statement.",
+      "files": [
+        {
+          "name": "edited-statement-bank-statement.pdf",
+          "kind": "bank-statement",
+          "path": "/test-docs/edited-statement/edited-statement-bank-statement.pdf",
+          "sha256": "c2c6c933b4e67eb814ae76bafd927097a82d9e1ac1961e19d8115dbafdfca9c2",
+          "bytes": 28938
+        },
+        {
+          "name": "edited-statement-loan-application.pdf",
+          "kind": "application-form",
+          "path": "/test-docs/edited-statement/edited-statement-loan-application.pdf",
+          "sha256": "4a8f34f5d53687ec8db5d10ffeb818eb0993dee50512a18547d968a5ce1809c2",
+          "bytes": 3600
+        },
+        {
+          "name": "edited-statement-bureau-summary.pdf",
+          "kind": "bureau-summary",
+          "path": "/test-docs/edited-statement/edited-statement-bureau-summary.pdf",
+          "sha256": "a71c44ae79666d383c48445352a9a26a669d4d4c9e0ebd5fe02f53399c599d84",
+          "bytes": 3406
+        },
+        {
+          "name": "edited-statement-salary-slip.pdf",
+          "kind": "salary-slip",
+          "path": "/test-docs/edited-statement/edited-statement-salary-slip.pdf",
+          "sha256": "6af95ed81e27143d057d2d103d6a2bbf2c78c6a5618114894e9366a82ab883ce",
+          "bytes": 3208
+        }
+      ],
+      "extractionRecord": {
+        "path": "/test-docs/edited-statement/extraction-record.json",
+        "sha256": "5c7c766bd6ffc7122a25d8ca125d51e29e86abc69140d4c0aad493c59e0488fe",
+        "bytes": 15757
+      }
+    },
+    {
+      "id": "hidden-obligations",
+      "scenario": "underwriting",
+      "title": "Hidden Obligations & Stretched FOIR",
+      "persona": "Priya Sample · Salaried Coordinator",
+      "summary": "Declared obligations omit two recurring NACH/EMI debits, three bounce return charges appear, month-end balances dip near INR 1,000, and requested FOIR breaches policy.",
+      "tests": "Undisclosed liabilities and stretched affordability.",
+      "files": [
+        {
+          "name": "hidden-obligations-bank-statement.pdf",
+          "kind": "bank-statement",
+          "path": "/test-docs/hidden-obligations/hidden-obligations-bank-statement.pdf",
+          "sha256": "989cd460c8e43a8b296d109c5ee30004466a175d130abf00e148d6b9168a49c1",
+          "bytes": 29502
+        },
+        {
+          "name": "hidden-obligations-loan-application.pdf",
+          "kind": "application-form",
+          "path": "/test-docs/hidden-obligations/hidden-obligations-loan-application.pdf",
+          "sha256": "3753fd3a65ed463a2c6d94b27a87566074efe405de10fcf05ffe3de1dc3fb23f",
+          "bytes": 3616
+        },
+        {
+          "name": "hidden-obligations-bureau-summary.pdf",
+          "kind": "bureau-summary",
+          "path": "/test-docs/hidden-obligations/hidden-obligations-bureau-summary.pdf",
+          "sha256": "f93c3f8ebeaa807fc3cb293eec4cd951f9f9c08b92551ee283106ce6d95dda48",
+          "bytes": 3425
+        },
+        {
+          "name": "hidden-obligations-salary-slip.pdf",
+          "kind": "salary-slip",
+          "path": "/test-docs/hidden-obligations/hidden-obligations-salary-slip.pdf",
+          "sha256": "c1f34acf2ae8ad0796e808ebe97b48790adcf67688949632f3c554e19c87990b",
+          "bytes": 3227
+        }
+      ],
+      "extractionRecord": {
+        "path": "/test-docs/hidden-obligations/extraction-record.json",
+        "sha256": "90cdc36909e193a5be2ffaabe104681b39071628d8d0c04d38e730188a0c1112",
+        "bytes": 15349
+      }
+    },
+    {
+      "id": "thin-file-self-employed",
+      "scenario": "underwriting",
+      "title": "Thin-File Self-Employed",
+      "persona": "Vikram Demo · Proprietor, Craft Supplies",
+      "summary": "Self-employed proprietor with irregular monthly receipts, high counter cash-deposit share, short 8-month bureau history, and moderate GST turnover gap.",
+      "tests": "Irregular income and unreconciled turnover.",
+      "files": [
+        {
+          "name": "thin-file-self-employed-bank-statement.pdf",
+          "kind": "bank-statement",
+          "path": "/test-docs/thin-file-self-employed/thin-file-self-employed-bank-statement.pdf",
+          "sha256": "09b14f4aa23bb70083df74c3688bf82fa4f2209045c878cafac1ea19413d6c68",
+          "bytes": 28842
+        },
+        {
+          "name": "thin-file-self-employed-loan-application.pdf",
+          "kind": "application-form",
+          "path": "/test-docs/thin-file-self-employed/thin-file-self-employed-loan-application.pdf",
+          "sha256": "6c2c4d08d9fbf6dab1aa6aefc6db7f08cf18672ffc865bdc76ede442859f562b",
+          "bytes": 3630
+        },
+        {
+          "name": "thin-file-self-employed-bureau-summary.pdf",
+          "kind": "bureau-summary",
+          "path": "/test-docs/thin-file-self-employed/thin-file-self-employed-bureau-summary.pdf",
+          "sha256": "22248a2986b8b6c8392c4223c6dc5fa52ad9c7aff9fdb696ae6489b923263ee9",
+          "bytes": 3453
+        },
+        {
+          "name": "thin-file-self-employed-gst-summary.pdf",
+          "kind": "gst-summary",
+          "path": "/test-docs/thin-file-self-employed/thin-file-self-employed-gst-summary.pdf",
+          "sha256": "a38af64f5ae0f95a1483a6fceca74cc04348a49ca1a066d0dbcfede309d477f9",
+          "bytes": 3217
+        }
+      ],
+      "extractionRecord": {
+        "path": "/test-docs/thin-file-self-employed/extraction-record.json",
+        "sha256": "c7a2e143c4d3335ea5d5221f9c82848e1045d0b25ab8dd48cdcee733fdd6933e",
+        "bytes": 15049
+      }
+    }
+  ]
 }

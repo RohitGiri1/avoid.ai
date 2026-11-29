@@ -1,10 +1,20 @@
-import type { DemoManifest, DocKind, Pack, PackFileEntry, ScenarioId } from '@/demo/types'
+import type {
+  DemoManifest,
+  DocKind,
+  ExtractionRecordRef,
+  Pack,
+  PackFileEntry,
+  ScenarioId,
+} from '@/demo/types'
 
 const VALID_SCENARIOS = new Set<ScenarioId>(['underwriting', 'compliance'])
 const VALID_DOC_KINDS = new Set<DocKind>([
   'bank-statement',
+  'application-form',
   'salary-slip',
   'bureau-summary',
+  'itr-summary',
+  'gst-summary',
   'circular',
   'policy',
   'memo',
@@ -34,6 +44,18 @@ function isPackFileEntry(value: unknown): value is PackFileEntry {
   )
 }
 
+function isExtractionRecordRef(value: unknown): value is ExtractionRecordRef {
+  if (!isRecord(value)) return false
+  return (
+    isNonEmptyString(value.path) &&
+    typeof value.sha256 === 'string' &&
+    /^[0-9a-f]{64}$/i.test(value.sha256) &&
+    typeof value.bytes === 'number' &&
+    Number.isFinite(value.bytes) &&
+    value.bytes >= 0
+  )
+}
+
 function isPack(value: unknown): value is Pack {
   if (!isRecord(value)) return false
   if (
@@ -46,6 +68,9 @@ function isPack(value: unknown): value is Pack {
     !isNonEmptyString(value.tests) ||
     !Array.isArray(value.files)
   ) {
+    return false
+  }
+  if (value.extractionRecord !== undefined && !isExtractionRecordRef(value.extractionRecord)) {
     return false
   }
   return value.files.every(isPackFileEntry)

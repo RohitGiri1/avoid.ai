@@ -4,7 +4,7 @@ import {
   type ScenarioRunner,
   type ScenarioSnapshot,
 } from '@/demo/engine/runner'
-import type { ScenarioDef } from '@/demo/types'
+import type { AuditEntry, ScenarioDef } from '@/demo/types'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
 export function useScenario<I, S>(
@@ -69,6 +69,10 @@ export function useScenario<I, S>(
       runnerRef.current?.rerunLive(overrides) ?? Promise.resolve(),
     [],
   )
+  const appendLog = useCallback(
+    (entry: Omit<AuditEntry, 'atMs'> & { atMs?: number }) => runnerRef.current?.appendLog(entry),
+    [],
+  )
 
   return {
     ...snapshot,
@@ -79,5 +83,6 @@ export function useScenario<I, S>(
     setSpeed,
     skipToResult,
     rerunLive,
+    appendLog,
   }
 }
