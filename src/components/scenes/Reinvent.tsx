@@ -45,8 +45,8 @@ function AvoidStepCard({ step, index }: { step: AvoidFlowStep; index: number }) 
     <div className="flex flex-col justify-between rounded-2xl border border-verified bg-paper p-3.5 sm:p-4">
       <div className="flex items-center justify-between gap-2">
         <span className="mono-label inline-flex items-center gap-1.5 text-[0.6875rem] text-ink">
-          <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-verified" />
-          0{index + 1}
+          <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-verified" />0
+          {index + 1}
         </span>
         <div className="flex items-center gap-1">
           {step.note ? (
@@ -108,6 +108,15 @@ export function Reinvent() {
   // GSAP animation controllers
   const sliderProxyRef = useRef({ v: 0 })
   const quickToRef = useRef<((val: number) => gsap.core.Tween) | null>(null)
+  const settersRef = useRef<{
+    maskX?: (val: number) => void
+    innerX?: (val: number) => void
+    dividerX?: (val: number) => void
+    todayOp?: (val: number) => void
+    avoidOp?: (val: number) => void
+    nodeBg?: ((val: string) => void)[]
+    pulseOp?: ((val: number) => void)[]
+  }>({})
   const trackPulseRef = useRef<gsap.core.Tween | null>(null)
   const nudgeTlRef = useRef<gsap.core.Timeline | null>(null)
   const handleIdleRef = useRef<gsap.core.Tween | null>(null)
@@ -120,21 +129,31 @@ export function Reinvent() {
       const v = Math.min(100, Math.max(0, rawValue))
       const t = v / 100
       const color = gsap.utils.interpolate(RISK_HEX, VERIFIED_HEX, t)
+      const setters = settersRef.current
 
-      if (avoidMaskRef.current && avoidInnerRef.current) {
+      if (setters.maskX && setters.innerX) {
+        setters.maskX(v - 100)
+        setters.innerX(100 - v)
+      } else if (avoidMaskRef.current && avoidInnerRef.current) {
         gsap.set(avoidMaskRef.current, { xPercent: v - 100 })
         gsap.set(avoidInnerRef.current, { xPercent: 100 - v })
       }
 
-      if (dividerTrackRef.current) {
+      if (setters.dividerX) {
+        setters.dividerX(v - 100)
+      } else if (dividerTrackRef.current) {
         gsap.set(dividerTrackRef.current, { xPercent: v - 100 })
       }
 
-      if (todayLabelRef.current) {
+      if (setters.todayOp) {
+        setters.todayOp(1 - t * 0.4)
+      } else if (todayLabelRef.current) {
         gsap.set(todayLabelRef.current, { opacity: 1 - t * 0.4 })
       }
 
-      if (avoidLabelRef.current) {
+      if (setters.avoidOp) {
+        setters.avoidOp(0.6 + t * 0.4)
+      } else if (avoidLabelRef.current) {
         gsap.set(avoidLabelRef.current, { opacity: 0.6 + t * 0.4 })
       }
 
@@ -142,20 +161,25 @@ export function Reinvent() {
         rangeRef.current.style.setProperty('--slider-progress', `${v}%`)
       }
 
-      const rebuiltNodes = [dRebuiltNodeRef.current, mRebuiltNodeRef.current].filter(
-        Boolean,
-      ) as HTMLSpanElement[]
-      if (rebuiltNodes.length > 0) {
-        gsap.set(rebuiltNodes, { backgroundColor: color })
+      if (setters.nodeBg?.length) {
+        for (const fn of setters.nodeBg) fn(color)
+      } else {
+        const rebuiltNodes = [dRebuiltNodeRef.current, mRebuiltNodeRef.current].filter(
+          Boolean,
+        ) as HTMLSpanElement[]
+        if (rebuiltNodes.length > 0) gsap.set(rebuiltNodes, { backgroundColor: color })
       }
 
       const pulseStrength = Math.max(0, 1 - v / 35)
-      const pulseEls = [dRebuiltPulseRef.current, mRebuiltPulseRef.current].filter(
-        Boolean,
-      ) as HTMLSpanElement[]
-      if (pulseEls.length > 0) {
-        gsap.set(pulseEls, { opacity: pulseStrength })
+      if (setters.pulseOp?.length) {
+        for (const fn of setters.pulseOp) fn(pulseStrength)
+      } else {
+        const pulseEls = [dRebuiltPulseRef.current, mRebuiltPulseRef.current].filter(
+          Boolean,
+        ) as HTMLSpanElement[]
+        if (pulseEls.length > 0) gsap.set(pulseEls, { opacity: pulseStrength })
       }
+
       if (trackPulseRef.current) {
         if (v >= 35) {
           trackPulseRef.current.pause()
@@ -189,7 +213,8 @@ export function Reinvent() {
         stopNudgeAndIdle()
       }
 
-      setSliderValue(Math.round(clamped))
+      const rounded = Math.round(clamped)
+      setSliderValue((prev) => (prev === rounded ? prev : rounded))
 
       if (prefersReducedMotion || immediate || !quickToRef.current) {
         sliderProxyRef.current.v = clamped
@@ -222,6 +247,36 @@ export function Reinvent() {
         return
       }
 
+      // Pre-compile quickSetters so drag/quickTo frames allocate zero gsap.set tweens
+      const rebuiltNodes = [dRebuiltNodeRef.current, mRebuiltNodeRef.current].filter(
+        Boolean,
+      ) as HTMLSpanElement[]
+      const pulseTargets = [dRebuiltPulseRef.current, mRebuiltPulseRef.current].filter(
+        Boolean,
+      ) as HTMLSpanElement[]
+
+      settersRef.current = {
+        maskX: avoidMaskRef.current
+          ? (gsap.quickSetter(avoidMaskRef.current, 'xPercent') as (val: number) => void)
+          : undefined,
+        innerX: avoidInnerRef.current
+          ? (gsap.quickSetter(avoidInnerRef.current, 'xPercent') as (val: number) => void)
+          : undefined,
+        dividerX: dividerTrackRef.current
+          ? (gsap.quickSetter(dividerTrackRef.current, 'xPercent') as (val: number) => void)
+          : undefined,
+        todayOp: todayLabelRef.current
+          ? (gsap.quickSetter(todayLabelRef.current, 'opacity') as (val: number) => void)
+          : undefined,
+        avoidOp: avoidLabelRef.current
+          ? (gsap.quickSetter(avoidLabelRef.current, 'opacity') as (val: number) => void)
+          : undefined,
+        nodeBg: rebuiltNodes.map(
+          (el) => gsap.quickSetter(el, 'backgroundColor') as (val: string) => void,
+        ),
+        pulseOp: pulseTargets.map((el) => gsap.quickSetter(el, 'opacity') as (val: number) => void),
+      }
+
       // Single quickTo controller driving wipe, labels, and node color
       quickToRef.current = gsap.quickTo(sliderProxyRef.current, 'v', {
         duration: 0.16,
@@ -232,9 +287,6 @@ export function Reinvent() {
       })
 
       // Track pulse ring animation
-      const pulseTargets = [dRebuiltPulseRef.current, mRebuiltPulseRef.current].filter(
-        Boolean,
-      ) as HTMLSpanElement[]
       if (pulseTargets.length > 0) {
         trackPulseRef.current = gsap.fromTo(
           pulseTargets,

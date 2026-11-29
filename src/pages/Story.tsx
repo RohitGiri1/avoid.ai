@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router'
 import { Hook } from '@/components/scenes/Hook'
+import { Ladder } from '@/components/scenes/Ladder'
 import { Problem } from '@/components/scenes/Problem'
 import { Reinvent } from '@/components/scenes/Reinvent'
 import { Scale } from '@/components/scenes/Scale'
@@ -12,9 +13,11 @@ import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { ScrollTrigger } from '@/lib/gsap'
 import { scrollToElement } from '@/lib/lenis'
 
-const IMPLEMENTED_SCENES = new Set<SceneId>(['hook', 'scale', 'problem', 'why-now', 'reinvent'])
 const DARK_SCENES = new Set<SceneId>(['trust', 'ask'])
-const PLACEHOLDER_SCENES = scenes.filter((scene) => !IMPLEMENTED_SCENES.has(scene.id))
+const BEFORE_LADDER_PLACEHOLDERS = scenes.filter((scene) => scene.id === 'product')
+const AFTER_LADDER_PLACEHOLDERS = scenes.filter((scene) =>
+  ['trust', 'wedge', 'business', 'landscape', 'validation', 'ask'].includes(scene.id),
+)
 
 export default function Story() {
   const prefersReducedMotion = useReducedMotion()
@@ -49,7 +52,18 @@ export default function Story() {
       <Problem />
       <WhyNow />
       <Reinvent />
-      {PLACEHOLDER_SCENES.map((scene) => (
+      {BEFORE_LADDER_PLACEHOLDERS.map((scene) => (
+        <Scene
+          key={scene.id}
+          id={scene.id}
+          title={scene.title}
+          dark={DARK_SCENES.has(scene.id)}
+          active={activeScene === scene.id}
+          headingLevel={2}
+        />
+      ))}
+      <Ladder />
+      {AFTER_LADDER_PLACEHOLDERS.map((scene) => (
         <Scene
           key={scene.id}
           id={scene.id}
