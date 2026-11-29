@@ -21,26 +21,31 @@ export function Nav() {
   }
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-paper/95 backdrop-blur-sm border-b border-line">
+    <header className="sticky top-0 z-40 w-full border-b border-line bg-paper/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-8">
-        <Link
-          to="/"
-          aria-label={`${site.productName} home`}
-          className="inline-flex min-h-10 items-center text-ink no-underline"
-        >
-          <Wordmark />
-        </Link>
+        <div className="flex items-center gap-2.5">
+          <Link
+            to="/"
+            aria-label={`${site.productName} home`}
+            className="inline-flex min-h-10 items-center text-ink no-underline"
+          >
+            <Wordmark />
+          </Link>
+          <span className="mono-label hidden rounded-full border border-line px-2.5 py-0.5 text-[0.6875rem] text-muted min-[480px]:inline-flex">
+            {site.stageBadge}
+          </span>
+        </div>
 
         <nav aria-label="Primary" className="flex items-center gap-2 sm:gap-5">
           <Link
             to="/demo/underwriting"
-            className="inline-flex min-h-10 items-center px-1.5 text-xs font-medium text-ink underline-offset-4 hover:underline sm:text-sm whitespace-nowrap"
+            className="inline-flex min-h-10 items-center whitespace-nowrap px-1.5 text-xs font-medium text-ink underline-offset-4 hover:underline sm:text-sm"
           >
             Try the demo
           </Link>
           <Link
             to="/team"
-            className="inline-flex min-h-10 items-center px-1.5 text-xs font-medium text-ink underline-offset-4 hover:underline sm:text-sm whitespace-nowrap"
+            className="inline-flex min-h-10 items-center whitespace-nowrap px-1.5 text-xs font-medium text-ink underline-offset-4 hover:underline sm:text-sm"
           >
             Team
           </Link>

@@ -38,6 +38,8 @@ export interface SiteConfig {
   companyName: string
   tagline: string
   positioning: string
+  stageBadge: string
+  footerNote: string
   investor: InvestorConfig
   contact: ContactConfig
   founder: FounderConfig
@@ -50,6 +52,8 @@ export const site: SiteConfig = {
   companyName: 'avoid.ai',
   tagline: 'Avoid before it happens.',
   positioning: 'An AI underwriting layer for Indian NBFCs — reinventing one existing step with AI.',
+  stageBadge: 'Concept stage',
+  footerNote: 'Concept-stage demo. Sample data only. Figures are cited with sources.',
   investor: {
     name: 'AJVC',
     metaphor: 'bull',

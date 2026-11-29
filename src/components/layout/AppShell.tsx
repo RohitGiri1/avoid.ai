@@ -65,9 +65,12 @@ export function AppShell() {
 
       <footer className="border-t border-line bg-paper px-5 py-8 text-xs text-muted sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono">
-            {site.companyName} · {site.tagline}
-          </p>
+          <div>
+            <p className="font-mono">
+              {site.companyName} · {site.tagline}
+            </p>
+            <p className="mt-1 font-mono text-[0.6875rem] text-muted">{site.footerNote}</p>
+          </div>
           <p className="font-mono">Prepared for {site.investor.name}</p>
         </div>
       </footer>
