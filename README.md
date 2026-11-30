@@ -88,3 +88,13 @@ Each entry in `stats` conforms to `StatEntry`:
 - Always assign an explicit `kind` (`cited`, `estimate`, or `illustrative`).
 - Unverified industry claims belong in `todoVerify` until checked against primary sources (such as RBI circulars or primary NBFC operator interviews).
 - Pair displayed numbers with `<SourceNote stat={...} />` so viewers can inspect the source and classification.
+
+## Before sharing this link
+
+Run the prelaunch audit before sending the site externally:
+
+```bash
+npm run check:prelaunch
+```
+
+It scans `src/data/*.ts` and `public/` for leftover `"TODO"` placeholders, missing contact details, missing `founder.photo` files (including a JPEG GPS EXIF warning check), and prints the `todoVerify` items from `src/data/stats.ts` as reminders to verify before sharing. The command exits with code `1` if any placeholder or referenced file is missing, and is intentionally separate from `npm run build`.

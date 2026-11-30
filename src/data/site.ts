@@ -1,6 +1,8 @@
+export type InvestorMetaphor = 'bull' | 'none'
+
 export interface InvestorConfig {
   name: string
-  metaphor: string
+  metaphor: InvestorMetaphor
 }
 
 export interface ContactConfig {
@@ -8,18 +10,29 @@ export interface ContactConfig {
   linkedin: string
 }
 
+export interface JourneyEntry {
+  period: string
+  title: string
+  org: string
+  note?: string
+}
+
 export interface FounderConfig {
   name: string
   title: string
-  photo: string
-  education: string[]
-  experience: string[]
+  photo?: string
+  photoAlt: string
+  oneLiner: string
+  education: JourneyEntry[]
+  experience: JourneyEntry[]
   story: string
 }
 
 export interface CofounderSlotConfig {
   label: string
   subtitle: string
+  tag: string
+  lookingFor: string[]
 }
 
 export interface UseOfFundsItem {
@@ -66,13 +79,21 @@ export const site: SiteConfig = {
     name: 'TODO',
     title: 'TODO',
     photo: 'TODO',
-    education: ['TODO'],
-    experience: ['TODO'],
+    photoAlt: 'Founder portrait',
+    oneLiner: 'TODO',
+    education: [{ period: 'TODO', title: 'TODO', org: 'TODO' }],
+    experience: [{ period: 'TODO', title: 'TODO', org: 'TODO' }],
     story: 'TODO',
   },
   cofounderSlot: {
     label: '?',
-    subtitle: 'Most probably a Chief Risk or Chief Compliance Officer at an NBFC',
+    subtitle: 'Most probably a Chief Risk or Chief Compliance Officer at an NBFC.',
+    tag: 'Open role',
+    lookingFor: [
+      'Has run credit or compliance at an NBFC',
+      'Knows what a regulatory inspection asks for',
+      'Wants to rebuild underwriting',
+    ],
   },
   ask: {
     amount: 'TODO',
