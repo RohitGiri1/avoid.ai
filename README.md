@@ -97,4 +97,4 @@ Run the prelaunch audit before sending the site externally:
 npm run check:prelaunch
 ```
 
-It scans `src/data/*.ts` and `public/` for leftover `"TODO"` placeholders, missing contact details, missing `founder.photo` files (including a JPEG GPS EXIF warning check), and prints the `todoVerify` items from `src/data/stats.ts` as reminders to verify before sharing. The command exits with code `1` if any placeholder or referenced file is missing, and is intentionally separate from `npm run build`.
+It scans `src/data/*.ts` and `public/` for leftover `"TODO"` placeholders, missing contact details, missing `ask.amountInr` / `ask.useOfFunds` (or percents not summing to `100%`), missing `founder.photo` files (including a JPEG GPS EXIF warning check), prints optional `ask.runwayMonths` / `ask.founderCommitment` status without failing, and lists `todoVerify` items from `src/data/stats.ts` as reminders to verify before sharing. The command exits with code `1` if any required placeholder, ask split, or referenced file is missing/invalid, and is intentionally separate from `npm run build`.

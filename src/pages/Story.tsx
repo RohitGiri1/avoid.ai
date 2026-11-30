@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
+import { Ask } from '@/components/scenes/Ask'
 import { Business } from '@/components/scenes/Business'
 import { Hook } from '@/components/scenes/Hook'
 import { Ladder } from '@/components/scenes/Ladder'
@@ -12,16 +13,11 @@ import { Trust } from '@/components/scenes/Trust'
 import { Validation } from '@/components/scenes/Validation'
 import { Wedge } from '@/components/scenes/Wedge'
 import { WhyNow } from '@/components/scenes/WhyNow'
-import { Scene } from '@/components/ui/Scene'
-import { scenes, type SceneId } from '@/data/scenes'
 import type { ValidationStepId } from '@/data/validation'
 import { useActiveScene } from '@/hooks/useActiveScene'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { ScrollTrigger } from '@/lib/gsap'
 import { scrollToElement } from '@/lib/lenis'
-
-const DARK_SCENES = new Set<SceneId>(['ask'])
-const AFTER_LADDER_PLACEHOLDERS = scenes.filter((scene) => scene.id === 'ask')
 
 export default function Story() {
   const prefersReducedMotion = useReducedMotion()
@@ -81,16 +77,7 @@ export default function Story() {
         onSelectStep={setSelectedValidationStep}
         focusRequest={validationFocusReq}
       />
-      {AFTER_LADDER_PLACEHOLDERS.map((scene) => (
-        <Scene
-          key={scene.id}
-          id={scene.id}
-          title={scene.title}
-          dark={DARK_SCENES.has(scene.id)}
-          active={activeScene === scene.id}
-          headingLevel={2}
-        />
-      ))}
+      <Ask onSelectValidationStep={handleLandscapeSelectStep} />
     </div>
   )
 }

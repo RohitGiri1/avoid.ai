@@ -36,14 +36,18 @@ export interface CofounderSlotConfig {
 }
 
 export interface UseOfFundsItem {
+  id: string
   label: string
-  share: string
-  detail: string
+  percent: number
+  note?: string
 }
 
 export interface AskConfig {
-  amount: string
+  amountInr?: number
   useOfFunds: UseOfFundsItem[]
+  runwayMonths?: number
+  founderCommitment?: string
+  instrumentNote?: string
 }
 
 export interface SiteConfig {
@@ -95,8 +99,23 @@ export const site: SiteConfig = {
       'Wants to rebuild underwriting',
     ],
   },
+  /*
+   * Example filled ask configuration (replace undefined / [] below when ready to publish terms):
+   * ask: {
+   *   amountInr: 5_000_000,
+   *   runwayMonths: 18,
+   *   founderCommitment: 'INR 5 lakh',
+   *   instrumentNote: 'SAFE / iSAFE note (example instrument)',
+   *   useOfFunds: [
+   *     { id: 'eng', label: 'Product & engineering', percent: 40, note: 'Core parser, verification rules, and audit trail' },
+   *     { id: 'pilots', label: 'NBFC pilots & security', percent: 25, note: 'Shadow pilots and VAPT readiness' },
+   *     { id: 'compute', label: 'India-hosted compute & data', percent: 20, note: 'In-India hosting and labelled benchmark packs' },
+   *     { id: 'ops', label: 'Runway buffer & compliance', percent: 15, note: 'Legal, accounting, and working reserve' },
+   *   ],
+   * },
+   */
   ask: {
-    amount: 'TODO',
+    amountInr: undefined,
     useOfFunds: [],
   },
 }

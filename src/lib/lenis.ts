@@ -57,7 +57,8 @@ export function getLenis(): Lenis | null {
 
 export function scrollToElement(element: HTMLElement, immediate = false): void {
   if (lenisInstance && !immediate) {
-    lenisInstance.scrollTo(element, { offset: 0 })
+    const targetTop = Math.max(0, element.getBoundingClientRect().top + window.scrollY)
+    lenisInstance.scrollTo(targetTop, { offset: 0 })
     return
   }
 

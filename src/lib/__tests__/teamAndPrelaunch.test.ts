@@ -213,11 +213,13 @@ describe('P11 check:prelaunch CLI audit script', () => {
     expect(res.stdout).toContain('TODO placeholders & missing fields')
     expect(res.stdout).toContain('site.founder.name')
     expect(res.stdout).toContain('site.contact.email')
+    expect(res.stdout).toContain('site.ask.amountInr')
+    expect(res.stdout).toContain('site.ask.useOfFunds')
     expect(res.stdout).toContain('verify before sharing [manual-review-time]')
     expect(res.stdout).toContain('verify before sharing [digital-lending-directions-2025]')
   })
 
-  it('exits 0 on a clean filled fixture with clean JPEG and prints no missing errors', async () => {
+  it('exits 0 on a clean filled fixture with clean JPEG even when optional ask fields are unset', async () => {
     const dir = await makeTempProject({
       siteTs: `export const site = {
         investor: { name: 'AJVC', metaphor: 'bull' },
@@ -232,7 +234,13 @@ describe('P11 check:prelaunch CLI audit script', () => {
           experience: [{ period: '2022', title: 'Lead', org: 'Co' }],
           story: 'Story text.',
         },
-        ask: { amount: 'Pre-seed' },
+        ask: {
+          amountInr: 5_000_000,
+          useOfFunds: [
+            { id: 'eng', label: 'Engineering', percent: 60 },
+            { id: 'ops', label: 'Pilots', percent: 40 },
+          ],
+        },
       }`,
       files: {
         'public/team/founder.jpg': buildSyntheticJpeg(false),
@@ -243,6 +251,8 @@ describe('P11 check:prelaunch CLI audit script', () => {
     expect(res.status).toBe(0)
     expect(res.stdout).toContain('RESULT: PASS (exit 0)')
     expect(res.stdout).toContain('Warnings (0)')
+    expect(res.stdout).toContain('site.ask.runwayMonths (optional, not set)')
+    expect(res.stdout).toContain('site.ask.founderCommitment (optional, not set)')
   })
 
   it('exits 1 when referenced founder photo does not exist on disk and warns on JPEG GPS EXIF', async () => {
@@ -250,6 +260,13 @@ describe('P11 check:prelaunch CLI audit script', () => {
       siteTs: `export const site = {
         contact: { email: 'founder@avoid.ai', linkedin: 'https://linkedin.com/in/a' },
         founder: { photo: '/team/missing.jpg' },
+        ask: {
+          amountInr: 5000000,
+          useOfFunds: [
+            { id: 'eng', label: 'Engineering', percent: 60 },
+            { id: 'ops', label: 'Pilots', percent: 40 },
+          ],
+        },
       }`,
     })
     const missingRes = spawnSync('node', [CHECK_SCRIPT, '--root', missingDir], {
@@ -262,6 +279,13 @@ describe('P11 check:prelaunch CLI audit script', () => {
       siteTs: `export const site = {
         contact: { email: 'founder@avoid.ai', linkedin: 'https://linkedin.com/in/a' },
         founder: { photo: '/team/gps.jpg' },
+        ask: {
+          amountInr: 5000000,
+          useOfFunds: [
+            { id: 'eng', label: 'Engineering', percent: 60 },
+            { id: 'ops', label: 'Pilots', percent: 40 },
+          ],
+        },
       }`,
       files: {
         'public/team/gps.jpg': buildSyntheticJpeg(true),
@@ -270,5 +294,43 @@ describe('P11 check:prelaunch CLI audit script', () => {
     const gpsRes = spawnSync('node', [CHECK_SCRIPT, '--root', gpsDir], { encoding: 'utf8' })
     expect(gpsRes.status).toBe(0)
     expect(gpsRes.stdout).toContain('WARNING: GPS EXIF metadata found in public/team/gps.jpg')
+  })
+
+  it('exits 1 on missing ask.amountInr or bad useOfFunds percentage sum', async () => {
+    const missingAmountDir = await makeTempProject({
+      siteTs: `export const site = {
+        contact: { email: 'founder@avoid.ai', linkedin: 'https://linkedin.com/in/a' },
+        ask: {
+          amountInr: undefined,
+          useOfFunds: [
+            { id: 'a', label: 'Eng', percent: 50 },
+            { id: 'b', label: 'Ops', percent: 50 },
+          ],
+        },
+      }`,
+    })
+    const missingAmtRes = spawnSync('node', [CHECK_SCRIPT, '--root', missingAmountDir], {
+      encoding: 'utf8',
+    })
+    expect(missingAmtRes.status).toBe(1)
+    expect(missingAmtRes.stdout).toContain('site.ask.amountInr')
+
+    const badSumDir = await makeTempProject({
+      siteTs: `export const site = {
+        contact: { email: 'founder@avoid.ai', linkedin: 'https://linkedin.com/in/a' },
+        ask: {
+          amountInr: 5000000,
+          useOfFunds: [
+            { id: 'a', label: 'Eng', percent: 40 },
+            { id: 'b', label: 'Ops', percent: 30 },
+          ],
+        },
+      }`,
+    })
+    const badSumRes = spawnSync('node', [CHECK_SCRIPT, '--root', badSumDir], {
+      encoding: 'utf8',
+    })
+    expect(badSumRes.status).toBe(1)
+    expect(badSumRes.stdout).toContain('sum is 70%')
   })
 })

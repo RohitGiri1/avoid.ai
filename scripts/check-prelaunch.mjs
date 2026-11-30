@@ -71,24 +71,53 @@ function getPropertyKeyName(propName) {
   return ''
 }
 
+function readNumericLiteral(node) {
+  if (!node) return null
+  if (ts.isNumericLiteral(node)) {
+    const num = Number(node.text.replace(/_/g, ''))
+    return Number.isFinite(num) ? num : null
+  }
+  return null
+}
+
 function scanDataAst(filePath, content) {
   const sf = ts.createSourceFile(filePath, content, ts.ScriptTarget.Latest, true)
   const todos = []
   const todoVerifyItems = []
   let founderPhoto = null
   const contacts = { email: null, linkedin: null }
+  const askState = {
+    foundAskObject: false,
+    amountInr: null,
+    useOfFundsCount: 0,
+    useOfFundsPercentSum: 0,
+    hasInvalidUsePercent: false,
+    hasRunwayMonths: false,
+    hasFounderCommitment: false,
+  }
 
   function visit(node, keyTrail) {
     if (ts.isPropertyAssignment(node)) {
       const key = getPropertyKeyName(node.name)
       const nextTrail = key ? [...keyTrail, key] : keyTrail
+      const pathLabel = nextTrail.join('.')
+
+      if (pathLabel === 'site.ask' || pathLabel === 'ask') {
+        askState.foundAskObject = true
+      }
+      if (pathLabel === 'site.ask.amountInr' || pathLabel === 'ask.amountInr') {
+        askState.amountInr = readNumericLiteral(node.initializer)
+      }
+      if (pathLabel === 'site.ask.runwayMonths' || pathLabel === 'ask.runwayMonths') {
+        const val = readNumericLiteral(node.initializer)
+        askState.hasRunwayMonths = val !== null && val > 0
+      }
 
       if (
         ts.isStringLiteral(node.initializer) ||
         ts.isNoSubstitutionTemplateLiteral(node.initializer)
       ) {
         const val = node.initializer.text.trim()
-        const pathLabel = nextTrail.join('.')
 
         if (pathLabel === 'site.founder.photo' || pathLabel === 'founder.photo') {
           founderPhoto = val
@@ -98,6 +127,9 @@ function scanDataAst(filePath, content) {
         }
         if (pathLabel === 'site.contact.linkedin' || pathLabel === 'contact.linkedin') {
           contacts.linkedin = val
+        }
+        if (pathLabel === 'site.ask.founderCommitment' || pathLabel === 'ask.founderCommitment') {
+          askState.hasFounderCommitment = val.length > 0 && val.toUpperCase() !== 'TODO'
         }
 
         if (
@@ -118,6 +150,12 @@ function scanDataAst(filePath, content) {
     }
 
     if (ts.isArrayLiteralExpression(node)) {
+      const trailStr = keyTrail.join('.')
+      const isUseOfFunds = trailStr === 'site.ask.useOfFunds' || trailStr === 'ask.useOfFunds'
+      if (isUseOfFunds) {
+        askState.useOfFundsCount = node.elements.length
+      }
+
       node.elements.forEach((el, idx) => {
         const trail = [...keyTrail, `[${idx}]`]
         if (ts.isStringLiteral(el) || ts.isNoSubstitutionTemplateLiteral(el)) {
@@ -129,8 +167,23 @@ function scanDataAst(filePath, content) {
             })
           }
         } else {
+          if (isUseOfFunds && ts.isObjectLiteralExpression(el)) {
+            let itemPct = null
+            for (const prop of el.properties) {
+              if (!ts.isPropertyAssignment(prop)) continue
+              const k = getPropertyKeyName(prop.name)
+              if (k === 'percent') {
+                itemPct = readNumericLiteral(prop.initializer)
+              }
+            }
+            if (itemPct === null || itemPct <= 0) {
+              askState.hasInvalidUsePercent = true
+            } else {
+              askState.useOfFundsPercentSum += itemPct
+            }
+          }
+
           // Extract todoVerify entries when walking stats.ts
-          const trailStr = keyTrail.join('.')
           if (trailStr === 'todoVerify' && ts.isObjectLiteralExpression(el)) {
             let id = ''
             let claim = ''
@@ -169,7 +222,7 @@ function scanDataAst(filePath, content) {
   }
 
   visit(sf, [])
-  return { todos, todoVerifyItems, founderPhoto, contacts }
+  return { todos, todoVerifyItems, founderPhoto, contacts, askState }
 }
 
 async function listFilesRecursive(dir, baseDir) {
@@ -200,9 +253,11 @@ export async function runPrelaunchCheck(rootDir = DEFAULT_ROOT) {
   const todos = []
   const missingFiles = []
   const warnings = []
+  const optionalNotes = []
   const verifyBeforeSharing = []
   let founderPhoto = null
   const contacts = { email: null, linkedin: null }
+  let mergedAsk = null
 
   for (const fileName of dataFiles) {
     const abs = path.join(dataDir, fileName)
@@ -214,6 +269,47 @@ export async function runPrelaunchCheck(rootDir = DEFAULT_ROOT) {
     if (parsed.founderPhoto !== null) founderPhoto = parsed.founderPhoto
     if (parsed.contacts.email !== null) contacts.email = parsed.contacts.email
     if (parsed.contacts.linkedin !== null) contacts.linkedin = parsed.contacts.linkedin
+    if (parsed.askState.foundAskObject) mergedAsk = parsed.askState
+  }
+
+  // Verify required & optional ask fields
+  if (!mergedAsk || mergedAsk.amountInr === null || mergedAsk.amountInr <= 0) {
+    todos.push({
+      file: 'src/data/site.ts',
+      path: 'site.ask.amountInr',
+      value: '(missing)',
+    })
+  }
+  if (!mergedAsk || mergedAsk.useOfFundsCount === 0) {
+    todos.push({
+      file: 'src/data/site.ts',
+      path: 'site.ask.useOfFunds',
+      value: '(empty)',
+    })
+  } else if (mergedAsk.useOfFundsCount < 2) {
+    todos.push({
+      file: 'src/data/site.ts',
+      path: 'site.ask.useOfFunds',
+      value: '(requires at least 2 items)',
+    })
+  } else if (
+    mergedAsk.hasInvalidUsePercent ||
+    Math.abs(mergedAsk.useOfFundsPercentSum - 100) >= 1e-6
+  ) {
+    todos.push({
+      file: 'src/data/site.ts',
+      path: 'site.ask.useOfFunds percents',
+      value: `sum is ${mergedAsk.useOfFundsPercentSum}% (must equal 100%)`,
+    })
+  }
+
+  if (mergedAsk) {
+    if (!mergedAsk.hasRunwayMonths) {
+      optionalNotes.push('site.ask.runwayMonths (optional, not set)')
+    }
+    if (!mergedAsk.hasFounderCommitment) {
+      optionalNotes.push('site.ask.founderCommitment (optional, not set)')
+    }
   }
 
   // Verify contact completeness
@@ -292,6 +388,7 @@ export async function runPrelaunchCheck(rootDir = DEFAULT_ROOT) {
     todos,
     missingFiles,
     warnings,
+    optionalNotes,
     verifyBeforeSharing,
     publicFileCount: publicFiles.length,
     exitCode,
@@ -333,7 +430,17 @@ export function formatPrelaunchReport(result) {
   }
   lines.push('')
 
-  lines.push(`4. Verify before sharing (${result.verifyBeforeSharing.length}):`)
+  lines.push(`4. Optional ask fields (${result.optionalNotes.length}):`)
+  if (result.optionalNotes.length === 0) {
+    lines.push('   - All optional fields set')
+  } else {
+    for (const note of result.optionalNotes) {
+      lines.push(`   - ${note}`)
+    }
+  }
+  lines.push('')
+
+  lines.push(`5. Verify before sharing (${result.verifyBeforeSharing.length}):`)
   if (result.verifyBeforeSharing.length === 0) {
     lines.push('   - None')
   } else {
