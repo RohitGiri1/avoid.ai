@@ -7,6 +7,7 @@ import zlib from 'node:zlib'
 import { afterEach, describe, expect, it } from 'vitest'
 import { build as viteBuild } from 'vite'
 import { site, type SiteConfig } from '@/data/site'
+import { isMobilePhoneViewport } from '@/hooks/useMobileScreenLock'
 import { getRouteMeta } from '@/lib/routeMeta'
 import {
   buildHeadTags,
@@ -410,5 +411,20 @@ describe('P13 prelaunch seo.siteUrl validation', () => {
     await fs.writeFile(path.join(tmp, 'src', 'data', 'site.ts'), makeSite("'https://avoid.ai'"))
     const validSeoRes = await prelaunchMod.runPrelaunchCheck(tmp)
     expect(validSeoRes.exitCode).toBe(0)
+  })
+})
+
+describe('Mobile screen lock breakpoint logic', () => {
+  it('locks mobile phone viewports and opens site for tablet, laptop, and desktop viewports', () => {
+    expect(isMobilePhoneViewport({ width: 360, height: 800, coarsePointer: true })).toBe(true)
+    expect(isMobilePhoneViewport({ width: 390, height: 844, coarsePointer: true })).toBe(true)
+    expect(isMobilePhoneViewport({ width: 430, height: 932, coarsePointer: true })).toBe(true)
+    expect(isMobilePhoneViewport({ width: 767, height: 1024, coarsePointer: false })).toBe(true)
+    expect(isMobilePhoneViewport({ width: 844, height: 390, coarsePointer: true })).toBe(true)
+
+    expect(isMobilePhoneViewport({ width: 768, height: 1024, coarsePointer: true })).toBe(false)
+    expect(isMobilePhoneViewport({ width: 1024, height: 768, coarsePointer: true })).toBe(false)
+    expect(isMobilePhoneViewport({ width: 1280, height: 800, coarsePointer: false })).toBe(false)
+    expect(isMobilePhoneViewport({ width: 1440, height: 900, coarsePointer: false })).toBe(false)
   })
 })

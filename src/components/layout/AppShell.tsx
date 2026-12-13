@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Outlet, useLocation, useNavigationType } from 'react-router'
+import { MobileScreenLock } from '@/components/layout/MobileScreenLock'
 import { Nav } from '@/components/layout/Nav'
 import { site } from '@/data/site'
+import { useMobileScreenLock } from '@/hooks/useMobileScreenLock'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { ScrollTrigger } from '@/lib/gsap'
 import { destroyLenis, getLenis, initLenis } from '@/lib/lenis'
@@ -9,6 +11,7 @@ import { getRouteMeta } from '@/lib/routeMeta'
 
 export function AppShell() {
   const prefersReducedMotion = useReducedMotion()
+  const isMobileLocked = useMobileScreenLock()
   const { pathname, hash } = useLocation()
   const navigationType = useNavigationType()
   const [routeAnnouncement, setRouteAnnouncement] = useState('')
@@ -16,7 +19,7 @@ export function AppShell() {
   const prevPathnameRef = useRef(pathname)
 
   useEffect(() => {
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || isMobileLocked) {
       destroyLenis()
       return
     }
@@ -29,7 +32,7 @@ export function AppShell() {
       window.removeEventListener('resize', handleResize)
       controller.destroy()
     }
-  }, [prefersReducedMotion])
+  }, [prefersReducedMotion, isMobileLocked])
 
   useEffect(() => {
     const meta = getRouteMeta(pathname)
@@ -53,7 +56,7 @@ export function AppShell() {
 
     ScrollTrigger.refresh()
 
-    if (isInitialLoad || !pathnameChanged) {
+    if (isInitialLoad || !pathnameChanged || isMobileLocked) {
       return
     }
 
@@ -105,7 +108,15 @@ export function AppShell() {
       if (rafId) window.cancelAnimationFrame(rafId)
       if (raf2Id) window.cancelAnimationFrame(raf2Id)
     }
-  }, [pathname, hash, navigationType, prefersReducedMotion])
+  }, [pathname, hash, navigationType, prefersReducedMotion, isMobileLocked])
+
+  if (isMobileLocked) {
+    return (
+      <main id="main-content" tabIndex={-1} className="min-h-dvh bg-paper text-ink outline-none">
+        <MobileScreenLock />
+      </main>
+    )
+  }
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
