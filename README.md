@@ -7,12 +7,25 @@ This repository contains the P0 foundation for the scroll-driven investor pitch 
 ## Scripts
 
 - `npm run dev` — Start local Vite dev server
-- `npm run build` — Run strict TypeScript check (`tsc -b`) and production build
-- `npm run preview` — Preview production build locally
+- `npm run prebuild` — Run ESLint and regenerate `public/_headers`, `vercel.json`, and `public/robots.txt` before `npm run build`
+- `npm run build` — Run strict TypeScript check (`tsc -b`) and Vite production build into `dist/` (fails if lint or TS fails)
 - `npm run lint` — Run ESLint across the repository
-- `npm run test` — Run Vitest unit & generator tests
+- `npm run preview` — Preview built `dist/` using Vite's built-in preview server
+- `npm run serve:prod` — Serve `dist/` locally on port `4173` with exact production `public/_headers` rules and SPA fallback
+- `npm run test` — Run Vitest unit, generator, SEO, header-parity, and budget test suites
 - `npm run gen:docs` — Deterministically regenerate synthetic underwriting & compliance PDF test packs in `public/test-docs/` (see [docs/test-packs.md](docs/test-packs.md) and [docs/compliance-packs.md](docs/compliance-packs.md))
 - `npm run gen:teaser` — Recompute `src/data/teaserSnapshot.json` from the live underwriting scenario logic over the 5 underwriting packs (keeps the Story teaser in sync with `/demo/underwriting` without bundling demo code)
+- `npm run gen:og` — Deterministically generate `public/og.png` (`1200×630`), `favicon.svg`, `favicon-32x32.png`, `apple-touch-icon.png`, and `site.webmanifest`
+- `npm run gen:config` — Generate `public/_headers`, `vercel.json`, and `public/robots.txt` from `deploy/headers.config.json` and `src/data/site.ts`
+- `npm run check:prelaunch` — Scan `src/data/*.ts` and `public/` for unresolved `"TODO"` fields, invalid ask/SEO config, missing photos/GPS EXIF, and `todoVerify` items
+- `npm run check:budget` — Verify bundle chunk gzip sizes and `public/test-docs` total byte size against `deploy/budgets.json`
+
+## Documentation
+
+- [docs/deploy.md](docs/deploy.md) — Cloudflare Pages deployment, custom domain setup, Vercel Pro note, header verification, and rollback steps
+- [docs/pre-share-checklist.md](docs/pre-share-checklist.md) — Final checklist to complete before sharing an investor link externally
+- [docs/licenses.md](docs/licenses.md) — Production dependency license inventory (`license-checker-rseidelsohn --production`)
+- [docs/test-packs.md](docs/test-packs.md) & [docs/compliance-packs.md](docs/compliance-packs.md) — Synthetic demo pack specifications
 
 ## Folder Structure
 

@@ -1,21 +1,19 @@
-import { useEffect } from 'react'
-import { Outlet, useLocation } from 'react-router'
+import { useEffect, useRef, useState } from 'react'
+import { Outlet, useLocation, useNavigationType } from 'react-router'
 import { Nav } from '@/components/layout/Nav'
 import { site } from '@/data/site'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { ScrollTrigger } from '@/lib/gsap'
 import { destroyLenis, getLenis, initLenis } from '@/lib/lenis'
-
-const ROUTE_TITLES: Record<string, string> = {
-  '/': `${site.productName} — ${site.tagline}`,
-  '/demo/underwriting': `Underwriting Demo | ${site.productName}`,
-  '/demo/compliance': `Compliance Demo | ${site.productName}`,
-  '/team': `Team | ${site.productName}`,
-}
+import { getRouteMeta } from '@/lib/routeMeta'
 
 export function AppShell() {
   const prefersReducedMotion = useReducedMotion()
   const { pathname, hash } = useLocation()
+  const navigationType = useNavigationType()
+  const [routeAnnouncement, setRouteAnnouncement] = useState('')
+  const isFirstLoadRef = useRef(true)
+  const prevPathnameRef = useRef(pathname)
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -34,19 +32,80 @@ export function AppShell() {
   }, [prefersReducedMotion])
 
   useEffect(() => {
-    document.title = ROUTE_TITLES[pathname] ?? `404 | ${site.productName}`
+    const meta = getRouteMeta(pathname)
+    document.title = meta.title
 
-    if (!hash) {
-      const lenis = getLenis()
-      if (lenis && !prefersReducedMotion) {
-        lenis.scrollTo(0, { immediate: true })
-      } else {
+    const isInitialLoad = isFirstLoadRef.current
+    const pathnameChanged = prevPathnameRef.current !== pathname
+    isFirstLoadRef.current = false
+    prevPathnameRef.current = pathname
+
+    if (!isInitialLoad && pathnameChanged) {
+      if (!hash && navigationType !== 'POP') {
         window.scrollTo(0, 0)
+        const lenis = getLenis()
+        if (lenis && !prefersReducedMotion) {
+          lenis.scrollTo(0, { immediate: true })
+        }
       }
+      setRouteAnnouncement(meta.announcement)
     }
 
     ScrollTrigger.refresh()
-  }, [pathname, hash, prefersReducedMotion])
+
+    if (isInitialLoad || !pathnameChanged) {
+      return
+    }
+
+    // Wait for lazy route chunk to render its <h1> before moving focus (never on initial load).
+    const mainEl = document.getElementById('main-content')
+    if (!mainEl) return
+
+    let disposed = false
+    let observer: MutationObserver | null = null
+    let rafId = 0
+
+    const focusHeading = () => {
+      if (disposed) return false
+      const heading = mainEl.querySelector('h1')
+      if (!heading) return false
+      if (!heading.hasAttribute('tabindex')) {
+        heading.setAttribute('tabindex', '-1')
+      }
+      heading.focus({ preventScroll: true })
+      return true
+    }
+
+    if (!focusHeading()) {
+      observer = new MutationObserver(() => {
+        if (focusHeading()) {
+          observer?.disconnect()
+          observer = null
+        }
+      })
+      observer.observe(mainEl, { childList: true, subtree: true })
+    }
+
+    // Re-focus once after GSAP pin-spacer wrapping settles on route change (e.g. navigating back to '/')
+    let raf2Id = 0
+    rafId = window.requestAnimationFrame(() => {
+      raf2Id = window.requestAnimationFrame(() => {
+        if (disposed) return
+        const heading = mainEl.querySelector('h1')
+        const active = document.activeElement
+        if (heading && (!active || active === document.body)) {
+          focusHeading()
+        }
+      })
+    })
+
+    return () => {
+      disposed = true
+      observer?.disconnect()
+      if (rafId) window.cancelAnimationFrame(rafId)
+      if (raf2Id) window.cancelAnimationFrame(raf2Id)
+    }
+  }, [pathname, hash, navigationType, prefersReducedMotion])
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
@@ -56,6 +115,16 @@ export function AppShell() {
       >
         Skip to main content
       </a>
+
+      <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        data-testid="route-announcer"
+        className="visually-hidden"
+      >
+        {routeAnnouncement}
+      </div>
 
       <Nav />
 

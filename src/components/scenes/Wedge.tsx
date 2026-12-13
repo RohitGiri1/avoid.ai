@@ -225,7 +225,6 @@ export function Wedge() {
                   data-proportional-radius={bubble.proportionalRadius.toFixed(2)}
                   aria-pressed={isSelected}
                   aria-controls={detailPanelId}
-                  aria-label={`${layer.label}: ${bubble.share.toFixed(1)}% (${layer.roleLabel})`}
                   onClick={() => setSelectedLayerId(layer.id)}
                   className={`group flex min-w-0 flex-col items-center rounded-2xl border p-2.5 text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:p-4 ${
                     isSelected

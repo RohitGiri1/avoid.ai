@@ -60,6 +60,11 @@
     outline: 2px solid currentColor;
     outline-offset: 3px;
   }
+
+  /* Avoid persistent outline box on programmatic h1 focus after route navigation */
+  h1[tabindex='-1']:focus:not(:focus-visible) {
+    outline: none;
+  }
 }
 
 /* Reusable editorial typography & layout utilities */

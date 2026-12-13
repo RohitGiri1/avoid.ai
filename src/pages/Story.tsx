@@ -54,9 +54,24 @@ export default function Story() {
 
   useEffect(() => {
     if (hash !== '#ask') return
-    const target = document.getElementById('ask')
-    if (!target) return
-    scrollToElement(target, prefersReducedMotion)
+    let cancelled = false
+    let raf2Id = 0
+    const scrollToAsk = () => {
+      if (cancelled) return
+      ScrollTrigger.refresh()
+      const target = document.getElementById('ask')
+      if (!target) return
+      scrollToElement(target, prefersReducedMotion)
+    }
+    // Wait for child ScrollTrigger pin spacers to mount and refresh before scrolling to #ask
+    const raf1Id = window.requestAnimationFrame(() => {
+      raf2Id = window.requestAnimationFrame(scrollToAsk)
+    })
+    return () => {
+      cancelled = true
+      window.cancelAnimationFrame(raf1Id)
+      window.cancelAnimationFrame(raf2Id)
+    }
   }, [hash, prefersReducedMotion])
 
   return (

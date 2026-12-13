@@ -50,6 +50,13 @@ export interface AskConfig {
   instrumentNote?: string
 }
 
+export interface SeoConfig {
+  siteUrl: string
+  title: string
+  description: string
+  indexable: boolean
+}
+
 export interface SiteConfig {
   productName: string
   companyName: string
@@ -62,6 +69,7 @@ export interface SiteConfig {
   founder: FounderConfig
   cofounderSlot: CofounderSlotConfig
   ask: AskConfig
+  seo: SeoConfig
 }
 
 export const site: SiteConfig = {
@@ -117,5 +125,12 @@ export const site: SiteConfig = {
   ask: {
     amountInr: undefined,
     useOfFunds: [],
+  },
+  seo: {
+    siteUrl: 'TODO',
+    title: 'avoid: Avoid before it happens.',
+    description:
+      'A concept-stage AI underwriting layer for Indian NBFCs. Try the interactive demo.',
+    indexable: false,
   },
 }

@@ -3,15 +3,23 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=24.11.1 <25"
+  },
   "scripts": {
     "dev": "vite",
+    "prebuild": "npm run lint && npm run gen:config",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "serve:prod": "node scripts/serve-dist-with-headers.mjs",
     "test": "vitest run",
     "gen:docs": "node scripts/generate-test-docs.mjs",
     "gen:teaser": "tsx --tsconfig tsconfig.app.json scripts/generate-teaser-snapshot.ts",
-    "check:prelaunch": "node scripts/check-prelaunch.mjs"
+    "gen:og": "node scripts/generate-og-assets.mjs",
+    "gen:config": "node scripts/generate-hosting-config.mjs",
+    "check:prelaunch": "node scripts/check-prelaunch.mjs",
+    "check:budget": "node scripts/check-budget.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter-tight": "^5.3.0",
@@ -28,6 +36,7 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
@@ -38,8 +47,13 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.14.0",
+    "license-checker-rseidelsohn": "^4.4.2",
+    "lighthouse": "^13.6.0",
     "pdf-lib": "^1.17.1",
+    "playwright": "^1.65.1",
     "prettier": "^3.10.1",
+    "rollup-plugin-visualizer": "^7.3.0",
+    "sharp": "^0.35.6",
     "tsx": "^4.23.15",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.73.0",

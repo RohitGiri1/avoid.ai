@@ -86,6 +86,7 @@ function scanDataAst(filePath, content) {
   const todoVerifyItems = []
   let founderPhoto = null
   const contacts = { email: null, linkedin: null }
+  const seoState = { foundSeoObject: false, siteUrl: null }
   const askState = {
     foundAskObject: false,
     amountInr: null,
@@ -102,6 +103,9 @@ function scanDataAst(filePath, content) {
       const nextTrail = key ? [...keyTrail, key] : keyTrail
       const pathLabel = nextTrail.join('.')
 
+      if (pathLabel === 'site.seo' || pathLabel === 'seo') {
+        seoState.foundSeoObject = true
+      }
       if (pathLabel === 'site.ask' || pathLabel === 'ask') {
         askState.foundAskObject = true
       }
@@ -119,6 +123,9 @@ function scanDataAst(filePath, content) {
       ) {
         const val = node.initializer.text.trim()
 
+        if (pathLabel === 'site.seo.siteUrl' || pathLabel === 'seo.siteUrl') {
+          seoState.siteUrl = val
+        }
         if (pathLabel === 'site.founder.photo' || pathLabel === 'founder.photo') {
           founderPhoto = val
         }
@@ -222,7 +229,7 @@ function scanDataAst(filePath, content) {
   }
 
   visit(sf, [])
-  return { todos, todoVerifyItems, founderPhoto, contacts, askState }
+  return { todos, todoVerifyItems, founderPhoto, contacts, seoState, askState }
 }
 
 async function listFilesRecursive(dir, baseDir) {
@@ -257,6 +264,7 @@ export async function runPrelaunchCheck(rootDir = DEFAULT_ROOT) {
   const verifyBeforeSharing = []
   let founderPhoto = null
   const contacts = { email: null, linkedin: null }
+  let mergedSeo = null
   let mergedAsk = null
 
   for (const fileName of dataFiles) {
@@ -269,7 +277,29 @@ export async function runPrelaunchCheck(rootDir = DEFAULT_ROOT) {
     if (parsed.founderPhoto !== null) founderPhoto = parsed.founderPhoto
     if (parsed.contacts.email !== null) contacts.email = parsed.contacts.email
     if (parsed.contacts.linkedin !== null) contacts.linkedin = parsed.contacts.linkedin
+    if (parsed.seoState.foundSeoObject) mergedSeo = parsed.seoState
     if (parsed.askState.foundAskObject) mergedAsk = parsed.askState
+  }
+
+  // Verify seo.siteUrl when seo config is present
+  if (mergedSeo) {
+    const rawSiteUrl = (mergedSeo.siteUrl || '').trim()
+    let validUrl = false
+    if (rawSiteUrl && rawSiteUrl.toUpperCase() !== 'TODO') {
+      try {
+        const parsed = new URL(rawSiteUrl)
+        validUrl = parsed.protocol === 'https:' || parsed.protocol === 'http:'
+      } catch {
+        validUrl = false
+      }
+    }
+    if (!validUrl && !todos.some((t) => t.path.endsWith('seo.siteUrl'))) {
+      todos.push({
+        file: 'src/data/site.ts',
+        path: 'site.seo.siteUrl',
+        value: rawSiteUrl || '(missing or invalid URL)',
+      })
+    }
   }
 
   // Verify required & optional ask fields

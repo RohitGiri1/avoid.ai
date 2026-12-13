@@ -1,0 +1,26 @@
+{
+  "name": "Avoid — Avoid before it happens.",
+  "short_name": "avoid",
+  "description": "A concept-stage AI underwriting layer for Indian NBFCs. Try the interactive demo.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#f7f5f0",
+  "background_color": "#f7f5f0",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "$comment": "Size budgets measured in decimal bytes (1 kB = 1000 bytes, matching Vite output).",
+  "maxMainEntryGzipBytes": 165000,
+  "maxStoryChunkGzipBytes": 55000,
+  "maxLazyRouteChunkGzipBytes": 40000,
+  "maxInitialHomeJsGzipBytes": 230000,
+  "maxTestDocsTotalBytes": 3000000
+}
